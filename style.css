@@ -7,6 +7,16 @@ body{
     overflow: hidden;
 }
 
+
+@font-face {
+    font-family: discoduck;
+    src: url(./fonts/discoduck.ttf);
+}
+@font-face {
+    font-family: fight;
+    src: url(./fonts/FIGHTT3_.ttf);
+}
+
 .gameStage{
     margin: 50px auto;
     width: 1300px;
@@ -15,6 +25,50 @@ body{
     overflow: hidden;
     background: #000;
 }
+
+/* main menu */
+
+.gameStage .mainMenu{
+    background: purple;
+    height: 100%;
+    box-sizing: border-box;
+    padding-top: 80px;
+}
+
+.gameStage .mainMenu .menu{
+    border: 1px solid #fff;
+    height: 500px;
+    width: 1000px;
+    margin: auto;
+    text-align: center;
+    color: #fff;
+}
+
+.gameStage .mainMenu .menu .gameName{
+    font-size: 125px;
+    font-family: fight;
+    text-shadow: -10px 4px #b24aee;
+    color: #19d5de;
+    animation: gameNameAnim 1s infinite;
+}
+
+@keyframes gameNameAnim {
+    from{text-shadow: -10px 4px #b24aee;}
+    to{text-shadow: 10px -4px #b24aee;}
+}
+
+.gameStage .mainMenu .menu .menuOptions .option{
+    font-size: 80px;
+    line-height: 70px;
+    cursor: pointer;
+}
+
+.gameStage .mainMenu .menu .menuOptions .option:hover{
+    color: pink;
+}
+
+/* level one */
+
 
 .levelOne{
     width: 100%;
