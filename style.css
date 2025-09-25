@@ -5,8 +5,8 @@ body{
     width: 100vw;
     background: #111;
     overflow: hidden;
+    user-select: none;
 }
-
 
 @font-face {
     font-family: discoduck;
@@ -29,36 +29,60 @@ body{
 /* main menu */
 
 .gameStage .mainMenu{
-    background: purple;
+    background: linear-gradient(180deg,rgba(173, 16, 16, 1) 21%, rgba(0, 0, 0, 1) 100%);
     height: 100%;
     box-sizing: border-box;
-    padding-top: 80px;
+    /* padding-top: 80px; */
+    animation: 10s mainMenuColorSwitch infinite linear;
+}
+
+@keyframes mainMenuColorSwitch {
+    0%{filter: hue-rotate(0deg);}
+    100%{filter: hue-rotate(360deg);}
+}
+
+.gameStage .mainMenu .OverlayVHS{
+    height: 100%;
+    width: 100%;
+    background: url(./img/menuVHSoverlay.gif) center / 2000px no-repeat;
+    position: absolute;
+    bottom: 0;
+    mix-blend-mode: screen;
 }
 
 .gameStage .mainMenu .menu{
-    border: 1px solid #fff;
     height: 500px;
     width: 1000px;
+    scale: 1.2;
     margin: auto;
     text-align: center;
     color: #fff;
+    position: relative;
+    top: 80px;
 }
 
 .gameStage .mainMenu .menu .gameName{
-    font-size: 125px;
+    font-size: 180px;
     font-family: fight;
-    text-shadow: -10px 4px #b24aee;
+    text-shadow: -5px 0px #b24aee;
     color: #19d5de;
-    animation: gameNameAnim 1s infinite;
+    animation: gameNameAnim 10s infinite linear;
 }
 
 @keyframes gameNameAnim {
-    from{text-shadow: -10px 4px #b24aee;}
-    to{text-shadow: 10px -4px #b24aee;}
+    0%{text-shadow: -5px 0px #b24aee;}
+    20%{text-shadow: -5px -5px #b24aee;}
+    30%{text-shadow: 0px -5px #b24aee;}
+    40%{text-shadow: 5px -5px #b24aee;}
+    50%{text-shadow: 5px 0px #b24aee;}
+    60%{text-shadow: 5px 5px #b24aee;}
+    70%{text-shadow: -5px 5px #b24aee;}
+    80%{text-shadow: -5px 0px #b24aee;}
+    90%{text-shadow: -5px 0px #b24aee;}
 }
 
 .gameStage .mainMenu .menu .menuOptions .option{
-    font-size: 80px;
+    font-size: 50px;
     line-height: 70px;
     cursor: pointer;
 }
@@ -77,6 +101,7 @@ body{
     transform: scale(1.5) translate(20px , -400px);
     position: relative;
     transition: 0.4s ease-out;
+    display: none;
 }
 
 .levelOne .player{
