@@ -3,10 +3,14 @@ body{
     padding: 0;
     height: 100vh;
     width: 100vw;
+<<<<<<< HEAD
     background: hsl(0, 0%, 7%);
+=======
+    background: #000;
+>>>>>>> 81ff3ceec4ca30479c5185f136b5710244301dbf
     overflow: hidden;
+    user-select: none;
 }
-
 
 @font-face {
     font-family: discoduck;
@@ -17,55 +21,165 @@ body{
     src: url(./fonts/FIGHTT3_.ttf);
 }
 
+@font-face {
+    font-family: menuFont;
+    src: url(./fonts/justiceoutsemital.ttf);
+}
+
+@font-face {
+    font-family: menuFont1;
+    src: url(./fonts/Horsemen\ \(Demo\ Version\).otf);
+}
+
+@font-face {
+    font-family: menuFont2;
+    src: url(./fonts/justicesemital.ttf);
+}
+
 .gameStage{
     margin: 50px auto;
     width: 1300px;
     height: 700px;
-    border: 1px solid #fff;
-    overflow: hidden;
     background: #000;
 }
 
 /* main menu */
 
 .gameStage .mainMenu{
-    background: purple;
+    background: linear-gradient(180deg,rgba(173, 16, 16, 1) 21%,    #340505 100%);
     height: 100%;
     box-sizing: border-box;
+<<<<<<< HEAD
     padding-top: 80px;
     display: none;
+=======
+    animation: 10s mainMenuColorSwitch infinite linear;
+}
+
+@keyframes mainMenuColorSwitch {
+    0%{filter: hue-rotate(0deg);}
+    100%{filter: hue-rotate(360deg);}
+}
+
+.gameStage .mainMenu .OverlayVHS{
+    height: 100%;
+    width: 100%;
+    background: url(./img/palmTree.gif) 90% 50%/ 1400px no-repeat;
+    position: absolute;
+    bottom: 0;
+    mix-blend-mode: soft-light;
+>>>>>>> 81ff3ceec4ca30479c5185f136b5710244301dbf
 }
 
 .gameStage .mainMenu .menu{
-    border: 1px solid #fff;
     height: 500px;
     width: 1000px;
+    scale: 1.2;
     margin: auto;
-    text-align: center;
+    /* text-align: center; */
     color: #fff;
+    position: relative;
+    top: 120px;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    animation: 10s menuColorChangePrevent infinite linear;
+}
+
+@keyframes menuColorChangePrevent {
+    0%{filter: hue-rotate(360deg);}
+    100%{filter: hue-rotate(0deg);}
 }
 
 .gameStage .mainMenu .menu .gameName{
-    font-size: 125px;
-    font-family: fight;
-    text-shadow: -10px 4px #b24aee;
+    font-size: 70px;
+    font-family: menuFont1;
+    color: transparent;
+    text-shadow: 
+    1px 1px 0 #a04add,
+    2px 1px 0 #9040cc,
+    3px 1px 0 #8039bb,
+    4px 1px 0 #702faa,
+    5px 1px 0 #602699;
+    margin-bottom: 20px;
+    animation: gameNameSway 10s alternate infinite linear;
+    cursor: pointer;
+    transition: 2s;
+}
+
+@keyframes gameNameSway {
+    0%{transform: rotate(-3deg);}
+    50%{transform: rotate(0);}
+    100%{transform: rotate(3deg);}
+}
+
+.gameStage .mainMenu .menu .gameName:hover{
+    scale: 1.05;
+}
+
+.gameStage .mainMenu .menu .gameName::after{
+    content: "HOTLINE MIAMI";
+    position: absolute;
+    left: 0px;
+    width: 1000px;
     color: #19d5de;
-    animation: gameNameAnim 1s infinite;
+    animation: gameNameAnim 10s infinite linear;
+    text-shadow: none;
 }
 
 @keyframes gameNameAnim {
-    from{text-shadow: -10px 4px #b24aee;}
-    to{text-shadow: 10px -4px #b24aee;}
+  0%   { transform: translate(7px, 0); }
+  6.25% { transform: translate(7px, 3px); }
+  12.5% { transform: translate(6px, 6px); }
+  18.75% { transform: translate3d(3px, 7px, 0); }
+  25%  { transform: translate(0, 7px); }
+  31.25% { transform: translate(-3px, 7px); }
+  37.5% { transform: translate(-6px, 6px); }
+  43.75% { transform: translate(-7px, 3px); }
+  50%  { transform: translate(-7px, 0); }
+  56.25% { transform: translate(-7px, -3px); }
+  62.5% { transform: translate(-6px, -6px); }
+  68.75% { transform: translate(-3px, -7px); }
+  75%  { transform: translate(0, -7px); }
+  81.25% { transform: translate(3px, -7px); }
+  87.5% { transform: translate(6px, -6px); }
+  93.75% { transform: translate(7px, -3px); }
+  100% { transform: translate(7px, 0); }
+}
+.gameStage .mainMenu .menu .menuOptions{
+    animation: menuOptionsSway 15s alternate infinite linear;
+}
+
+@keyframes menuOptionsSway {
+    0%{transform: rotate(-3deg);}
+    50%{transform: rotate(0);}
+    100%{transform: rotate(3deg);}
 }
 
 .gameStage .mainMenu .menu .menuOptions .option{
-    font-size: 80px;
-    line-height: 70px;
+    font-size: 55px;
+    line-height: 50px;
     cursor: pointer;
+    color: #01efe5;
+    font-weight: bold;
+    font-family: menuFont;
+    position: relative;
+    transition: .5s;
+    text-align: center;
+    transition: .5s;
 }
 
+
 .gameStage .mainMenu .menu .menuOptions .option:hover{
-    color: pink;
+    color: magenta;
+    animation: textSway 2s .5s ease-in-out infinite;
+    transform: translateX(3px);
+}
+
+@keyframes textSway {
+  0%   { transform: translateX(3px); }
+  50%  { transform: translateX(-3px); }
+  100% { transform: translateX(3px); }
 }
 
 /* level one */
@@ -78,6 +192,7 @@ body{
     transform: scale(.6) translate(20px , -400px);
     position: relative;
     transition: 0.4s ease-out;
+    display: none;
 }
 
 .levelOne .player{
