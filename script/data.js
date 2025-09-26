@@ -20,9 +20,9 @@ for (i = 0; i < mapWalls.length; i++) {
     wallwidth: parseInt(getComputedStyle(mapWalls[i]).width),
     wallTopPos:
       parseInt(getComputedStyle(mapWalls[i]).bottom) +
-      parseInt(getComputedStyle(mapWalls[0]).height),
+      parseInt(getComputedStyle(mapWalls[i]).height),
     wallRightPos:
       parseInt(getComputedStyle(mapWalls[i]).left) +
-      parseInt(getComputedStyle(mapWalls[0]).width),
+      parseInt(getComputedStyle(mapWalls[i]).width),
   });
 }

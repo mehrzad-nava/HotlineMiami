@@ -12,7 +12,6 @@ map_transform = (Y , X) =>{
 
 let wallkSteps = 20;
 
-
 /* key down fuctions */
 
 wallsRun = (newLeft , newBottom , newRight , newTop ) =>{
@@ -23,11 +22,12 @@ wallsRun = (newLeft , newBottom , newRight , newTop ) =>{
         let wallsTop = a.wallTopPos
 
         if(
-            newLeft < wallsRight &&
-            newRight > wallsLeft &&
-            newTop > wallsBottom &&
-            newBottom < wallsTop
+            newLeft <= wallsRight &&
+            newRight >= wallsLeft &&
+            newTop >= wallsBottom &&
+            newBottom <= wallsTop
         ){
+            console.log(mapWalls[a.id])
             return true
         }
     }
