@@ -4,103 +4,70 @@ let mapTranslateX = 20
 let mapTranslateY = -400
 let transformStart = false
 
-map_transform_w = () =>{
+map_transform = (Y , X) =>{
+    mapTranslateY += Y
+    mapTranslateX += X
+    mapLevel.style.transform = `scale(1.3) translate(${mapTranslateX}px , ${mapTranslateY}px)`
+}
+
+let wallkSteps = 20;
+
+
+/* key down fuctions */
+
+wallsRun = (newLeft , newBottom , newRight , newTop ) =>{
+    for(a of wallsPosInfo){
+        let wallsLeft = a.wallLeftPos
+        let wallsBottom = a.wallBottomPos
+        let wallsRight = a.wallRightPos
+        let wallsTop = a.wallTopPos
+
+        if(
+            newLeft < wallsRight &&
+            newRight > wallsLeft &&
+            newTop > wallsBottom &&
+            newBottom < wallsTop
+        ){
+            return true
+        }
+    }
+    return false
+}
+
+movePlayer = (py , px , ty , tx) =>{
+    let posY = playerBottomPos + py
+    let posX = playerLeftPos + px
+    let posR = posX + playerWidth
+    let posT = posY + playerHeight
+
+    if(!wallsRun(posX , posY , posR , posT)){
+    playerBottomPos = posY
+    playerLeftPos = posX
+    playerRightPos = posR
+    playerTopPos = posT
+
+    map_transform(ty , tx) 
+    }
+}
+
+keyDown_w = () =>{
+    movePlayer(wallkSteps , 0 , wallkSteps , 0)
     if(!transformStart){
         mapTranslateY = -550
         transformStart = true
     }
-    mapTranslateY += wallkSteps
-    mapLevel.style.transform = `scale(1.3) translate(${mapTranslateX}px , ${mapTranslateY}px)`
-}
-
-map_transform_s = () =>{
-    mapTranslateY -= wallkSteps
-    mapLevel.style.transform = `scale(1.3) translate(${mapTranslateX}px , ${mapTranslateY}px)`
-}
-
-map_transform_d = () =>{
-    mapTranslateX -= wallkSteps
-    mapLevel.style.transform = `scale(1.3) translate(${mapTranslateX}px , ${mapTranslateY}px)`
-}
-
-map_transform_a = () =>{
-    mapTranslateX += wallkSteps
-    mapLevel.style.transform = `scale(1.3) translate(${mapTranslateX}px , ${mapTranslateY}px)`
-}
-
-
-/* wallking functions */
-
-let wallkSteps = 25;
-
-wall_key_w = () =>{
-    playerBottomPos += wallkSteps
-    map_transform_w()
-}
-
-wall_key_s = () =>{
-    playerRightPos = playerLeftPos + playerWidth
-
-    if((wallRight >= playerLeftPos && playerLeftPos > wallLeftPos) 
-    || (wallLeftPos <= playerRightPos && playerRightPos < wallRight)){
-
-        if(!(playerBottomPos <= wallTopPos && playerBottomPos > wallBottomPos)){
-            playerBottomPos -= wallkSteps
-            map_transform_s()
-        }
-    }
-    else{
-        playerBottomPos -= wallkSteps
-        map_transform_s()
-    }
-}
-
-wall_key_d = () =>{
-    playerRightPos = playerLeftPos + playerWidth
-
-    if(wallLeftPos <= playerRightPos && playerRightPos < wallRight){
-
-        if(!(playerBottomPos >= wallBottomPos && playerBottomPos < wallTopPos)){
-            playerLeftPos += wallkSteps
-            map_transform_d()
-        }
-    }
-    else{
-        playerLeftPos += wallkSteps
-        map_transform_d()
-    }
-}
-
-wall_key_a = () =>{
-    if(wallRight >= playerLeftPos && playerLeftPos > wallLeftPos){
-
-        if(!(playerBottomPos >= wallBottomPos && playerBottomPos < wallTopPos)){
-            playerLeftPos -= wallkSteps
-            map_transform_a()
-        }
-    }
-    else{
-        playerLeftPos -= wallkSteps
-        map_transform_a()
-    }
-}
-
-/* key down fuctions */
-
-keyDown_w = () =>{
-    wall_key_w()
 }
 
 keyDown_s = () =>{
-    wall_key_s()
+    movePlayer(-wallkSteps , 0 , -wallkSteps , 0)
 }
 
 keyDown_d = () =>{
-    wall_key_d()
+    movePlayer(0 , wallkSteps , 0 , -wallkSteps)
 }
 
 keyDown_a = () =>{
-    wall_key_a()
+    movePlayer(0 , -wallkSteps , 0 , wallkSteps)
 }
 
 /* key down call for move fuction */
@@ -121,4 +88,9 @@ document.addEventListener('keydown' , (e)=>{
     player_move(e)
 })
 
+/* start game with click in menu btn */
 
+startGameClick = () =>{
+    mainMenu.classList.add('displayeNone')
+    mapLevel.classList.remove('displayeNone')
+}
