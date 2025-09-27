@@ -94,3 +94,12 @@ startGameClick = () =>{
     mainMenu.classList.add('displayeNone')
     mapLevel.classList.remove('displayeNone')
 }
+
+document.addEventListener('mousemove' , (e)=>{
+    let mouseCoordsX = e.pageX - 25
+    let mouseCoordsY = e.pageY - 25
+    crosshair.style.display = "block"
+    crosshair.style.left = mouseCoordsX + 'px'
+    crosshair.style.top = mouseCoordsY + 'px'
+
+})

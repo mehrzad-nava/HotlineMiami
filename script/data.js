@@ -2,6 +2,7 @@ const playerOne = document.querySelector(".levelOne .player");
 const mapWalls = document.querySelectorAll(".levelOne .mapWalls");
 const mapLevel = document.querySelector(".levelOne");
 const mainMenu = document.querySelector(".mainMenu");
+const crosshair = document.querySelector(".crosshair")
 
 let playerBottomPos = parseInt(getComputedStyle(playerOne).bottom);
 let playerLeftPos = parseInt(getComputedStyle(playerOne).left);
