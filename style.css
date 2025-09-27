@@ -190,9 +190,10 @@ body{
     width: 100%;
     height: 170%;
     background: url(img/map1-v2.png) no-repeat 50% / 100% 100%;
-    transform: scale(1.5) translate(20px , -400px);
+    transform: scale(0.6) translate(20px , -400px);  
     position: relative;
     transition: 0.4s ease-out;
+    cursor: none;
 }
 
 .rgbFilter{
@@ -215,9 +216,9 @@ body{
 }
 
 .levelOne .player{
-    width: 30px;
-    height: 30px;
-    transform: scale(1.5);
+    width: 20px;
+    height: 20px;
+    transform: scale(2);
     background-color: #fff;
     position: absolute;
     left: 600px;
@@ -227,7 +228,6 @@ body{
 
 .levelOne .mapWalls{
     position: absolute;
-    /* border: solid 2px yellow; */
 }
 
 /* line height */
@@ -425,4 +425,39 @@ body{
 .levelOne .wall25{
     left: 580px;
     width: 242px;
+}
+
+.levelOne .wall26{
+    width: 123px;
+    height: 40px;
+    left: 50px;
+    bottom: 850px;
+}
+
+.levelOne .wall27{
+    width: 40px;
+    height: 250px;
+    left: 50px;
+    bottom: 150px;
+}
+
+.levelOne .wall28{
+    width: 30px;
+    height: 290px;
+    left: 1180px;
+    bottom: 150px;
+}
+
+.levelOne .wall29{
+    width: 90px;
+    height: 50px;
+    left: 880px;
+    bottom: 365px;
+}
+
+.levelOne .wall30{
+    width: 43px;
+    height: 95px;
+    left: 160px;
+    bottom: 233px;
 }
