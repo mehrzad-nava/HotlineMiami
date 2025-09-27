@@ -1,6 +1,7 @@
 /* map transform with key down */
 
 let wallkSteps = 10;
+let timeMove = 25;
 let mapTranslateX = 20;
 let mapTranslateY = -500;
 let transformStart = false;
@@ -60,8 +61,6 @@ movePlayer = (py, px, ty, tx) => {
     map_transform(ty, tx);
   }
 };
-
-let timeMove = 25;
 
 keyDown_w = () => {
   if (!w_key_down) {
@@ -187,3 +186,13 @@ startGameClick = () => {
   mainMenu.classList.add("displayeNone");
   mapLevel.classList.remove("displayeNone");
 };
+
+
+document.addEventListener('mousemove' , (e)=>{
+    let mouseCoordsX = e.pageX - 25
+    let mouseCoordsY = e.pageY - 25
+    crosshair.style.display = "block"
+    crosshair.style.left = mouseCoordsX + 'px'
+    crosshair.style.top = mouseCoordsY + 'px'
+
+})
