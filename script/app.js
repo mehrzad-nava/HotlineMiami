@@ -64,6 +64,7 @@ movePlayer = (py, px, ty, tx) => {
 
 keyDown_w = () => {
   if (!w_key_down) {
+    playerOne.style.transform = 'scale(3.2) rotate(-90deg)'
     w_interval = setInterval(() => {
       movePlayer(wallkSteps, 0, wallkSteps, 0);
       if (!transformStart) {
@@ -77,6 +78,7 @@ keyDown_w = () => {
 
 keyDown_s = () => {
   if (!s_key_down) {
+    playerOne.style.transform = 'scale(3.2) rotate(90deg)'
     s_interval = setInterval(() => {
       movePlayer(-wallkSteps, 0, -wallkSteps, 0);
     }, timeMove);
@@ -86,6 +88,7 @@ keyDown_s = () => {
 
 keyDown_d = () => {
   if (!d_key_down) {
+    playerOne.style.transform = 'scale(3.2) rotate(0deg)'
     d_interval = setInterval(() => {
       movePlayer(0, wallkSteps, 0, -wallkSteps);
     }, timeMove);
@@ -95,6 +98,7 @@ keyDown_d = () => {
 
 keyDown_a = () => {
   if (!a_key_down) {
+    playerOne.style.transform = 'scale(3.2) rotate(-180deg)'
     a_interval = setInterval(() => {
       movePlayer(0, -wallkSteps, 0, wallkSteps);
     }, timeMove);
@@ -183,16 +187,17 @@ document.addEventListener("keyup", (e) => {
 /* start game with click in menu btn */
 
 startGameClick = () => {
-  mainMenu.classList.add("displayeNone");
-  mapLevel.classList.remove("displayeNone");
+  mainMenu.classList.add("displayNone");
+  mapLevel.classList.remove("displayNone");
 };
 
 
 document.addEventListener('mousemove' , (e)=>{
-    let mouseCoordsX = e.pageX - 25
-    let mouseCoordsY = e.pageY - 25
-    crosshair.style.display = "block"
-    crosshair.style.left = mouseCoordsX + 'px'
-    crosshair.style.top = mouseCoordsY + 'px'
-
+    if(!mapLevel.classList.contains('displayNone')){
+        let mouseCoordsX = e.pageX - 25
+        let mouseCoordsY = e.pageY - 25
+        crosshair.style.display = "block"
+        crosshair.style.left = mouseCoordsX + 'px'
+        crosshair.style.top = mouseCoordsY + 'px'        
+    }
 })
