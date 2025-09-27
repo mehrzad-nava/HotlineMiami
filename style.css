@@ -435,3 +435,43 @@ body{
     left: 160px;
     bottom: 233px;
 }
+
+.levelOne .wall31{
+    width: 43px;
+    height: 70px;
+    left: 390px;
+    bottom: 240px;
+}
+
+.levelOne .wall32{
+    width: 43px;
+    height: 80px;
+    left: 440px;
+    bottom: 600px;
+}
+
+.levelOne .wall33{
+    width: 43px;
+    height: 80px;
+    left: 520px;
+    bottom: 600px;
+}
+
+.levelOne .wall34{
+    border: 1px solid red;
+    width: 35px;
+    height: 78px;
+    left: 500px;
+    bottom: 860px;
+}
+
+.levelOne .wall35{
+    border: 1px solid red;
+    width: 35px;
+    height: 78px;
+    left: 500px;
+    bottom: 860px;
+}
+
+
+
