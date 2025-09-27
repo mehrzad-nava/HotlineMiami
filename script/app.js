@@ -1,96 +1,189 @@
 /* map transform with key down */
 
-let mapTranslateX = 20
-let mapTranslateY = -400
-let transformStart = false
+let wallkSteps = 10;
+let mapTranslateX = 20;
+let mapTranslateY = -500;
+let transformStart = false;
 
-map_transform = (Y , X) =>{
-    mapTranslateY += Y
-    mapTranslateX += X
-    mapLevel.style.transform = `scale(1.3) translate(${mapTranslateX}px , ${mapTranslateY}px)`
-}
+let w_key_down = false;
+let s_key_down = false;
+let d_key_down = false;
+let a_key_down = false;
 
-let wallkSteps = 20;
+let w_interval;
+let s_interval;
+let d_interval;
+let a_interval;
+
+map_transform = (Y, X) => {
+  mapTranslateY += Y;
+  mapTranslateX += X;
+  mapLevel.style.transform = `scale(1.5) translate(${mapTranslateX}px , ${mapTranslateY}px)`;
+};
 
 /* key down fuctions */
 
-wallsRun = (newLeft , newBottom , newRight , newTop ) =>{
-    for(a of wallsPosInfo){
-        let wallsLeft = a.wallLeftPos
-        let wallsBottom = a.wallBottomPos
-        let wallsRight = a.wallRightPos
-        let wallsTop = a.wallTopPos
+wallsRun = (newLeft, newBottom, newRight, newTop) => {
+  for (a of wallsPosInfo) {
+    let wallsLeft = a.wallLeftPos;
+    let wallsBottom = a.wallBottomPos;
+    let wallsRight = a.wallRightPos;
+    let wallsTop = a.wallTopPos;
 
-        if(
-            newLeft <= wallsRight &&
-            newRight >= wallsLeft &&
-            newTop >= wallsBottom &&
-            newBottom <= wallsTop
-        ){
-            console.log(mapWalls[a.id])
-            return true
-        }
+    if (
+      newLeft <= wallsRight &&
+      newRight >= wallsLeft &&
+      newTop >= wallsBottom &&
+      newBottom <= wallsTop
+    ) {
+      return true;
     }
-    return false
-}
+  }
+  return false;
+};
 
-movePlayer = (py , px , ty , tx) =>{
-    let posY = playerBottomPos + py
-    let posX = playerLeftPos + px
-    let posR = posX + playerWidth
-    let posT = posY + playerHeight
+movePlayer = (py, px, ty, tx) => {
+  let posY = playerBottomPos + py;
+  let posX = playerLeftPos + px;
+  let posR = posX + playerWidth;
+  let posT = posY + playerHeight;
 
-    if(!wallsRun(posX , posY , posR , posT)){
-    playerBottomPos = posY
-    playerLeftPos = posX
-    playerRightPos = posR
-    playerTopPos = posT
-
-    map_transform(ty , tx) 
-    }
-}
-
-keyDown_w = () =>{
-    movePlayer(wallkSteps , 0 , wallkSteps , 0)
-    if(!transformStart){
-        mapTranslateY = -550
-        transformStart = true
-    }
-}
-
-keyDown_s = () =>{
-    movePlayer(-wallkSteps , 0 , -wallkSteps , 0)
-}
-
-keyDown_d = () =>{
-    movePlayer(0 , wallkSteps , 0 , -wallkSteps)
-}
-
-keyDown_a = () =>{
-    movePlayer(0 , -wallkSteps , 0 , wallkSteps)
-}
-
-/* key down call for move fuction */
-
-player_move = (e) =>{
-    if(e.key.toLowerCase() == 'w' || e.key.toLowerCase() == 'ص') keyDown_w()
-    if(e.key.toLowerCase() == 's' || e.key.toLowerCase() == 'س') keyDown_s()
-    if(e.key.toLowerCase() == 'd' || e.key.toLowerCase() == 'ی') keyDown_d()
-    if(e.key.toLowerCase() == 'a' || e.key.toLowerCase() == 'ش') keyDown_a()
+  if (!wallsRun(posX, posY, posR, posT)) {
+    playerBottomPos = posY;
+    playerLeftPos = posX;
+    playerRightPos = posR;
+    playerTopPos = posT;
 
     playerOne.style.bottom = playerBottomPos + "px";
     playerOne.style.left = playerLeftPos + "px";
-}
+
+    map_transform(ty, tx);
+  }
+};
+
+let timeMove = 25;
+
+keyDown_w = () => {
+  if (!w_key_down) {
+    w_interval = setInterval(() => {
+      movePlayer(wallkSteps, 0, wallkSteps, 0);
+      if (!transformStart) {
+        mapTranslateY = -550;
+        transformStart = true;
+      }
+    }, timeMove);
+    w_key_down = true;
+  }
+};
+
+keyDown_s = () => {
+  if (!s_key_down) {
+    s_interval = setInterval(() => {
+      movePlayer(-wallkSteps, 0, -wallkSteps, 0);
+    }, timeMove);
+    s_key_down = true;
+  }
+};
+
+keyDown_d = () => {
+  if (!d_key_down) {
+    d_interval = setInterval(() => {
+      movePlayer(0, wallkSteps, 0, -wallkSteps);
+    }, timeMove);
+    d_key_down = true;
+  }
+};
+
+keyDown_a = () => {
+  if (!a_key_down) {
+    a_interval = setInterval(() => {
+      movePlayer(0, -wallkSteps, 0, wallkSteps);
+    }, timeMove);
+    a_key_down = true;
+  }
+};
+
+player_stop = (intervalName, intervalVar) => {
+  clearInterval(intervalName);
+};
+
+/* key down call for move fuction */
+
+player_move = (e) => {
+  if (
+    e.key.toLowerCase() == "w" ||
+    e.key.toLowerCase() == "ص" ||
+    e.key == "ArrowUp"
+  )
+    keyDown_w();
+  if (
+    e.key.toLowerCase() == "s" ||
+    e.key.toLowerCase() == "س" ||
+    e.key == "ArrowDown"
+  )
+    keyDown_s();
+  if (
+    e.key.toLowerCase() == "d" ||
+    e.key.toLowerCase() == "ی" ||
+    e.key == "ArrowRight"
+  )
+    keyDown_d();
+  if (
+    e.key.toLowerCase() == "a" ||
+    e.key.toLowerCase() == "ش" ||
+    e.key == "ArrowLeft"
+  )
+    keyDown_a();
+};
+
+keyUp_player_move = (e) => {
+  if (
+    e.key.toLowerCase() == "w" ||
+    e.key.toLowerCase() == "ص" ||
+    e.key == "ArrowUp"
+  ) {
+    player_stop(w_interval);
+    w_key_down = false;
+  }
+  if (
+    e.key.toLowerCase() == "s" ||
+    e.key.toLowerCase() == "س" ||
+    e.key == "ArrowDown"
+  ) {
+    player_stop(s_interval);
+    s_key_down = false;
+  }
+  if (
+    e.key.toLowerCase() == "d" ||
+    e.key.toLowerCase() == "ی" ||
+    e.key == "ArrowRight"
+  ) {
+    player_stop(d_interval);
+    d_key_down = false;
+  }
+  if (
+    e.key.toLowerCase() == "a" ||
+    e.key.toLowerCase() == "ش" ||
+    e.key == "ArrowLeft"
+  ) {
+    player_stop(a_interval);
+    a_key_down = false;
+  }
+};
 
 /* key down event listener */
 
-document.addEventListener('keydown' , (e)=>{
-    player_move(e)
-})
+document.addEventListener("keydown", (e) => {
+  player_move(e);
+});
+
+document.addEventListener("keyup", (e) => {
+  keyUp_player_move(e);
+});
 
 /* start game with click in menu btn */
 
-startGameClick = () =>{
-    mainMenu.classList.add('displayeNone')
-    mapLevel.classList.remove('displayeNone')
-}
+startGameClick = () => {
+  mainMenu.classList.add("displayeNone");
+  mapLevel.classList.remove("displayeNone");
+};
