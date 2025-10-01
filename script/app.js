@@ -22,10 +22,12 @@ map_transform = (Y, X) => {
   mapLevel.style.transform = `scale(1.5) translate(${mapTranslateX}px , ${mapTranslateY}px)`;
 };
 
-/* key down fuctions */
+/* key down functions */
 
-wallsRun = (newLeft, newBottom, newRight, newTop) => {
-  for (a of wallsPosInfo) {
+let roomDivList = false
+
+wallsRun = ( json ,newLeft, newBottom, newRight, newTop) => {
+  for (a of json) {
     let wallsLeft = a.wallLeftPos;
     let wallsBottom = a.wallBottomPos;
     let wallsRight = a.wallRightPos;
@@ -37,11 +39,26 @@ wallsRun = (newLeft, newBottom, newRight, newTop) => {
       newTop >= wallsBottom &&
       newBottom <= wallsTop
     ) {
+      roomDivList = levelRoom[a.id]
       return true;
     }
   }
   return false;
 };
+
+enemiesInRoom = () =>{
+  for(a of enemiesClassInfo){
+    if(roomDivList == a) return a
+  }
+}
+
+let enemySteps = 1
+
+moveEnemy = (pPos , enimLastPos) =>{
+        if(pPos >= enimLastPos) ePos =  enimLastPos + enemySteps
+        else ePos = enimLastPos - enemySteps
+        return ePos
+}
 
 movePlayer = (py, px, ty, tx) => {
   let posY = playerBottomPos + py;
@@ -49,7 +66,7 @@ movePlayer = (py, px, ty, tx) => {
   let posR = posX + playerWidth;
   let posT = posY + playerHeight;
 
-  if (!wallsRun(posX, posY, posR, posT)) {
+  if (!wallsRun(wallsPosInfo , posX, posY, posR, posT)) {
     playerBottomPos = posY;
     playerLeftPos = posX;
     playerRightPos = posR;
@@ -59,6 +76,25 @@ movePlayer = (py, px, ty, tx) => {
     playerOne.style.left = playerLeftPos + "px";
 
     map_transform(ty, tx);
+  }
+
+  if (wallsRun(roomsPosInfo , posX, posY, posR, posT)) {
+    classListRoom = enemiesInRoom()
+    for(i=0 ; i < enemies.length ; i++){
+      if(enemies[i].classList.contains('tvRoom')){
+
+        enimLeftPos = parseInt(getComputedStyle(enemies[i]).left)
+        enimBottomPos = parseInt(getComputedStyle(enemies[i]).bottom)
+
+        setInterval(()=>{
+          enimLeftPos = moveEnemy(posX , enimLeftPos)
+          enimBottomPos = moveEnemy(posY , enimBottomPos)
+        } , 500)
+
+        enemies[i].style.left = enimLeftPos + 'px'
+        enemies[i].style.bottom = enimBottomPos + 'px'
+      }
+    }
   }
 };
 
@@ -106,11 +142,11 @@ keyDown_a = () => {
   }
 };
 
-player_stop = (intervalName, intervalVar) => {
+player_stop = (intervalName) => {
   clearInterval(intervalName);
 };
 
-/* key down call for move fuction */
+/* key down call for move function */
 
 player_move = (e) => {
   if (

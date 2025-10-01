@@ -1,5 +1,7 @@
 const playerOne = document.querySelector(".levelOne .player");
 const mapWalls = document.querySelectorAll(".levelOne .mapWalls");
+const levelRoom = document.querySelectorAll(".levelOne .levelRoom");
+const enemies = document.querySelectorAll(".levelOne .enemies");
 const mapLevel = document.querySelector(".levelOne");
 const mainMenu = document.querySelector(".mainMenu");
 const crosshair = document.querySelector(".crosshair")
@@ -12,19 +14,29 @@ let playerRightPos = playerLeftPos + playerWidth;
 let playerTopPos = playerBottomPos + playerHeight;
 
 wallsPosInfo = [];
+roomsPosInfo = [];
+enemiesPosInfo = [];
 
-for (i = 0; i < mapWalls.length; i++) {
-  wallsPosInfo.push({
-    id: i,
-    wallBottomPos: parseInt(getComputedStyle(mapWalls[i]).bottom),
-    wallLeftPos: parseInt(getComputedStyle(mapWalls[i]).left),
-    wallheight: parseInt(getComputedStyle(mapWalls[i]).height),
-    wallwidth: parseInt(getComputedStyle(mapWalls[i]).width),
-    wallTopPos:
-      parseInt(getComputedStyle(mapWalls[i]).bottom) +
-      parseInt(getComputedStyle(mapWalls[i]).height),
-    wallRightPos:
-      parseInt(getComputedStyle(mapWalls[i]).left) +
-      parseInt(getComputedStyle(mapWalls[i]).width),
-  });
+enemiesClassInfo = ['gymRoom' , 'bathRoom' , 'tvRoom' , 'hallRoom' , 'cokeRoom' , 'kitchenRoom'];
+
+infoPushToJson = (json , domClass) =>{
+  for (i = 0; i < domClass.length; i++) {
+    json.push({
+      id: i,
+      wallBottomPos: parseInt(getComputedStyle(domClass[i]).bottom),
+      wallLeftPos: parseInt(getComputedStyle(domClass[i]).left),
+      wallheight: parseInt(getComputedStyle(domClass[i]).height),
+      wallwidth: parseInt(getComputedStyle(domClass[i]).width),
+      wallTopPos:
+        parseInt(getComputedStyle(domClass[i]).bottom) +
+        parseInt(getComputedStyle(domClass[i]).height),
+      wallRightPos:
+        parseInt(getComputedStyle(domClass[i]).left) +
+        parseInt(getComputedStyle(domClass[i]).width),
+    });
+  }
 }
+
+infoPushToJson(wallsPosInfo , mapWalls)
+infoPushToJson(roomsPosInfo , levelRoom)
+
