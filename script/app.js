@@ -27,6 +27,7 @@ map_transform = (Y, X) => {
 /* key down functions */
 
 let roomDivList = false
+let playerInRoom = false
 
 wallsRun = ( json ,newLeft, newBottom, newRight, newTop) => {
   for (a of json) {
@@ -50,23 +51,22 @@ wallsRun = ( json ,newLeft, newBottom, newRight, newTop) => {
 
 enemiesInRoom = () =>{
   for(a of enemiesClassInfo){
-    if(roomDivList == a) return a
+    if(roomDivList.classList.contains(a)) return a
   }
 }
 
-let enemySteps = 1
+let enemySteps = 5
 
-moveEnemy = (pPos , enimLastPos) =>{
-        if(pPos >= enimLastPos) ePos =  enimLastPos + enemySteps
-        else ePos = enimLastPos - enemySteps
-        return ePos
-}
+let moveEnemyRight = false
+let moveEnemyLeft = false
 
 movePlayer = (py, px, ty, tx) => {
   let posY = playerBottomPos + py;
   let posX = playerLeftPos + px;
   let posR = posX + playerWidth;
   let posT = posY + playerHeight;
+
+  /* player wall collision */
 
   if (!wallsRun(wallsPosInfo , posX, posY, posR, posT)) {
     playerBottomPos = posY;
@@ -80,21 +80,17 @@ movePlayer = (py, px, ty, tx) => {
     map_transform(ty, tx);
   }
 
+  /* player entering room */
+
   if (wallsRun(roomsPosInfo , posX, posY, posR, posT)) {
     classListRoom = enemiesInRoom()
     for(i=0 ; i < enemies.length ; i++){
-      if(enemies[i].classList.contains('tvRoom')){
 
+      if(enemies[i].classList.contains(classListRoom)){
         enimLeftPos = parseInt(getComputedStyle(enemies[i]).left)
         enimBottomPos = parseInt(getComputedStyle(enemies[i]).bottom)
 
-        setInterval(()=>{
-          enimLeftPos = moveEnemy(posX , enimLeftPos)
-          enimBottomPos = moveEnemy(posY , enimBottomPos)
-        } , 500)
-
-        enemies[i].style.left = enimLeftPos + 'px'
-        enemies[i].style.bottom = enimBottomPos + 'px'
+        let enimClass = enemies[i]
       }
     }
   }

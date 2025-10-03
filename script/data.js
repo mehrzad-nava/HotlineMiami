@@ -42,4 +42,3 @@ infoPushToJson = (json , domClass) =>{
 
 infoPushToJson(wallsPosInfo , mapWalls)
 infoPushToJson(roomsPosInfo , levelRoom)
-
