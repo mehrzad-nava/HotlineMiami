@@ -16,6 +16,8 @@ let s_interval;
 let d_interval;
 let a_interval;
 
+let isMouseDown = false;
+
 map_transform = (Y, X) => {
   mapTranslateY += Y;
   mapTranslateX += X;
@@ -98,8 +100,18 @@ movePlayer = (py, px, ty, tx) => {
   }
 };
 
+
+playerWalkFunction = ()=>{
+  console.log('mmd')
+  if (isMouseDown == false) {
+    playerBody.classList.add('playerWalk')
+  }
+  playerLegs.classList.add('playerWalkLegs')
+}
+
 keyDown_w = () => {
   if (!w_key_down) {
+    playerWalkFunction()
     playerOne.style.transform = 'scale(3.2) rotate(-90deg)'
     w_interval = setInterval(() => {
       movePlayer(wallkSteps, 0, wallkSteps, 0);
@@ -114,6 +126,8 @@ keyDown_w = () => {
 
 keyDown_s = () => {
   if (!s_key_down) {
+    playerWalkFunction()
+
     playerOne.style.transform = 'scale(3.2) rotate(90deg)'
     s_interval = setInterval(() => {
       movePlayer(-wallkSteps, 0, -wallkSteps, 0);
@@ -124,6 +138,7 @@ keyDown_s = () => {
 
 keyDown_d = () => {
   if (!d_key_down) {
+    playerWalkFunction()
     playerOne.style.transform = 'scale(3.2) rotate(0deg)'
     d_interval = setInterval(() => {
       movePlayer(0, wallkSteps, 0, -wallkSteps);
@@ -134,6 +149,7 @@ keyDown_d = () => {
 
 keyDown_a = () => {
   if (!a_key_down) {
+    playerWalkFunction()
     playerOne.style.transform = 'scale(3.2) rotate(-180deg)'
     a_interval = setInterval(() => {
       movePlayer(0, -wallkSteps, 0, wallkSteps);
@@ -144,6 +160,8 @@ keyDown_a = () => {
 
 player_stop = (intervalName) => {
   clearInterval(intervalName);
+  playerBody.classList.remove('playerWalk')
+  playerLegs.classList.remove('playerWalkLegs')
 };
 
 /* key down call for move function */
@@ -220,6 +238,26 @@ document.addEventListener("keyup", (e) => {
   keyUp_player_move(e);
 });
 
+mapLevel.addEventListener("click" , ()=>{
+  playerBody.classList.add('playerPunch')
+  playerBody.classList.remove('playerWalk')
+  setTimeout(() => {
+  playerBody.classList.remove('playerPunch')
+  }, 250);
+})
+
+mapLevel.addEventListener("mousedown" , ()=>{
+  playerBody.classList.add('playerPunch')
+  playerBody.classList.remove('playerWalk')
+  isMouseDown = true
+})
+
+mapLevel.addEventListener("mouseup" , ()=>{
+  playerBody.classList.remove('playerPunch')
+  playerBody.classList.add('playerWalk')
+  isMouseDown = false
+})
+
 /* start game with click in menu btn */
 
 startGameClick = () => {
@@ -228,12 +266,12 @@ startGameClick = () => {
 };
 
 
-document.addEventListener('mousemove' , (e)=>{
-    if(!mapLevel.classList.contains('displayNone')){
-        let mouseCoordsX = e.pageX - 25
-        let mouseCoordsY = e.pageY - 25
-        crosshair.style.display = "block"
-        crosshair.style.left = mouseCoordsX + 'px'
-        crosshair.style.top = mouseCoordsY + 'px'        
-    }
-})
+// document.addEventListener('mousemove' , (e)=>{
+//     if(!mapLevel.classList.contains('displayNone')){
+//         let mouseCoordsX = e.pageX - 25
+//         let mouseCoordsY = e.pageY - 25
+//         crosshair.style.display = "block"
+//         crosshair.style.left = mouseCoordsX + 'px'
+//         crosshair.style.top = mouseCoordsY + 'px'        
+//     }
+// })

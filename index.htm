@@ -2,12 +2,13 @@
 <html lang="en">
   <head>
     <title>HOTLINE MIAMI</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style/style.css"/>
+    <link rel="stylesheet" href="style/keyframes.css"/>
     <link rel="icon" href="img/gameIcon.png">
   </head>
   <body>
     <div class="gameStage">
-      <div class="mainMenu displayNone">
+      <div class="mainMenu ">
         <div class="colorSwitchOverlay"></div>
         <div class="OverlayVHS"></div>
         <div class="menu">
@@ -23,8 +24,11 @@
       </div>
       <div class="levelOneWrapper">
         <div class="rgbFilter"></div>
-        <div class="levelOne ">
-          <div class="player"></div>
+        <div class="levelOne displayNone">
+          <div class="player">
+            <div class="playerBody"></div>
+            <div class="playerLegs"></div>
+          </div>
 
           <div class="room1 levelRoom tvRoom"></div>
           <div class="enemy1 enemies tvRoom"></div>
@@ -70,7 +74,7 @@
       </div>
       </div>
     </div>
-    <div class="crosshair"></div>
+    <!-- <div class="crosshair displayNone"></div> -->
     
     <script src="script/data.js"></script>
     <script src="script/app.js"></script>

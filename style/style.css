@@ -6,6 +6,8 @@ body{
     background: #000;
     overflow: hidden;
     user-select: none;
+    image-rendering: pixelated;
+
 }
 
 .displayNone{
@@ -14,26 +16,26 @@ body{
 
 @font-face {
     font-family: discoduck;
-    src: url(./fonts/discoduck.ttf);
+    src: url(../fonts/discoduck.ttf);
 }
 @font-face {
     font-family: fight;
-    src: url(./fonts/FIGHTT3_.ttf);
+    src: url(../fonts/FIGHTT3_.ttf);
 }
 
 @font-face {
     font-family: menuFont;
-    src: url(./fonts/justiceoutsemital.ttf);
+    src: url(../fonts/justiceoutsemital.ttf);
 }
 
 @font-face {
     font-family: menuFont1;
-    src: url(./fonts/Horsemen\ \(Demo\ Version\).otf);
+    src: url(../fonts/Horsemen\ \(Demo\ Version\).otf);
 }
 
 @font-face {
     font-family: menuFont2;
-    src: url(./fonts/justicesemital.ttf);
+    src: url(../fonts/justicesemital.ttf);
 }
 
 .gameStage{
@@ -53,15 +55,10 @@ body{
     animation: 10s mainMenuColorSwitch infinite linear;
 }   
 
-@keyframes mainMenuColorSwitch {
-    0%{filter: hue-rotate(0deg);}
-    100%{filter: hue-rotate(360deg);}
-}
-
 .gameStage .mainMenu .OverlayVHS{
     height: 100%;
     width: 100%;
-    background: url(./img/palmTree.gif) 90% 50%/ 1400px no-repeat;
+    background: url(../img/palmTree.gif) 90% 50%/ 1400px no-repeat;
     position: absolute;
     bottom: 0;
     mix-blend-mode: soft-light;
@@ -82,16 +79,6 @@ body{
     1s gameStart ease-out;
 }
 
-@keyframes gameStart {
-    0%{transform: scale(0);}
-    100%{transform: scale(1.2);}
-}
-
-@keyframes menuColorChangePrevent {
-    0%{filter: hue-rotate(360deg);}
-    100%{filter: hue-rotate(0deg);}
-}
-
 .gameStage .mainMenu .menu .gameName{
     font-size: 70px;
     font-family: menuFont1;
@@ -108,12 +95,6 @@ body{
     transition: 2s;
 }
 
-@keyframes gameNameSway {
-    0%{transform: rotate(-3deg);}
-    50%{transform: rotate(0);}
-    100%{transform: rotate(3deg);}
-}
-
 .gameStage .mainMenu .menu .gameName:hover{
     scale: 1.05;
 }
@@ -128,25 +109,6 @@ body{
     text-shadow: none;
 }
 
-@keyframes gameNameAnim {
-  0%   { transform: translate(7px, 0); }
-  6.25% { transform: translate(7px, 3px); }
-  12.5% { transform: translate(6px, 6px); }
-  18.75% { transform: translate3d(3px, 7px, 0); }
-  25%  { transform: translate(0, 7px); }
-  31.25% { transform: translate(-3px, 7px); }
-  37.5% { transform: translate(-6px, 6px); }
-  43.75% { transform: translate(-7px, 3px); }
-  50%  { transform: translate(-7px, 0); }
-  56.25% { transform: translate(-7px, -3px); }
-  62.5% { transform: translate(-6px, -6px); }
-  68.75% { transform: translate(-3px, -7px); }
-  75%  { transform: translate(0, -7px); }
-  81.25% { transform: translate(3px, -7px); }
-  87.5% { transform: translate(6px, -6px); }
-  93.75% { transform: translate(7px, -3px); }
-  100% { transform: translate(7px, 0); }
-}
 .gameStage .mainMenu .menu .menuOptions{
     animation: gameNameSway 15s alternate infinite linear;
 }
@@ -164,17 +126,10 @@ body{
     transition: .5s;
 }
 
-
 .gameStage .mainMenu .menu .menuOptions .option:hover{
     color: magenta;
     animation: textSway 2s .5s ease-in-out infinite;
     transform: translateX(3px);
-}
-
-@keyframes textSway {
-  0%   { transform: translateX(3px); }
-  50%  { transform: translateX(-3px); }
-  100% { transform: translateX(3px); }
 }
 
 /* level one */
@@ -186,16 +141,10 @@ body{
     cursor: none;
 }
 
-@keyframes mmd {
-    0%{rotate:-0.5deg;}
-    50%{rotate:0;}
-    100%{rotate:0.5deg;}
-}
-
 .levelOne{
     width: 100%;
     height: 170%;
-    background: url(img/map1-v2.png) no-repeat 50% / 100% 100%;
+    background: url(../img/map1-v2.png) no-repeat 50% / 100% 100%;
     transform: scale(0.6) translate(20px , -400px);  
     position: relative;
     transition: 0.4s ease-out;
@@ -215,7 +164,7 @@ body{
 .crosshair{
     height: 50px;
     width: 50px;
-    background: url(img/crosshair.gif) 50% / 50px no-repeat;
+    background: url(../img/crosshair.gif) 50% / 50px no-repeat;
     position: absolute;
     z-index: 2000;
     display: none;
@@ -226,11 +175,38 @@ body{
     width: 20px;
     height: 20px;
     transform: scale(3.2) rotate(-90deg);
-    background: url(img/sprites/player/walk/unarmed/sprPWalkUnarmed2_0.png) 50% / 100% no-repeat;
     position: absolute;
     left: 630px;
     bottom: 160px;
+    
     /* transition: 0.01s; */
+}
+
+.levelOne .player .playerBody{
+    background: url(../img/sprites/player/walk/unarmed/sprPWalkUnarmed_0.png) 50% / 100% no-repeat;
+    height: inherit;
+    width: inherit;
+}
+
+.playerPunch{
+    animation: playerPunch .8s infinite;
+}
+
+.playerWalk{
+    animation: playerWalkAnimBody .8s infinite;
+    position: relative;
+}
+.playerWalkLegs{
+    animation: playerWalkAnimLegs .8s infinite;
+}
+
+
+.playerLegs{
+    position: absolute;
+    top: 0;
+    height: inherit;
+    width: inherit;
+    z-index: -1;
 }
 
 .levelOne .enemies{
@@ -241,7 +217,7 @@ body{
     width: 20px;
     height: 20px;
     transform: scale(3.2);
-    background: url(img/sprites/enemy/walk/unarmed/sprEWalkUnarmed_1.png) 50% / 100% no-repeat;
+    background: url(../img/sprites/enemy/walk/unarmed/sprEWalkUnarmed_1.png) 50% / 100% no-repeat;
     bottom: 350px;
     left: 220px;
     transition: 0.01s linear;

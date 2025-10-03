@@ -1,0 +1,157 @@
+/* main menu hue change */
+
+@keyframes mainMenuColorSwitch {
+    0%{filter: hue-rotate(0deg);}
+    100%{filter: hue-rotate(360deg);}
+}
+
+@keyframes menuColorChangePrevent {
+    0%{filter: hue-rotate(360deg);}
+    100%{filter: hue-rotate(0deg);}
+}
+
+/* main menu scale & rotation */
+
+@keyframes gameStart {
+    0%{transform: scale(0);}
+    100%{transform: scale(1.2);}
+}
+
+@keyframes gameNameSway {
+    0%{transform: rotate(-3deg);}
+    50%{transform: rotate(0);}
+    100%{transform: rotate(3deg);}
+}
+
+@keyframes gameNameAnim {
+    0%   { transform: translate(7px, 0); }
+    6.25% { transform: translate(7px, 3px); }
+    12.5% { transform: translate(6px, 6px); }
+    18.75% { transform: translate3d(3px, 7px, 0); }
+    25%  { transform: translate(0, 7px); }
+    31.25% { transform: translate(-3px, 7px); }
+    37.5% { transform: translate(-6px, 6px); }
+    43.75% { transform: translate(-7px, 3px); }
+    50%  { transform: translate(-7px, 0); }
+    56.25% { transform: translate(-7px, -3px); }
+    62.5% { transform: translate(-6px, -6px); }
+    68.75% { transform: translate(-3px, -7px); }
+    75%  { transform: translate(0, -7px); }
+    81.25% { transform: translate(3px, -7px); }
+    87.5% { transform: translate(6px, -6px); }
+    93.75% { transform: translate(7px, -3px); }
+    100% { transform: translate(7px, 0); }
+  }
+
+  @keyframes textSway {
+    0%   { transform: translateX(3px); }
+    50%  { transform: translateX(-3px); }
+    100% { transform: translateX(3px); }
+  }
+
+  @keyframes mmd {
+    0%{rotate:-0.5deg;}
+    50%{rotate:0;}
+    100%{rotate:0.5deg;}
+}
+
+/* player walk anims */
+
+@keyframes playerWalkAnimBody {
+    0%{background: url(../img/sprites/player/walk/unarmed/sprPWalkUnarmed_0.png) 50% / 100% no-repeat;}
+    10%{background: url(../img/sprites/player/walk/unarmed/sprPWalkUnarmed_1.png) 50% / 100% no-repeat;}
+    30%{background: url(../img/sprites/player/walk/unarmed/sprPWalkUnarmed_2.png) 50% / 100% no-repeat;}
+    40%{background: url(../img/sprites/player/walk/unarmed/sprPWalkUnarmed_3.png) 50% / 100% no-repeat;}
+    50%{background: url(../img/sprites/player/walk/unarmed/sprPWalkUnarmed_4.png) 50% / 100% no-repeat;}
+    60%{background: url(../img/sprites/player/walk/unarmed/sprPWalkUnarmed_5.png) 50% / 100% no-repeat;}
+    70%{background: url(../img/sprites/player/walk/unarmed/sprPWalkUnarmed_6.png) 50% / 100% no-repeat;}
+    80%{background: url(../img/sprites/player/walk/unarmed/sprPWalkUnarmed_7.png) 50% / 100% no-repeat;}
+}
+
+@keyframes playerWalkAnimLegs {
+    0% { background: url(../img/sprites/player/walk/legs/sprLegs_0.png) 50% / 100% no-repeat; }
+    6.25% { background: url(../img/sprites/player/walk/legs/sprLegs_1.png) 50% / 100% no-repeat; }
+    12.5% { background: url(../img/sprites/player/walk/legs/sprLegs_2.png) 50% / 100% no-repeat; }
+    18.75% { background: url(../img/sprites/player/walk/legs/sprLegs_3.png) 50% / 100% no-repeat; }
+    25% { background: url(../img/sprites/player/walk/legs/sprLegs_4.png) 50% / 100% no-repeat; }
+    31.25% { background: url(../img/sprites/player/walk/legs/sprLegs_5.png) 50% / 100% no-repeat; }
+    37.5% { background: url(../img/sprites/player/walk/legs/sprLegs_6.png) 50% / 100% no-repeat; }
+    43.75% { background: url(../img/sprites/player/walk/legs/sprLegs_7.png) 50% / 100% no-repeat; }
+    50% { background: url(../img/sprites/player/walk/legs/sprLegs_8.png) 50% / 100% no-repeat; }
+    56.25% { background: url(../img/sprites/player/walk/legs/sprLegs_9.png) 50% / 100% no-repeat; }
+    62.5% { background: url(../img/sprites/player/walk/legs/sprLegs_10.png) 50% / 100% no-repeat; }
+    68.75% { background: url(../img/sprites/player/walk/legs/sprLegs_11.png) 50% / 100% no-repeat; }
+    75% { background: url(../img/sprites/player/walk/legs/sprLegs_12.png) 50% / 100% no-repeat; }
+    81.25% { background: url(../img/sprites/player/walk/legs/sprLegs_13.png) 50% / 100% no-repeat; }
+    87.5% { background: url(../img/sprites/player/walk/legs/sprLegs_14.png) 50% / 100% no-repeat; }
+    93.75% { background: url(../img/sprites/player/walk/legs/sprLegs_15.png) 50% / 100% no-repeat; }
+    100% { background: url(../img/sprites/player/walk/legs/sprLegs_15.png) 50% / 100% no-repeat; }
+}
+
+/* player attack anims */
+
+@keyframes playerPunch {
+    0%    { 
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_0.png) 0% / 150% no-repeat; 
+        transform: scaleY(1);
+    }
+    7.14% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_1.png) 0% / 150% no-repeat; 
+        transform: scaleY(1);
+    }
+    14.28% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_2.png) 0% / 150% no-repeat; 
+        transform: scaleY(1);
+    }
+    21.42% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_3.png) 0% / 150% no-repeat; 
+        transform: scaleY(1);
+    }
+    28.56% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_4.png) 0% / 150% no-repeat; 
+        transform: scaleY(1);
+    }
+    35.7% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_5.png) 0% / 150% no-repeat; 
+        transform: scaleY(1);
+    }
+    42.84% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_6.png) 0% / 150% no-repeat; 
+        transform: scaleY(1);
+    }
+
+    /*mirrored frames  */
+
+    50% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_6.png) 0% / 150% no-repeat; 
+        transform: scaleY(-1);
+    }
+    57.14% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_5.png) 0% / 150% no-repeat; 
+        transform: scaleY(-1);
+    }
+    64.28% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_4.png) 0% / 150% no-repeat; 
+        transform: scaleY(-1);
+    }
+    71.42% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_3.png) 0% / 150% no-repeat; 
+        transform: scaleY(-1);
+    }
+    78.56% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_2.png) 0% / 150% no-repeat; 
+        transform: scaleY(-1);
+    }
+    85.7% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_1.png) 0% / 150% no-repeat; 
+        transform: scaleY(-1);
+    }
+    92.84% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_0.png) 0% / 150% no-repeat; 
+        transform: scaleY(-1);
+    }
+    100% {
+        background: url(../img/sprites/player/attack/punch/sprPAttackPunch_0.png) 0% / 150% no-repeat; 
+        transform: scaleY(1);
+    }
+}
