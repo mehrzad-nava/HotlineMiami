@@ -16,6 +16,8 @@ let s_interval;
 let d_interval;
 let a_interval;
 
+var rotatePlayer = 90
+
 let isMouseDown = false;
 
 map_transform = (Y, X) => {
@@ -93,14 +95,16 @@ movePlayer = (py, px, ty, tx) => {
 
         if((playerEnemyDistanceX < 40 && playerEnemyDistanceX > -40)
         && (playerEnemyDistanceY < 40 && playerEnemyDistanceY > -40)
-        && (!enimClass.classList.contains('dead'))){
+        && (!enimClass.classList.contains('enemyDie'))){
           if(playerBody.classList.contains('playerPunch')){
-            enimClass.classList.add('dead')
+            enimClass.classList.add('enemyDie')
             console.log(enimClass + 'mordddddddddd ****');
           } 
           else{
             setTimeout(() => {
-              if(!enimClass.classList.contains('dead')) console.log('باختی خره')
+              if(!enimClass.classList.contains('enemyDie')) {
+                playerOne.classList.add('playerDie')
+              }
             }, 500);
           }
         }
@@ -121,7 +125,8 @@ playerWalkFunction = ()=>{
 keyDown_w = () => {
   if (!w_key_down) {
     playerWalkFunction()
-    playerOne.style.transform = 'scale(3.2) rotate(-90deg)'
+    rotatePlayer = -90
+    playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     w_interval = setInterval(() => {
       movePlayer(wallkSteps, 0, wallkSteps, 0);
       if (!transformStart) {
@@ -136,8 +141,8 @@ keyDown_w = () => {
 keyDown_s = () => {
   if (!s_key_down) {
     playerWalkFunction()
-
-    playerOne.style.transform = 'scale(3.2) rotate(90deg)'
+    rotatePlayer = 90
+    playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     s_interval = setInterval(() => {
       movePlayer(-wallkSteps, 0, -wallkSteps, 0);
     }, timeMove);
@@ -148,7 +153,8 @@ keyDown_s = () => {
 keyDown_d = () => {
   if (!d_key_down) {
     playerWalkFunction()
-    playerOne.style.transform = 'scale(3.2) rotate(0deg)'
+    rotatePlayer = 0
+    playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     d_interval = setInterval(() => {
       movePlayer(0, wallkSteps, 0, -wallkSteps);
     }, timeMove);
@@ -159,7 +165,8 @@ keyDown_d = () => {
 keyDown_a = () => {
   if (!a_key_down) {
     playerWalkFunction()
-    playerOne.style.transform = 'scale(3.2) rotate(-180deg)'
+    rotatePlayer = -180
+    playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     a_interval = setInterval(() => {
       movePlayer(0, -wallkSteps, 0, wallkSteps);
     }, timeMove);
