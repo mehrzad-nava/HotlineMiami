@@ -215,15 +215,36 @@ body{
 
 .levelOne .enemies{
     position: absolute;
-}
-
-.levelOne .enemy1{
     width: 20px;
     height: 20px;
     transform: scale(3.2);
+    transition: 0.01s linear;   
+    background: url(../img/sprites/enemy/walk/unarmed/sprEWalkUnarmed_1.png) 50% / 100% no-repeat;
+}
+
+.levelOne .enemy1{
     bottom: 350px;
     left: 220px;
-    transition: 0.01s linear;
+}
+
+.levelOne .enemy2{
+    bottom: 170px;
+    left: 120px;
+}
+
+.levelOne .enemy3{
+    bottom: 800px;
+    left: 120px;
+}
+
+.levelOne .enemy4{
+    bottom: 800px;
+    left: 350px;
+}
+
+.levelOne .enemy5{
+    bottom: 700px;
+    left: 500px;
 }
 
 .enemyBody{
@@ -260,6 +281,34 @@ body{
     height: 440px;
     bottom: 140px;
     left: 40px;
+}
+
+.levelOne .room2{
+    width: 345px;
+    height: 378px;
+    bottom: 585px;
+    left: 243px;
+}
+
+.levelOne .room3{
+    width: 195px;
+    height: 310px;
+    bottom: 585px;
+    left: 40px;
+}
+
+.levelOne .room4{
+    width: 420px;
+    height: 380px;
+    bottom: 585px;
+    left: 810px;
+}
+
+.levelOne .room5{
+    width: 420px;
+    height: 320px;
+    bottom: 130px;
+    left: 810px;
 }
 
 .levelOne .mapWalls{
