@@ -178,6 +178,7 @@ body{
     position: absolute;
     left: 630px;
     bottom: 160px;
+    z-index: 2;
     
     /* transition: 0.01s; */
 }
@@ -192,6 +193,10 @@ body{
     animation: playerPunch .8s infinite;
 }
 
+.playerDie{
+    background: url(../img/sprites/player/die/blunt&extra/sprPBackBlunt2_1.png) 50% / 110% no-repeat;
+}
+
 .playerWalk{
     animation: playerWalkAnimBody .8s infinite;
     position: relative;
@@ -199,7 +204,6 @@ body{
 .playerWalkLegs{
     animation: playerWalkAnimLegs .8s infinite;
 }
-
 
 .playerLegs{
     position: absolute;
@@ -217,10 +221,34 @@ body{
     width: 20px;
     height: 20px;
     transform: scale(3.2);
-    background: url(../img/sprites/enemy/walk/unarmed/sprEWalkUnarmed_1.png) 50% / 100% no-repeat;
     bottom: 350px;
     left: 220px;
     transition: 0.01s linear;
+}
+
+.enemyBody{
+    background: url(../img/sprites/enemy/walk/unarmed/sprEWalkUnarmed_1.png) 50% / 100% no-repeat;
+    height: inherit;
+    width: inherit;
+    position: absolute;
+}
+
+.enemyDie{
+    background: url(../img/sprites/enemy/die/blunt/sprEBluntKill_2.png) 50% / 110% no-repeat;
+    transform: scale(-1.3);
+    z-index: 1;
+}
+
+.bloodPool{
+    height: 20px;
+    width: 20px;
+    background: url(../img/sprites/blood/sprBloodPool_65.png) 50% / 100% no-repeat;
+    animation: bloodPool 5s linear forwards;
+    z-index: 1;
+    filter: brightness(0) saturate(100%) invert(11%) sepia(100%) saturate(7085%) hue-rotate(357deg) brightness(84%) contrast(126%);
+    position: absolute;
+    left: -6px;
+    z-index: -1;
 }
 
 .levelOne .levelRoom{
