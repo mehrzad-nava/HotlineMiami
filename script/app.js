@@ -55,11 +55,6 @@ enemiesInRoom = () =>{
   }
 }
 
-let enemySteps = 5
-
-let moveEnemyRight = false
-let moveEnemyLeft = false
-
 movePlayer = (py, px, ty, tx) => {
   let posY = playerBottomPos + py;
   let posX = playerLeftPos + px;
@@ -87,10 +82,29 @@ movePlayer = (py, px, ty, tx) => {
     for(i=0 ; i < enemies.length ; i++){
 
       if(enemies[i].classList.contains(classListRoom)){
+
         enimLeftPos = parseInt(getComputedStyle(enemies[i]).left)
         enimBottomPos = parseInt(getComputedStyle(enemies[i]).bottom)
 
         let enimClass = enemies[i]
+
+        let playerEnemyDistanceX = posX - enimLeftPos
+        let playerEnemyDistanceY = posY - enimBottomPos
+
+        if((playerEnemyDistanceX < 40 && playerEnemyDistanceX > -40)
+        && (playerEnemyDistanceY < 40 && playerEnemyDistanceY > -40)
+        && (!enimClass.classList.contains('dead'))){
+          if(playerBody.classList.contains('playerPunch')){
+            enimClass.classList.add('dead')
+            console.log(enimClass + 'mordddddddddd ****');
+          } 
+          else{
+            setTimeout(() => {
+              if(!enimClass.classList.contains('dead')) console.log('باختی خره')
+            }, 500);
+          }
+        }
+        
       }
     }
   }
@@ -98,7 +112,6 @@ movePlayer = (py, px, ty, tx) => {
 
 
 playerWalkFunction = ()=>{
-  console.log('mmd')
   if (isMouseDown == false) {
     playerBody.classList.add('playerWalk')
   }

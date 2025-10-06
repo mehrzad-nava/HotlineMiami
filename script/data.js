@@ -20,7 +20,7 @@ wallsPosInfo = [];
 roomsPosInfo = [];
 enemiesPosInfo = [];
 
-enemiesClassInfo = ['gymRoom' , 'bathRoom' , 'tvRoom' , 'hallRoom' , 'cokeRoom' , 'kitchenRoom'];
+enemiesClassInfo = ['gymRoom' , 'bathRoom' , 'tvRoom' , 'cokeRoom' , 'kitchenRoom'];
 
 infoPushToJson = (json , domClass) =>{
   for (i = 0; i < domClass.length; i++) {
