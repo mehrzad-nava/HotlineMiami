@@ -86,6 +86,13 @@ enemyEvent = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
   if((playerEnemyDistanceX < 40 && playerEnemyDistanceX > -40)
   && (playerEnemyDistanceY < 40 && playerEnemyDistanceY > -40)
   && (!enimInRoomClassName.classList.contains('enemyDie'))){
+    if (!enimInRoomClassName.classList.contains('enemyDie')) {
+      enimInRoomClassName.classList.add('enemyAttackBat')
+      playerPunchAudio.play()
+      setTimeout(() => {
+        enimInRoomClassName.classList.remove('enemyAttackBat')
+      }, 300);
+    }
     if(playerBody.classList.contains('playerPunch')){
       enimInRoomClassName.classList.add('enemyDie')
     } 
@@ -94,7 +101,7 @@ enemyEvent = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
         if(!enimInRoomClassName.classList.contains('enemyDie')) {
           playerOne.classList.add('playerDie')
         }
-      }, 500);
+      }, 300);
     }
   }
 }

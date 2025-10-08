@@ -162,3 +162,18 @@
     0%{transform: scale(.1);}
     100%{transform: scale(.7);}
 }
+
+/* enemy attack keyframes */
+
+@keyframes enemyAttackBat {
+ 0%{background: url(../img/sprites/enemy/attack/bat/sprEAttackBat_1.png) 50% -50% / 100% no-repeat;}
+  12.5%{background: url(../img/sprites/enemy/attack/bat/sprEAttackBat_2.png) 50% -50% / 100% no-repeat;}
+  25%{background: url(../img/sprites/enemy/attack/bat/sprEAttackBat_3.png) 50% -50% / 100% no-repeat;}
+  37.5%{background: url(../img/sprites/enemy/attack/bat/sprEAttackBat_4.png) 50% -50% / 100% no-repeat;}
+  50%{background: url(../img/sprites/enemy/attack/bat/sprEAttackBat_5.png) 50% -50% / 100% no-repeat;}
+  62.5%{background: url(../img/sprites/enemy/attack/bat/sprEAttackBat_6.png) 50% -50% / 100% no-repeat;}
+  75%{background: url(../img/sprites/enemy/attack/bat/sprEAttackBat_7.png) 50% -50% / 100% no-repeat;}
+  87.5%{background: url(../img/sprites/enemy/attack/bat/sprEAttackBat_8.png) 50% -50% / 100% no-repeat;}
+    100%{background: url(../img/sprites/enemy/attack/bat/sprEAttackBat_0.png) 50% -50% / 100% no-repeat;}
+}
+

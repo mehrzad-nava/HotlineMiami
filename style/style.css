@@ -256,8 +256,13 @@ body{
     left: 500px;
 }
 
+.enemies.enemyAttackBat > .enemyBody{
+    animation: enemyAttackBat .3s linear infinite;
+    transform: scale(2);
+}
+
 .enemyBody{
-    background: url(../img/sprites/enemy/walk/unarmed/sprEWalkUnarmed_1.png) 50% / 100% no-repeat;
+    background: url(../img/sprites/enemy/walk/bat/sprEWalkBat_0.png) 50% -70% / 75% no-repeat;
     height: inherit;
     width: inherit;
     position: absolute;
@@ -332,7 +337,7 @@ body{
 .levelOne .allDoor{
     width: 30px;
     height: 70px;
-    transform-origin: 50% 10%;
+    transform-origin: 80% 5%;
     transition: 0.2s;
 }
 
@@ -341,10 +346,10 @@ body{
     content: '';
     width: 7px;
     height: 100%;
-    background-color: rgb(122, 30, 30);
+    background-color: #5d250e;
     left: 17px;
     bottom: 0;
-    box-shadow: -10px 0 10px #222;
+    box-shadow: 5px 0 20px #000;
 }
 
 .levelOne .allDoor.topDown::after{
