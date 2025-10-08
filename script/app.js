@@ -51,7 +51,7 @@ wallsRun = ( json ,newLeft, newBottom, newRight, newTop) => {
     ) {
       roomDivList = levelRoom[a.id]
       if(json == wallsPosInfo && mapWalls[a.id].classList.contains('allDoor')){
-        if (!mapWalls[a.id].classList.contains('openDoor')) doorOpenAudio.play();
+        if (!mapWalls[a.id].classList.contains('openDoor'))doorOpenAudio.play();
         mapWalls[a.id].classList.add('openDoor')
         return false
       }
@@ -93,7 +93,6 @@ enemyEvent = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
       setTimeout(() => {
         if(!enimInRoomClassName.classList.contains('enemyDie')) {
           playerOne.classList.add('playerDie')
-          playerOne.style.transform = `scale(3.2) rotate(${degree}deg)`
         }
       }, 500);
     }
@@ -254,8 +253,11 @@ mapLevel.addEventListener("click" , ()=>{
 })
 
 mapLevel.addEventListener("mousedown" , ()=>{
-  playerPunchAudio.play()
-  playerPunchAudio.loop = true
+  if (!playerOne.classList.contains('playerDie')) {
+    playerPunchAudio.play()
+    playerPunchAudio.loop = true
+  }
+
   playerBody.classList.add('playerPunch')
   playerBody.classList.remove('playerWalk')
   isMouseDown = true
