@@ -112,12 +112,12 @@ movePlayer = (py, px, ty, tx) => {
         && (!enimClass.classList.contains('enemyDie'))){
           if(playerBody.classList.contains('playerPunch')){
             enimClass.classList.add('enemyDie')
-            console.log(enimClass + 'mordddddddddd ****');
           } 
           else{
             setTimeout(() => {
               if(!enimClass.classList.contains('enemyDie')) {
                 playerOne.classList.add('playerDie')
+                playerOne.style.transform = `scale(3.2) rotate(${degree}deg)`
               }
             }, 500);
           }
