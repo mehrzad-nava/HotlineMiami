@@ -7,8 +7,13 @@
     <link rel="icon" href="img/gameIcon.png">
   </head>
   <body>
+    <audio src="audio/gameMusic/mainMenuAudio.m4a" id="mainMenuAudio" autoplay loop></audio>
+    <audio src="audio/gameMusic/levelOneAudio.m4a" id="levelOneAudio" loop></audio>
+    <audio src="audio/gameMusic/levelTwoAudio.m4a" id="levelTwoAudio" loop></audio>
+    <audio src="audio/sfx/playerPunchAudio.wav" id="playerPunchAudio"></audio>
+    <audio src="audio/sfx/doorOpenAudio.wav" id="doorOpenAudio"></audio>
     <div class="gameStage">
-      <div class="mainMenu displayNone">
+      <div class="mainMenu ">
         <div class="colorSwitchOverlay"></div>
         <div class="OverlayVHS"></div>
         <div class="menu">
@@ -24,7 +29,7 @@
       </div>
       <div class="levelOneWrapper">
         <div class="rgbFilter"></div>
-        <div class="levelOne ">
+        <div class="levelOne displayNone">
           <div class="player">
             <div class="playerBody"></div>
             <div class="playerLegs"></div>

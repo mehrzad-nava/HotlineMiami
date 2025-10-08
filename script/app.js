@@ -20,6 +20,12 @@ var rotatePlayer = 90
 
 let isMouseDown = false;
 
+mainMenu.addEventListener('click', (e) => {
+  if (!e.target.classList.contains('startGame')) {
+    mainMenuAudio.play()        
+  }
+});
+
 map_transform = (Y, X) => {
   mapTranslateY += Y;
   mapTranslateX += X;
@@ -46,6 +52,7 @@ wallsRun = ( json ,newLeft, newBottom, newRight, newTop) => {
     ) {
       roomDivList = levelRoom[a.id]
       if(json == wallsPosInfo && mapWalls[a.id].classList.contains('allDoor')){
+        if (!mapWalls[a.id].classList.contains('openDoor')) doorOpenAudio.play();
         mapWalls[a.id].classList.add('openDoor')
         return false
       }
@@ -98,7 +105,6 @@ movePlayer = (py, px, ty, tx) => {
         let angle = Math.atan2(enemyDegreeY , enemyDegreeX)
         let degree = Math.round(angle*180 / Math.PI)
 
-        console.log(degree);
         if(!enemies[i].classList.contains('enemyDie')){
           enemies[i].style.transform = `scale(3.2) rotate(${-degree}deg)`
         }
@@ -277,12 +283,15 @@ mapLevel.addEventListener("click" , ()=>{
 })
 
 mapLevel.addEventListener("mousedown" , ()=>{
+  playerPunchAudio.play()
+  playerPunchAudio.loop = true
   playerBody.classList.add('playerPunch')
   playerBody.classList.remove('playerWalk')
   isMouseDown = true
 })
 
 mapLevel.addEventListener("mouseup" , ()=>{
+  playerPunchAudio.loop = false
   playerBody.classList.remove('playerPunch')
   playerBody.classList.add('playerWalk')
   isMouseDown = false
@@ -291,6 +300,8 @@ mapLevel.addEventListener("mouseup" , ()=>{
 /* start game with click in menu btn */
 
 startGameClick = () => {
+  mainMenuAudio.pause()
+  levelOneAudio.play()
   mainMenu.classList.add("displayNone");
   mapLevel.classList.remove("displayNone");
 };
