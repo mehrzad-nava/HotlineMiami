@@ -45,6 +45,10 @@ wallsRun = ( json ,newLeft, newBottom, newRight, newTop) => {
       newBottom <= wallsTop
     ) {
       roomDivList = levelRoom[a.id]
+      if(json == wallsPosInfo && mapWalls[a.id].classList.contains('allDoor')){
+        mapWalls[a.id].classList.add('openDoor')
+        return false
+      }
       return true;
     }
   }
@@ -88,6 +92,16 @@ movePlayer = (py, px, ty, tx) => {
         enimLeftPos = parseInt(getComputedStyle(enemies[i]).left)
         enimBottomPos = parseInt(getComputedStyle(enemies[i]).bottom)
 
+        let enemyDegreeX = posX - enimLeftPos
+        let enemyDegreeY = posY - enimBottomPos
+
+        let angle = Math.atan2(enemyDegreeY , enemyDegreeX)
+        let degree = Math.round(angle*180 / Math.PI)
+
+        console.log(degree);
+        if(!enemies[i].classList.contains('enemyDie')){
+          enemies[i].style.transform = `scale(3.2) rotate(${-degree}deg)`
+        }
         let enimClass = enemies[i]
 
         let playerEnemyDistanceX = posX - enimLeftPos

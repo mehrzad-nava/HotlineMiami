@@ -39,7 +39,7 @@ body{
 }
 
 .gameStage{
-    margin: 50px auto;
+    margin: 0px auto;
     width: 1300px;
     height: 700px;
     background: #000;
@@ -327,6 +327,66 @@ body{
 
 .levelOne .mapWalls{
     position: absolute;
+}
+
+.levelOne .allDoor{
+    width: 30px;
+    height: 70px;
+    transform-origin: 50% 10%;
+    transition: 0.2s;
+}
+
+.levelOne .allDoor::after{
+    position: absolute;
+    content: '';
+    width: 7px;
+    height: 100%;
+    background-color: rgb(122, 30, 30);
+    left: 17px;
+    bottom: 0;
+    box-shadow: -10px 0 10px #222;
+}
+
+.levelOne .allDoor.topDown{
+    transform: rotate(90deg);
+    transform-origin: 60% 10%;
+}
+
+.levelOne .allDoor.openDoor{
+    transform: rotate(90deg);
+}
+
+.levelOne .allDoor.topDown.openDoor{
+    transform: rotate(180deg);
+}
+
+.levelOne .allDoor.door2.openDoor{
+    transform: rotate(-90deg);
+}
+
+.levelOne .door1{
+    bottom: 400px;
+    left: 435px;
+}
+
+.levelOne .door2{
+    bottom: 210px;
+    left: 785px;
+}
+
+.levelOne .door3{
+    bottom: 530px;
+    left: 140px;
+}
+
+.levelOne .door4{
+    bottom: 530px;
+    left: 1055px;
+}
+
+.levelOne .door5{
+    bottom: 720px;
+    left: 575px;
 }
 
 /* line height */
