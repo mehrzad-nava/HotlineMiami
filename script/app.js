@@ -1,24 +1,23 @@
 /* map transform with key down */
+var wallkSteps = 10;
+var timeMove = 25;
+var mapTranslateX = 20;
+var mapTranslateY = -500;
+var transformStart = false;
 
-let wallkSteps = 10;
-let timeMove = 25;
-let mapTranslateX = 20;
-let mapTranslateY = -500;
-let transformStart = false;
+var w_key_down = false;
+var s_key_down = false;
+var d_key_down = false;
+var a_key_down = false;
 
-let w_key_down = false;
-let s_key_down = false;
-let d_key_down = false;
-let a_key_down = false;
-
-let w_interval;
-let s_interval;
-let d_interval;
-let a_interval;
+var w_interval;
+var s_interval;
+var d_interval;
+var a_interval;
 
 var rotatePlayer = 90
 
-let isMouseDown = false;
+var isMouseDown = false;
 
 map_transform = (Y, X) => {
   mapTranslateY += Y;
@@ -28,8 +27,8 @@ map_transform = (Y, X) => {
 
 /* key down functions */
 
-let roomDivList = false
-let playerInRoom = false
+var roomDivList = false
+var playerInRoom = false
 
 wallsRun = ( json ,newLeft, newBottom, newRight, newTop) => {
   for (a of json) {
@@ -61,6 +60,39 @@ enemiesInRoom = () =>{
   }
 }
 
+enemiesRotation = (playerX , playerY , enimX , enimY) =>{
+  let enemyDegreeX = playerX - enimX
+  let enemyDegreeY = playerY - enimY
+
+  let angle = Math.atan2(enemyDegreeY , enemyDegreeX)
+  let degree = Math.round(angle*180 / Math.PI)
+
+  if(!enemies[i].classList.contains('enemyDie')){
+    enemies[i].style.transform = `scale(3.2) rotate(${-degree}deg)`
+  }
+}
+
+enemyEvent = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
+  let playerEnemyDistanceX = playerX - enimX
+  let playerEnemyDistanceY = playerY - enimY
+
+  if((playerEnemyDistanceX < 40 && playerEnemyDistanceX > -40)
+  && (playerEnemyDistanceY < 40 && playerEnemyDistanceY > -40)
+  && (!enimInRoomClassName.classList.contains('enemyDie'))){
+    if(playerBody.classList.contains('playerPunch')){
+      enimInRoomClassName.classList.add('enemyDie')
+    } 
+    else{
+      setTimeout(() => {
+        if(!enimInRoomClassName.classList.contains('enemyDie')) {
+          playerOne.classList.add('playerDie')
+          playerOne.style.transform = `scale(3.2) rotate(${degree}deg)`
+        }
+      }, 500);
+    }
+  }
+}
+
 movePlayer = (py, px, ty, tx) => {
   let posY = playerBottomPos + py;
   let posX = playerLeftPos + px;
@@ -89,40 +121,12 @@ movePlayer = (py, px, ty, tx) => {
 
       if(enemies[i].classList.contains(classListRoom)){
 
-        enimLeftPos = parseInt(getComputedStyle(enemies[i]).left)
-        enimBottomPos = parseInt(getComputedStyle(enemies[i]).bottom)
-
-        let enemyDegreeX = posX - enimLeftPos
-        let enemyDegreeY = posY - enimBottomPos
-
-        let angle = Math.atan2(enemyDegreeY , enemyDegreeX)
-        let degree = Math.round(angle*180 / Math.PI)
-
-        console.log(degree);
-        if(!enemies[i].classList.contains('enemyDie')){
-          enemies[i].style.transform = `scale(3.2) rotate(${-degree}deg)`
-        }
+        let enimLeftPos = parseInt(getComputedStyle(enemies[i]).left)
+        let enimBottomPos = parseInt(getComputedStyle(enemies[i]).bottom)
         let enimClass = enemies[i]
 
-        let playerEnemyDistanceX = posX - enimLeftPos
-        let playerEnemyDistanceY = posY - enimBottomPos
-
-        if((playerEnemyDistanceX < 40 && playerEnemyDistanceX > -40)
-        && (playerEnemyDistanceY < 40 && playerEnemyDistanceY > -40)
-        && (!enimClass.classList.contains('enemyDie'))){
-          if(playerBody.classList.contains('playerPunch')){
-            enimClass.classList.add('enemyDie')
-          } 
-          else{
-            setTimeout(() => {
-              if(!enimClass.classList.contains('enemyDie')) {
-                playerOne.classList.add('playerDie')
-                playerOne.style.transform = `scale(3.2) rotate(${degree}deg)`
-              }
-            }, 500);
-          }
-        }
-        
+        enemiesRotation(posX, posY , enimLeftPos  , enimBottomPos)
+        enemyEvent(posX, posY , enimLeftPos  , enimBottomPos , enimClass)
       }
     }
   }
@@ -135,6 +139,8 @@ playerWalkFunction = ()=>{
   }
   playerLegs.classList.add('playerWalkLegs')
 }
+
+/* key down functions */
 
 keyDown_w = () => {
   if (!w_key_down) {
@@ -197,62 +203,26 @@ player_stop = (intervalName) => {
 /* key down call for move function */
 
 player_move = (e) => {
-  if (
-    e.key.toLowerCase() == "w" ||
-    e.key.toLowerCase() == "ص" ||
-    e.key == "ArrowUp"
-  )
-    keyDown_w();
-  if (
-    e.key.toLowerCase() == "s" ||
-    e.key.toLowerCase() == "س" ||
-    e.key == "ArrowDown"
-  )
-    keyDown_s();
-  if (
-    e.key.toLowerCase() == "d" ||
-    e.key.toLowerCase() == "ی" ||
-    e.key == "ArrowRight"
-  )
-    keyDown_d();
-  if (
-    e.key.toLowerCase() == "a" ||
-    e.key.toLowerCase() == "ش" ||
-    e.key == "ArrowLeft"
-  )
-    keyDown_a();
+  if (e.key.toLowerCase() == "w" ||e.key.toLowerCase() == "ص" ||e.key == "ArrowUp") keyDown_w();
+  if (e.key.toLowerCase() == "s" ||e.key.toLowerCase() == "س" ||e.key == "ArrowDown") keyDown_s();
+  if (e.key.toLowerCase() == "d" ||e.key.toLowerCase() == "ی" ||e.key == "ArrowRight") keyDown_d();
+  if (e.key.toLowerCase() == "a" ||e.key.toLowerCase() == "ش" ||e.key == "ArrowLeft") keyDown_a();
 };
 
 keyUp_player_move = (e) => {
-  if (
-    e.key.toLowerCase() == "w" ||
-    e.key.toLowerCase() == "ص" ||
-    e.key == "ArrowUp"
-  ) {
+  if (e.key.toLowerCase() == "w" || e.key.toLowerCase() == "ص" || e.key == "ArrowUp") {
     player_stop(w_interval);
     w_key_down = false;
   }
-  if (
-    e.key.toLowerCase() == "s" ||
-    e.key.toLowerCase() == "س" ||
-    e.key == "ArrowDown"
-  ) {
+  if (e.key.toLowerCase() == "s" ||e.key.toLowerCase() == "س" ||e.key == "ArrowDown") {
     player_stop(s_interval);
     s_key_down = false;
   }
-  if (
-    e.key.toLowerCase() == "d" ||
-    e.key.toLowerCase() == "ی" ||
-    e.key == "ArrowRight"
-  ) {
+  if (e.key.toLowerCase() == "d" ||e.key.toLowerCase() == "ی" ||e.key == "ArrowRight") {
     player_stop(d_interval);
     d_key_down = false;
   }
-  if (
-    e.key.toLowerCase() == "a" ||
-    e.key.toLowerCase() == "ش" ||
-    e.key == "ArrowLeft"
-  ) {
+  if (e.key.toLowerCase() == "a" ||e.key.toLowerCase() == "ش" ||e.key == "ArrowLeft") {
     player_stop(a_interval);
     a_key_down = false;
   }
@@ -261,11 +231,11 @@ keyUp_player_move = (e) => {
 /* key down event listener */
 
 document.addEventListener("keydown", (e) => {
-  player_move(e);
+  if(!playerOne.classList.contains('playerDie')) player_move(e);
 });
 
 document.addEventListener("keyup", (e) => {
-  keyUp_player_move(e);
+  if(!playerOne.classList.contains('playerDie')) keyUp_player_move(e);
 });
 
 mapLevel.addEventListener("click" , ()=>{
@@ -294,14 +264,3 @@ startGameClick = () => {
   mainMenu.classList.add("displayNone");
   mapLevel.classList.remove("displayNone");
 };
-
-
-// document.addEventListener('mousemove' , (e)=>{
-//     if(!mapLevel.classList.contains('displayNone')){
-//         let mouseCoordsX = e.pageX - 25
-//         let mouseCoordsY = e.pageY - 25
-//         crosshair.style.display = "block"
-//         crosshair.style.left = mouseCoordsX + 'px'
-//         crosshair.style.top = mouseCoordsY + 'px'        
-//     }
-// })
