@@ -1,6 +1,6 @@
 /* map transform with key down */
 var wallkSteps = 10;
-var timeMove = 60;
+var timeMove = 25;
 var mapTranslateX = 20;
 var mapTranslateY = -500;
 var transformStart = false;
@@ -19,8 +19,6 @@ var rotatePlayer = 90
 
 var roomDivList = false
 var playerInRoom = false
-
-var isMouseDown = false;
 
 map_transform = (Y, X) => {
   mapTranslateY += Y;
@@ -152,54 +150,54 @@ playerWalkFunction = ()=>{
 
 /* key down functions */
 
-keyDown_w = () => {
+keyDown_w = (time , step) => {
   if (!w_key_down) {
     playerWalkFunction()
     rotatePlayer = -90
     playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     w_interval = setInterval(() => {
-      movePlayer(wallkSteps, 0, wallkSteps, 0);
+      movePlayer(step, 0, step, 0);
       if (!transformStart) {
         mapTranslateY = -550;
         transformStart = true;
       }
-    }, timeMove);
+    }, time);
     w_key_down = true;
   }
 };
 
-keyDown_s = () => {
+keyDown_s = (time , step) => {
   if (!s_key_down) {
     playerWalkFunction()
     rotatePlayer = 90
     playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     s_interval = setInterval(() => {
-      movePlayer(-wallkSteps, 0, -wallkSteps, 0);
-    }, timeMove);
+      movePlayer(-step, 0, -step, 0);
+    }, time);
     s_key_down = true;
   }
 };
 
-keyDown_d = () => {
+keyDown_d = (time , step) => {
   if (!d_key_down) {
     playerWalkFunction()
     rotatePlayer = 0
     playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     d_interval = setInterval(() => {
-      movePlayer(0, wallkSteps, 0, -wallkSteps);
-    }, timeMove);
+      movePlayer(0, step, 0, -step);
+    }, time);
     d_key_down = true;
   }
 };
 
-keyDown_a = () => {
+keyDown_a = (time , step) => {
   if (!a_key_down) {
     playerWalkFunction()
     rotatePlayer = -180
     playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     a_interval = setInterval(() => {
-      movePlayer(0, -wallkSteps, 0, wallkSteps);
-    }, timeMove);
+      movePlayer(0, -step, 0, step);
+    }, time);
     a_key_down = true;
   }
 };
@@ -213,10 +211,10 @@ player_stop = (intervalName) => {
 /* key down call for move function */
 
 player_move = (e) => {
-  if (e.key.toLowerCase() == "w" ||e.key.toLowerCase() == "ص" ||e.key == "ArrowUp") keyDown_w();
-  if (e.key.toLowerCase() == "s" ||e.key.toLowerCase() == "س" ||e.key == "ArrowDown") keyDown_s();
-  if (e.key.toLowerCase() == "d" ||e.key.toLowerCase() == "ی" ||e.key == "ArrowRight") keyDown_d();
-  if (e.key.toLowerCase() == "a" ||e.key.toLowerCase() == "ش" ||e.key == "ArrowLeft") keyDown_a();
+  if (e.key.toLowerCase() == "w" ||e.key.toLowerCase() == "ص" ||e.key == "ArrowUp") keyDown_w(timeMove , wallkSteps);
+  if (e.key.toLowerCase() == "s" ||e.key.toLowerCase() == "س" ||e.key == "ArrowDown") keyDown_s(timeMove , wallkSteps);
+  if (e.key.toLowerCase() == "d" ||e.key.toLowerCase() == "ی" ||e.key == "ArrowRight") keyDown_d(timeMove , wallkSteps);
+  if (e.key.toLowerCase() == "a" ||e.key.toLowerCase() == "ش" ||e.key == "ArrowLeft") keyDown_a(timeMove , wallkSteps);
 };
 
 keyUp_player_move = (e) => {
