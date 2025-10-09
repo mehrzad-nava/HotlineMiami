@@ -51,7 +51,7 @@ wallsRun = ( json ,newLeft, newBottom, newRight, newTop) => {
     ) {
       roomDivList = levelRoom[a.id]
       if(json == wallsPosInfo && mapWalls[a.id].classList.contains('allDoor')){
-        if (!mapWalls[a.id].classList.contains('openDoor'))doorOpenAudio.play();
+        if (!mapWalls[a.id].classList.contains('openDoor')) doorOpenAudio.play();
         mapWalls[a.id].classList.add('openDoor')
         return false
       }
@@ -79,6 +79,9 @@ enemiesRotation = (playerX , playerY , enimX , enimY) =>{
   }
 }
 
+
+
+
 enemyEvent = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
   let playerEnemyDistanceX = playerX - enimX
   let playerEnemyDistanceY = playerY - enimY
@@ -86,24 +89,37 @@ enemyEvent = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
   if((playerEnemyDistanceX < 40 && playerEnemyDistanceX > -40)
   && (playerEnemyDistanceY < 40 && playerEnemyDistanceY > -40)
   && (!enimInRoomClassName.classList.contains('enemyDie'))){
-    if (!enimInRoomClassName.classList.contains('enemyDie')) {
-      enimInRoomClassName.classList.add('enemyAttackBat')
-      playerPunchAudio.play()
-      setTimeout(() => {
-        enimInRoomClassName.classList.remove('enemyAttackBat')
-      }, 300);
-    }
-    if(playerBody.classList.contains('playerPunch')){
-      enimInRoomClassName.classList.add('enemyDie')
-    } 
-    else{
-      setTimeout(() => {
-        if(!enimInRoomClassName.classList.contains('enemyDie')) {
-          playerOne.classList.add('playerDie')
-        }
-      }, 300);
-    }
+    return true
   }
+  return false
+}
+
+enemyAttack = (enimInRoomClassName) =>{
+  if(playerBody.classList.contains('playerPunch')){
+    enimInRoomClassName.classList.add('enemyDie')
+  }
+  else{
+    setTimeout(() => {
+      if(!enimInRoomClassName.classList.contains('enemyDie')) {
+        enimInRoomClassName.classList.add('enemyAttackBat')
+        playerPunchAudio.play()
+        setTimeout(() => {
+          enimInRoomClassName.classList.remove('enemyAttackBat')
+          playerOne.classList.add('playerDie')
+        }, 300);
+      }
+    }, 300);
+  }
+}
+
+playerNewPosSet = (posX, posY, posR, posT) =>{
+  playerBottomPos = posY;
+  playerLeftPos = posX;
+  playerRightPos = posR;
+  playerTopPos = posT;
+
+  playerOne.style.bottom = playerBottomPos + "px";
+  playerOne.style.left = playerLeftPos + "px";
 }
 
 movePlayer = (py, px, ty, tx) => {
@@ -115,14 +131,7 @@ movePlayer = (py, px, ty, tx) => {
   /* player wall collision */
 
   if (!wallsRun(wallsPosInfo , posX, posY, posR, posT)) {
-    playerBottomPos = posY;
-    playerLeftPos = posX;
-    playerRightPos = posR;
-    playerTopPos = posT;
-
-    playerOne.style.bottom = playerBottomPos + "px";
-    playerOne.style.left = playerLeftPos + "px";
-
+    playerNewPosSet(posX, posY, posR, posT)
     map_transform(ty, tx);
   }
 
@@ -139,7 +148,9 @@ movePlayer = (py, px, ty, tx) => {
         let enimClass = enemies[i]
 
         enemiesRotation(posX, posY , enimLeftPos  , enimBottomPos)
-        enemyEvent(posX, posY , enimLeftPos  , enimBottomPos , enimClass)
+        if(enemyEvent(posX, posY , enimLeftPos  , enimBottomPos , enimClass)){
+          enemyAttack(enimClass)
+        }
       }
     }
   }
