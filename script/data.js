@@ -9,6 +9,7 @@ const enemyBody = document.querySelectorAll(".levelOne .enemies .enemyBody");
 const bloodPool = document.querySelectorAll(".levelOne .enemies .bloodPool");
 const mapLevel = document.querySelector(".levelOne");
 const mainMenu = document.querySelector(".mainMenu");
+const screenFadeIn = document.querySelector(".levelOneWrapper .screenFadeIn")
 const crosshair = document.querySelector(".crosshair")
 
 let playerBottomPos = parseInt(getComputedStyle(playerOne).bottom);

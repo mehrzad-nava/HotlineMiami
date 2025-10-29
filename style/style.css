@@ -14,30 +14,6 @@ body{
     display: none;
 }
 
-@font-face {
-    font-family: discoduck;
-    src: url(../fonts/discoduck.ttf);
-}
-@font-face {
-    font-family: fight;
-    src: url(../fonts/FIGHTT3_.ttf);
-}
-
-@font-face {
-    font-family: menuFont;
-    src: url(../fonts/justiceoutsemital.ttf);
-}
-
-@font-face {
-    font-family: menuFont1;
-    src: url(../fonts/Horsemen\ \(Demo\ Version\).otf);
-}
-
-@font-face {
-    font-family: menuFont2;
-    src: url(../fonts/justicesemital.ttf);
-}
-
 .gameStage{
     margin: 0px auto;
     width: 1300px;
@@ -144,7 +120,7 @@ body{
 .levelOne{
     width: 100%;
     height: 170%;
-    background: url(../img/map1-v2.png) no-repeat 50% / 100% 100%;
+    background: url(../img/map1-v3.png) no-repeat 50% / 100% 100%;
     transform: scale(0.6) translate(20px , -400px);  
     position: relative;
     transition: 0.4s ease-out;
@@ -158,6 +134,33 @@ body{
     width: 100%;
     position: absolute;
     z-index: 0;
+}
+
+.screenFadeIn{
+    position: absolute;
+    z-index: 2000;
+    width: inherit;
+    height: inherit;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screenFadeIn.fadeInAnim{
+    animation: fadeIn 4s linear forwards;
+}
+
+.screenFadeIn .textContainer{
+    font-size: 30px;
+    color: #fff;
+    font-family: fadeInFont;
+    line-height: 30px;
+    text-align: center;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0px #888 ;
+    position: absolute;
+    z-index: 2000;
 }
 
 .crosshair{
@@ -176,7 +179,7 @@ body{
     transform: scale(3.2) rotate(-90deg);
     position: absolute;
     left: 630px;
-    bottom: 160px;
+    bottom: 60px;
     z-index: 2;
     
     /* transition: 0.01s; */
@@ -257,7 +260,8 @@ body{
 }
 
 .enemies.enemyAttackBat > .enemyBody{
-    animation: enemyAttackBat .3s linear infinite;
+    /* animation: enemyAttackBat .3s linear infinite; */
+    background: url(../img/sprites/enemy/attack/bat/enemyAttackBat.gif) 50% -50% / 100% no-repeat;
     transform: scale(2);
 }
 
@@ -335,40 +339,51 @@ body{
 }
 
 .levelOne .allDoor{
-    width: 30px;
+    width: 15px;
     height: 70px;
-    transform-origin: 80% 5%;
+    transform-origin: 50% 0%;
     transition: 0.2s;
 }
 
-.levelOne .allDoor::after{
+.levelOne .allDoor:not(.doubleDoor)::after{
     position: absolute;
     content: '';
     width: 7px;
     height: 100%;
     background-color: #5d250e;
-    left: 17px;
+    /* left: 17px; */
     bottom: 0;
+    right: 4px;
     box-shadow: 5px 0 20px #000;
 }
 
 .levelOne .allDoor.topDown::after{
     width: 100%;
     height: 7px;
+    left: 0;
+    bottom: 4px;
 }
 
-.levelOne .allDoor.topDown{
+.levelOne .allDoor.topDown:not(.door7){
     width: 70px;
-    height: 30px;
-    /* transform: rotate(-90deg); */
-    transform-origin: 20% 80%;
+    height: 15px;
+    transform-origin: 0% 50%;
+    
 }
 
-.levelOne .allDoor.openDoor{
+.levelOne .allDoor.openDoor:not(.doubleDoor){
     transform: rotate(90deg);
 }
 
-.levelOne .allDoor.topDown.openDoor{
+.levelOne .doubleDoor.openDoor > .door6{
+    transform: rotate(-90deg);
+}
+
+.levelOne .doubleDoor.openDoor > .door7{
+    transform: rotate(90deg);
+}
+
+.levelOne .allDoor.topDown.openDoor:not(.door7){
     transform: rotate(-90deg);
 }
 
@@ -378,27 +393,68 @@ body{
 
 .levelOne .door1{
     bottom: 400px;
-    left: 435px;
+    left: 447px;
 }
 
 .levelOne .door2{
-    bottom: 210px;
-    left: 785px;
+    bottom: 206px;
+    left: 800px;
 }
 
 .levelOne .door3{
     bottom: 580px;
-    left: 75px;
+    left: 92px;
 }
 
 .levelOne .door4{
     bottom: 585px;
-    left: 995px;
+    left: 1008px;
 }
 
 .levelOne .door5{
     bottom: 720px;
-    left: 575px;
+    left: 588px;
+}
+
+.levelOne .doubleDoor{
+    bottom: 130px;
+    left: 570px;    
+    display: flex;;
+    height: 15px;
+    width: 140px;
+}
+
+/* .levelOne .doubleDoor */
+
+.levelOne .doubleDoor .startDoor{
+    width: 70px;
+    height: 15px;
+    transition: .2s;
+}
+
+.levelOne .doubleDoor .startDoor::after{
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 7px;
+    left: 0;
+    bottom: 4px;
+    box-shadow: 5px 0 20px #000;
+    background-color: #5d250e;
+}
+
+.levelOne .door6{
+    transform-origin: 0% 50%;
+}
+
+.levelOne .door7{
+    transform-origin: 100% 50%;
+}
+
+.levelOne .door8{
+    bottom: 903px;
+    left: 655px;
+    position: relative;
 }
 
 /* line height */
@@ -534,8 +590,14 @@ body{
 /* wall number horizontal افقی*/
 
 .levelOne .wall13{
-    width: 1225px;
+    width: 560px;
     bottom: 120px;
+}
+
+.levelOne .wall13-2{
+    width: 520px;
+    bottom: 120px;
+    left: 710px;
 }
 
 .levelOne .wall14{

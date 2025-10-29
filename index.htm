@@ -10,11 +10,14 @@
     <audio src="audio/gameMusic/mainMenuAudio.m4a" id="mainMenuAudio" autoplay loop></audio>
     <audio src="audio/gameMusic/levelOneAudio.m4a" id="levelOneAudio" loop></audio>
     <audio src="audio/gameMusic/levelTwoAudio.m4a" id="levelTwoAudio" loop></audio>
-    <audio src="audio/sfx/playerPunchAudio.wav" id="playerPunchAudio"></audio>
-    <audio src="audio/sfx/playerHitAudio.wav" id="playerHitAudio"></audio>
+    <audio src="audio/sfx/playerAudio/playerPunchAudio.wav" id="playerPunchAudio"></audio>
     <audio src="audio/sfx/doorOpenAudio.wav" id="doorOpenAudio"></audio>
+    <audio src="audio/sfx/carAudio/sndCarEngine.wav" id="carEngineAudio"></audio>
+    <audio src="audio/sfx/carAudio/sndCarOpen.wav" id="carDoorOpenAudio"></audio>
+    <audio src="audio/sfx/carAudio/sndCarClose.wav" id="carDoorCloseAudio"></audio>
+    <audio src="audio/sfx/carAudio/sndCarThrottle.wav" id="carDoorThrottleAudio"></audio>
     <div class="gameStage">
-      <div class="mainMenu ">
+      <div class="mainMenu">
         <div class="colorSwitchOverlay"></div>
         <div class="OverlayVHS"></div>
         <div class="menu">
@@ -29,6 +32,12 @@
         </div>
       </div>
       <div class="levelOneWrapper">
+        <div class="screenFadeIn">
+          <div class="textContainer">
+            <div class="fadeInTextDate">April 16th, 1989</div>
+            <div class="fadeInTextPlace">Miami - Florida</div>
+          </div>
+        </div>
         <div class="rgbFilter"></div>
         <div class="levelOne displayNone">
           <div class="player">
@@ -73,7 +82,11 @@
           <div class="door3 topDown allDoor mapWalls"></div>
           <div class="door4 topDown allDoor mapWalls"></div>
           <div class="door5 allDoor mapWalls"></div>
-
+          <div class="doubleDoor allDoor mapWalls">
+            <div class="door6 topDown startDoor"></div>
+            <div class="door7 topDown startDoor"></div>
+          </div>
+          <div class="door8 topDown allDoor mapWalls"></div>
           <!-- h walls -->
           <div class="wall1 line3h mapWalls"></div>
           <div class="wall2 line3h mapWalls"></div>
@@ -89,6 +102,7 @@
           <div class="wall12 line7h mapWalls"></div>
           <!-- w walls -->
           <div class="wall13 line1w mapWalls"></div>
+          <div class="wall13-2 line1w mapWalls"></div>
           <div class="wall14 line2w mapWalls"></div>
           <div class="wall15 line3w mapWalls"></div>
           <div class="wall16 line3w mapWalls"></div>
@@ -102,16 +116,16 @@
           <div class="wall24 line5w mapWalls"></div>
           <div class="wall25 line6w mapWalls"></div>
   
-        <div class="wall26 mapWalls"></div>
-        <div class="wall27 mapWalls"></div>
-        <div class="wall28 mapWalls"></div>
-        <div class="wall29 mapWalls"></div>
-        <div class="wall30 mapWalls"></div>
-        <div class="wall31 mapWalls"></div>
-        <div class="wall32 mapWalls"></div>
-        <div class="wall33 mapWalls"></div>
-        <div class="wall34 mapWalls"></div>
-        <div class="wall35 mapWalls"></div>
+          <div class="wall26 mapWalls"></div>
+          <div class="wall27 mapWalls"></div>
+          <div class="wall28 mapWalls"></div>
+          <div class="wall29 mapWalls"></div>
+          <div class="wall30 mapWalls"></div>
+          <div class="wall31 mapWalls"></div>
+          <div class="wall32 mapWalls"></div>
+          <div class="wall33 mapWalls"></div>
+          <div class="wall34 mapWalls"></div>
+          <div class="wall35 mapWalls"></div>
       </div>
       </div>
     </div>

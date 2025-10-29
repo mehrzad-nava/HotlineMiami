@@ -106,7 +106,7 @@ enemyAttack = (enimInRoomClassName) =>{
         setTimeout(() => {
           enimInRoomClassName.classList.remove('enemyAttackBat')
           playerOne.classList.add('playerDie')
-        }, 300);
+        }, 400);
       }
     }, 300);
   }
@@ -174,7 +174,7 @@ keyDown_w = () => {
     w_interval = setInterval(() => {
       movePlayer(wallkSteps, 0, wallkSteps, 0);
       if (!transformStart) {
-        mapTranslateY = -550;
+        mapTranslateY = -600;
         transformStart = true;
       }
     }, timeMove);
@@ -290,9 +290,23 @@ mapLevel.addEventListener("mouseup" , ()=>{
 
 /* start game with click in menu btn */
 
+audioDelay = (audio, delay, mmd) =>{
+  setTimeout(() => {
+    audio.play()
+    console.log(mmd);
+  }, delay);
+}
+
+levelOneFadeIn = () =>{
+  carEngineAudio.play()
+  screenFadeIn.classList.add('fadeInAnim')
+  audioDelay(carDoorCloseAudio, 1500,)
+  audioDelay(levelOneAudio, 1500, 'tttt')  
+}
+
 startGameClick = () => {
   mainMenuAudio.pause()
-  levelOneAudio.play()
   mainMenu.classList.add("displayNone");
   mapLevel.classList.remove("displayNone");
+  levelOneFadeIn()
 };
