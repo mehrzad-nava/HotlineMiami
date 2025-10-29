@@ -114,7 +114,6 @@ body{
     position: relative;
     height: 100%;
     width: 100%;
-    /* cursor: url(../img/crosshair.gif), auto; */
 }
 
 .levelOne{
@@ -167,10 +166,37 @@ body{
     height: 50px;
     width: 50px;
     background: url(../img/crosshair.gif) 50% / 50px no-repeat;
+}
+
+.levelOne .bullet{
+    width: 10px;
+    height: 10px;
+    background: yellow;
+    transition: 0.1s;
+    border-radius: 50px;
     position: absolute;
-    z-index: 2000;
-    display: none;
-    cursor: none;
+}
+
+.playerDamage{
+    width: 200px;
+    height: 25px;
+    position: absolute;
+    z-index: 300;
+    background-color: #fff;
+    border: 2px solid #fff;
+    left: 5px;
+    top: 5px;
+    border-radius: 3px;
+}
+
+.playerDamage .playerHeal{
+    width: 100%;
+    height: 100%;
+    background-color: red;
+    position: absolute;
+    left: 0;
+    top: 0;
+    transition: 0.3s;
 }
 
 .levelOne .player{
@@ -181,8 +207,6 @@ body{
     left: 630px;
     bottom: 60px;
     z-index: 2;
-    
-    /* transition: 0.01s; */
 }
 
 .levelOne .player .playerBody{
@@ -336,6 +360,7 @@ body{
 
 .levelOne .mapWalls{
     position: absolute;
+    /* border: 3px solid yellow; */
 }
 
 .levelOne .allDoor{

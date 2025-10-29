@@ -5,6 +5,8 @@ var mapTranslateX = 20;
 var mapTranslateY = -500;
 var transformStart = false;
 
+var animAttack = false
+
 var w_key_down = false;
 var s_key_down = false;
 var d_key_down = false;
@@ -17,13 +19,8 @@ var a_interval;
 
 var rotatePlayer = 90
 
-var isMouseDown = false;
-
-mainMenu.addEventListener('click', (e) => {
-  if (!e.target.classList.contains('startGame')) {
-    mainMenuAudio.play()        
-  }
-});
+var roomDivList = false
+var playerInRoom = false
 
 map_transform = (Y, X) => {
   mapTranslateY += Y;
@@ -31,28 +28,36 @@ map_transform = (Y, X) => {
   mapLevel.style.transform = `scale(1.5) translate(${mapTranslateX}px , ${mapTranslateY}px)`;
 };
 
-/* key down functions */
+doorOpen = (doorNumber) =>{
+  if (!doorNumber.classList.contains('openDoor')) doorOpenAudio.play();
+  doorNumber.classList.add('openDoor')
+}
 
-var roomDivList = false
-var playerInRoom = false
+enemiesRotation = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
+  let enemyDegreeX = playerX - enimX
+  let enemyDegreeY = playerY - enimY
+
+  let angle = Math.atan2(enemyDegreeY , enemyDegreeX)
+  let degree = Math.round(angle*180 / Math.PI)
+
+  if(!enimInRoomClassName.classList.contains('enemyDie')){
+    enimInRoomClassName.style.transform = `scale(3.2) rotate(${-degree}deg)`
+  }
+}
+
+/* key down functions */
 
 wallsRun = ( json ,newLeft, newBottom, newRight, newTop) => {
   for (a of json) {
-    let wallsLeft = a.wallLeftPos;
-    let wallsBottom = a.wallBottomPos;
-    let wallsRight = a.wallRightPos;
-    let wallsTop = a.wallTopPos;
-
     if (
-      newLeft <= wallsRight &&
-      newRight >= wallsLeft &&
-      newTop >= wallsBottom &&
-      newBottom <= wallsTop
+      newLeft <= a.wallRightPos &&
+      newRight >= a.wallLeftPos &&
+      newTop >= a.wallBottomPos &&
+      newBottom <= a.wallTopPos
     ) {
       roomDivList = levelRoom[a.id]
       if(json == wallsPosInfo && mapWalls[a.id].classList.contains('allDoor')){
-        if (!mapWalls[a.id].classList.contains('openDoor')) doorOpenAudio.play();
-        mapWalls[a.id].classList.add('openDoor')
+        doorOpen(mapWalls[a.id])
         return false
       }
       return true;
@@ -67,21 +72,6 @@ enemiesInRoom = () =>{
   }
 }
 
-enemiesRotation = (playerX , playerY , enimX , enimY) =>{
-  let enemyDegreeX = playerX - enimX
-  let enemyDegreeY = playerY - enimY
-
-  let angle = Math.atan2(enemyDegreeY , enemyDegreeX)
-  let degree = Math.round(angle*180 / Math.PI)
-
-  if(!enemies[i].classList.contains('enemyDie')){
-    enemies[i].style.transform = `scale(3.2) rotate(${-degree}deg)`
-  }
-}
-
-
-
-
 enemyEvent = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
   let playerEnemyDistanceX = playerX - enimX
   let playerEnemyDistanceY = playerY - enimY
@@ -95,8 +85,10 @@ enemyEvent = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
 }
 
 enemyAttack = (enimInRoomClassName) =>{
+  animAttack = true
   if(playerBody.classList.contains('playerPunch')){
     enimInRoomClassName.classList.add('enemyDie')
+    playerPunchAudio.play()
   }
   else{
     setTimeout(() => {
@@ -104,12 +96,23 @@ enemyAttack = (enimInRoomClassName) =>{
         enimInRoomClassName.classList.add('enemyAttackBat')
         playerPunchAudio.play()
         setTimeout(() => {
+          if(!playerOne.classList.contains('oneDamage')){
+            playerOne.classList.add('oneDamage')
+            playerHeal.style.width = '50%'
+          }
+          else{
+            enimInRoomClassName.classList.remove('enemyAttackBat')
+            playerOne.classList.add('playerDie')
+            playerHeal.style.width = '0%'
+          }
           enimInRoomClassName.classList.remove('enemyAttackBat')
-          playerOne.classList.add('playerDie')
         }, 400);
       }
     }, 300);
   }
+  setTimeout(()=>{
+    animAttack = false
+  },300)
 }
 
 playerNewPosSet = (posX, posY, posR, posT) =>{
@@ -133,7 +136,7 @@ movePlayer = (py, px, ty, tx) => {
   if (!wallsRun(wallsPosInfo , posX, posY, posR, posT)) {
     playerNewPosSet(posX, posY, posR, posT)
     map_transform(ty, tx);
-  }
+  } 
 
   /* player entering room */
 
@@ -147,73 +150,70 @@ movePlayer = (py, px, ty, tx) => {
         let enimBottomPos = parseInt(getComputedStyle(enemies[i]).bottom)
         let enimClass = enemies[i]
 
-        enemiesRotation(posX, posY , enimLeftPos  , enimBottomPos)
+        enemiesRotation(posX, posY , enimLeftPos  , enimBottomPos , enimClass)
         if(enemyEvent(posX, posY , enimLeftPos  , enimBottomPos , enimClass)){
-          enemyAttack(enimClass)
+          if(!enimClass.classList.contains('haveGun') && animAttack == false) enemyAttack(enimClass)
         }
       }
     }
   }
 };
 
-
 playerWalkFunction = ()=>{
-  if (isMouseDown == false) {
-    playerBody.classList.add('playerWalk')
-  }
+  playerBody.classList.add('playerWalk')
   playerLegs.classList.add('playerWalkLegs')
 }
 
 /* key down functions */
 
-keyDown_w = () => {
+keyDown_w = (time , step) => {
   if (!w_key_down) {
     playerWalkFunction()
     rotatePlayer = -90
     playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     w_interval = setInterval(() => {
-      movePlayer(wallkSteps, 0, wallkSteps, 0);
+      movePlayer(step, 0, step, 0);
       if (!transformStart) {
         mapTranslateY = -600;
         transformStart = true;
       }
-    }, timeMove);
+    }, time);
     w_key_down = true;
   }
 };
 
-keyDown_s = () => {
+keyDown_s = (time , step) => {
   if (!s_key_down) {
     playerWalkFunction()
     rotatePlayer = 90
     playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     s_interval = setInterval(() => {
-      movePlayer(-wallkSteps, 0, -wallkSteps, 0);
-    }, timeMove);
+      movePlayer(-step, 0, -step, 0);
+    }, time);
     s_key_down = true;
   }
 };
 
-keyDown_d = () => {
+keyDown_d = (time , step) => {
   if (!d_key_down) {
     playerWalkFunction()
     rotatePlayer = 0
     playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     d_interval = setInterval(() => {
-      movePlayer(0, wallkSteps, 0, -wallkSteps);
-    }, timeMove);
+      movePlayer(0, step, 0, -step);
+    }, time);
     d_key_down = true;
   }
 };
 
-keyDown_a = () => {
+keyDown_a = (time , step) => {
   if (!a_key_down) {
     playerWalkFunction()
     rotatePlayer = -180
     playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     a_interval = setInterval(() => {
-      movePlayer(0, -wallkSteps, 0, wallkSteps);
-    }, timeMove);
+      movePlayer(0, -step, 0, step);
+    }, time);
     a_key_down = true;
   }
 };
@@ -226,11 +226,26 @@ player_stop = (intervalName) => {
 
 /* key down call for move function */
 
+playerMoveTimeing = () =>{
+  if(!playerOne.classList.contains('oneDamage')) return 10
+  else return 3 
+}
+
+playerDamageHeal = () =>{
+  if((playerOne.classList.contains('oneDamage')) && (!playerOne.classList.contains('playerDie'))){
+    setTimeout(()=>{
+      playerOne.classList.remove('oneDamage')
+      playerHeal.style.width = '100%'
+    },4000)
+  }
+}
+
 player_move = (e) => {
-  if (e.key.toLowerCase() == "w" ||e.key.toLowerCase() == "ص" ||e.key == "ArrowUp") keyDown_w();
-  if (e.key.toLowerCase() == "s" ||e.key.toLowerCase() == "س" ||e.key == "ArrowDown") keyDown_s();
-  if (e.key.toLowerCase() == "d" ||e.key.toLowerCase() == "ی" ||e.key == "ArrowRight") keyDown_d();
-  if (e.key.toLowerCase() == "a" ||e.key.toLowerCase() == "ش" ||e.key == "ArrowLeft") keyDown_a();
+  playerDamageHeal()
+  if (e.key.toLowerCase() == "w" ||e.key.toLowerCase() == "ص" ||e.key == "ArrowUp") keyDown_w(timeMove , playerMoveTimeing());
+  if (e.key.toLowerCase() == "s" ||e.key.toLowerCase() == "س" ||e.key == "ArrowDown") keyDown_s(timeMove , playerMoveTimeing());
+  if (e.key.toLowerCase() == "d" ||e.key.toLowerCase() == "ی" ||e.key == "ArrowRight") keyDown_d(timeMove , playerMoveTimeing());
+  if (e.key.toLowerCase() == "a" ||e.key.toLowerCase() == "ش" ||e.key == "ArrowLeft") keyDown_a(timeMove , playerMoveTimeing());
 };
 
 keyUp_player_move = (e) => {
@@ -254,7 +269,16 @@ keyUp_player_move = (e) => {
 
 /* key down event listener */
 
+playerPunchFunction = () =>{
+  playerBody.classList.add('playerPunch')
+  playerBody.classList.remove('playerWalk')
+  setTimeout(() => {
+  playerBody.classList.remove('playerPunch')
+  }, 250);
+}
+
 document.addEventListener("keydown", (e) => {
+  if(e.keyCode == '32') playerPunchFunction()
   if(!playerOne.classList.contains('playerDie')) player_move(e);
 });
 
@@ -263,37 +287,14 @@ document.addEventListener("keyup", (e) => {
 });
 
 mapLevel.addEventListener("click" , ()=>{
-  playerBody.classList.add('playerPunch')
-  playerBody.classList.remove('playerWalk')
-  setTimeout(() => {
-  playerBody.classList.remove('playerPunch')
-  }, 250);
-})
-
-mapLevel.addEventListener("mousedown" , ()=>{
-  if (!playerOne.classList.contains('playerDie')) {
-    playerPunchAudio.play()
-    playerPunchAudio.loop = true
-  }
-
-  playerBody.classList.add('playerPunch')
-  playerBody.classList.remove('playerWalk')
-  isMouseDown = true
-})
-
-mapLevel.addEventListener("mouseup" , ()=>{
-  playerPunchAudio.loop = false
-  playerBody.classList.remove('playerPunch')
-  playerBody.classList.add('playerWalk')
-  isMouseDown = false
+  playerPunchFunction()
 })
 
 /* start game with click in menu btn */
 
-audioDelay = (audio, delay, mmd) =>{
+audioDelay = (audio, delay) =>{
   setTimeout(() => {
     audio.play()
-    console.log(mmd);
   }, delay);
 }
 
@@ -301,7 +302,7 @@ levelOneFadeIn = () =>{
   carEngineAudio.play()
   screenFadeIn.classList.add('fadeInAnim')
   audioDelay(carDoorCloseAudio, 1500,)
-  audioDelay(levelOneAudio, 1500, 'tttt')  
+  audioDelay(levelOneAudio, 1500)  
 }
 
 startGameClick = () => {
@@ -310,3 +311,10 @@ startGameClick = () => {
   mapLevel.classList.remove("displayNone");
   levelOneFadeIn()
 };
+
+
+mainMenu.addEventListener('click', (e) => {
+  if (!e.target.classList.contains('startGame')) {
+    mainMenuAudio.play()        
+  }
+});
