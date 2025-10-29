@@ -5,6 +5,8 @@ var mapTranslateX = 20;
 var mapTranslateY = -500;
 var transformStart = false;
 
+var animAttack = false
+
 var w_key_down = false;
 var s_key_down = false;
 var d_key_down = false;
@@ -83,8 +85,10 @@ enemyEvent = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
 }
 
 enemyAttack = (enimInRoomClassName) =>{
+  animAttack = true
   if(playerBody.classList.contains('playerPunch')){
     enimInRoomClassName.classList.add('enemyDie')
+    playerPunchAudio.play()
   }
   else{
     setTimeout(() => {
@@ -92,12 +96,23 @@ enemyAttack = (enimInRoomClassName) =>{
         enimInRoomClassName.classList.add('enemyAttackBat')
         playerPunchAudio.play()
         setTimeout(() => {
+          if(!playerOne.classList.contains('oneDamage')){
+            playerOne.classList.add('oneDamage')
+            playerHill.style.width = '50%'
+          }
+          else{
+            enimInRoomClassName.classList.remove('enemyAttackBat')
+            playerOne.classList.add('playerDie')
+            playerHill.style.width = '0%'
+          }
           enimInRoomClassName.classList.remove('enemyAttackBat')
-          playerOne.classList.add('playerDie')
         }, 300);
       }
     }, 300);
   }
+  setTimeout(()=>{
+    animAttack = false
+  },300)
 }
 
 playerNewPosSet = (posX, posY, posR, posT) =>{
@@ -121,7 +136,7 @@ movePlayer = (py, px, ty, tx) => {
   if (!wallsRun(wallsPosInfo , posX, posY, posR, posT)) {
     playerNewPosSet(posX, posY, posR, posT)
     map_transform(ty, tx);
-  }
+  } 
 
   /* player entering room */
 
@@ -137,7 +152,7 @@ movePlayer = (py, px, ty, tx) => {
 
         enemiesRotation(posX, posY , enimLeftPos  , enimBottomPos , enimClass)
         if(enemyEvent(posX, posY , enimLeftPos  , enimBottomPos , enimClass)){
-          enemyAttack(enimClass)
+          if(!enimClass.classList.contains('haveGun') && animAttack == false) enemyAttack(enimClass)
         }
       }
     }
@@ -145,6 +160,7 @@ movePlayer = (py, px, ty, tx) => {
 };
 
 playerWalkFunction = ()=>{
+  playerBody.classList.add('playerWalk')
   playerLegs.classList.add('playerWalkLegs')
 }
 
@@ -210,11 +226,26 @@ player_stop = (intervalName) => {
 
 /* key down call for move function */
 
+playerMoveTimeing = () =>{
+  if(!playerOne.classList.contains('oneDamage')) return 10
+  else return 3 
+}
+
+playerDamageHill = () =>{
+  if((playerOne.classList.contains('oneDamage')) && (!playerOne.classList.contains('playerDie'))){
+    setTimeout(()=>{
+      playerOne.classList.remove('oneDamage')
+      playerHill.style.width = '100%'
+    },4000)
+  }
+}
+
 player_move = (e) => {
-  if (e.key.toLowerCase() == "w" ||e.key.toLowerCase() == "ص" ||e.key == "ArrowUp") keyDown_w(timeMove , wallkSteps);
-  if (e.key.toLowerCase() == "s" ||e.key.toLowerCase() == "س" ||e.key == "ArrowDown") keyDown_s(timeMove , wallkSteps);
-  if (e.key.toLowerCase() == "d" ||e.key.toLowerCase() == "ی" ||e.key == "ArrowRight") keyDown_d(timeMove , wallkSteps);
-  if (e.key.toLowerCase() == "a" ||e.key.toLowerCase() == "ش" ||e.key == "ArrowLeft") keyDown_a(timeMove , wallkSteps);
+  playerDamageHill()
+  if (e.key.toLowerCase() == "w" ||e.key.toLowerCase() == "ص" ||e.key == "ArrowUp") keyDown_w(timeMove , playerMoveTimeing());
+  if (e.key.toLowerCase() == "s" ||e.key.toLowerCase() == "س" ||e.key == "ArrowDown") keyDown_s(timeMove , playerMoveTimeing());
+  if (e.key.toLowerCase() == "d" ||e.key.toLowerCase() == "ی" ||e.key == "ArrowRight") keyDown_d(timeMove , playerMoveTimeing());
+  if (e.key.toLowerCase() == "a" ||e.key.toLowerCase() == "ش" ||e.key == "ArrowLeft") keyDown_a(timeMove , playerMoveTimeing());
 };
 
 keyUp_player_move = (e) => {
@@ -238,7 +269,16 @@ keyUp_player_move = (e) => {
 
 /* key down event listener */
 
+playerPunchFunction = () =>{
+  playerBody.classList.add('playerPunch')
+  playerBody.classList.remove('playerWalk')
+  setTimeout(() => {
+  playerBody.classList.remove('playerPunch')
+  }, 250);
+}
+
 document.addEventListener("keydown", (e) => {
+  if(e.keyCode == '32') playerPunchFunction()
   if(!playerOne.classList.contains('playerDie')) player_move(e);
 });
 
@@ -247,11 +287,7 @@ document.addEventListener("keyup", (e) => {
 });
 
 mapLevel.addEventListener("click" , ()=>{
-  playerBody.classList.add('playerPunch')
-  playerBody.classList.remove('playerWalk')
-  setTimeout(() => {
-  playerBody.classList.remove('playerPunch')
-  }, 250);
+  playerPunchFunction()
 })
 
 /* start game with click in menu btn */

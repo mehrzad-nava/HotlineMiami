@@ -1,3 +1,4 @@
+const levelOne = document.querySelector(".levelOne")
 const playerOne = document.querySelector(".levelOne .player");
 const playerBody = document.querySelector(".levelOne .player .playerBody");
 const playerLegs = document.querySelector(".levelOne .player .playerLegs");
@@ -10,6 +11,8 @@ const bloodPool = document.querySelectorAll(".levelOne .enemies .bloodPool");
 const mapLevel = document.querySelector(".levelOne");
 const mainMenu = document.querySelector(".mainMenu");
 const crosshair = document.querySelector(".crosshair")
+
+const playerHill = document.querySelector(".playerDamage .playerHill")
 
 let playerBottomPos = parseInt(getComputedStyle(playerOne).bottom);
 let playerLeftPos = parseInt(getComputedStyle(playerOne).left);
