@@ -152,7 +152,8 @@ body{
     width: inherit;
     height: inherit;
     background: #000;
-    display: flex;
+    /* display: flex; */
+    display: none;
     justify-content: center;
     align-items: center;
     pointer-events: none;
@@ -293,7 +294,6 @@ body{
     width: 20px;
     height: 20px;
     transform: scale(3.2);
-    transition: 0.01s linear;   
 }
 
 .levelOne .enemy1{

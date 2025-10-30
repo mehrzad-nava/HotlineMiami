@@ -127,6 +127,20 @@ playerNewPosSet = (posX, posY, posR, posT) =>{
   playerOne.style.left = playerLeftPos + "px";
 }
 
+enemiesMovement = (enimClass , enimLeftPos , posX , enimBottomPos , posY) =>{
+  let enimX_distans = enimLeftPos - posX
+  let enimY_distans = enimBottomPos - posY
+
+  let all_distans = Math.floor(Math.sqrt((enimX_distans ** 2) + (enimY_distans ** 2))) 
+
+  let animMoveTimeing = (all_distans / 100)
+
+  enimClass.style.transition = animMoveTimeing + 's'
+
+  enimClass.style.left = posX + 'px'
+  enimClass.style.bottom = posY + 'px'  
+}
+
 movePlayer = (py, px, ty, tx) => {
   let posY = playerBottomPos + py;
   let posX = playerLeftPos + px;
@@ -135,14 +149,14 @@ movePlayer = (py, px, ty, tx) => {
 
   /* player wall collision */
 
-  if (!wallsRun(wallsPosInfo , posX, posY, posR, posT)) {
+  if (!wallsRun(wallsPosInfo , posX, posY, posR, posT) && !playerOne.classList.contains('playerDie')) {
     playerNewPosSet(posX, posY, posR, posT)
     map_transform(ty, tx);
   } 
 
   /* player entering room */
 
-  if (wallsRun(roomsPosInfo , posX, posY, posR, posT)) {
+  if (wallsRun(roomsPosInfo , posX, posY, posR, posT) && !playerOne.classList.contains('playerDie')) {
     classListRoom = enemiesInRoom()
     for(i=0 ; i < enemies.length ; i++){
 
@@ -152,7 +166,11 @@ movePlayer = (py, px, ty, tx) => {
         let enimBottomPos = parseInt(getComputedStyle(enemies[i]).bottom)
         let enimClass = enemies[i]
 
+        if(!enimClass.classList.contains('haveGun') &&
+        !enimClass.classList.contains('enemyDie')) {enemiesMovement(enimClass , enimLeftPos , posX , enimBottomPos , posY)}
+
         enemiesRotation(posX, posY , enimLeftPos  , enimBottomPos , enimClass)
+        
         if(enemyEvent(posX, posY , enimLeftPos  , enimBottomPos , enimClass)){
           if(!enimClass.classList.contains('haveGun') && animAttack == false) enemyAttack(enimClass)
         }
