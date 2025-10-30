@@ -263,26 +263,26 @@ playerDamageHeal = () =>{
 
 player_move = (e) => {
   playerDamageHeal()
-  if (e.keyCode = '87' || e.key == "ArrowUp") keyDown_w(timeMove , playerMoveTimeing());
-  if (e.keyCode = '83' ||e.key == "ArrowDown") keyDown_s(timeMove , playerMoveTimeing());
-  if (e.keyCode = '68' ||e.key == "ArrowRight") keyDown_d(timeMove , playerMoveTimeing());
-  if (e.keyCode = '87' ||e.key == "ArrowLeft") keyDown_a(timeMove , playerMoveTimeing());
+  if (e.key.toLowerCase() == "w" ||e.key.toLowerCase() == "ص" ||e.key == "ArrowUp") keyDown_w(timeMove , playerMoveTimeing());
+  if (e.key.toLowerCase() == "s" ||e.key.toLowerCase() == "س" ||e.key == "ArrowDown") keyDown_s(timeMove , playerMoveTimeing());
+  if (e.key.toLowerCase() == "d" ||e.key.toLowerCase() == "ی" ||e.key == "ArrowRight") keyDown_d(timeMove , playerMoveTimeing());
+  if (e.key.toLowerCase() == "a" ||e.key.toLowerCase() == "ش" ||e.key == "ArrowLeft") keyDown_a(timeMove , playerMoveTimeing());
 };
 
 keyUp_player_move = (e) => {
-  if (e.keyCode = '87' || e.key == "ArrowUp") {
+  if (e.key.toLowerCase() == "w" || e.key.toLowerCase() == "ص" || e.key == "ArrowUp") {
     player_stop(w_interval);
     w_key_down = false;
   }
-  if (e.keyCode = '83' ||e.key == "ArrowDown") {
+  if (e.key.toLowerCase() == "s" ||e.key.toLowerCase() == "س" ||e.key == "ArrowDown") {
     player_stop(s_interval);
     s_key_down = false;
   }
-  if (e.keyCode = '68' ||e.key == "ArrowRight") {
+  if (e.key.toLowerCase() == "d" ||e.key.toLowerCase() == "ی" ||e.key == "ArrowRight") {
     player_stop(d_interval);
     d_key_down = false;
   }
-  if (e.keyCode = '87' ||e.key == "ArrowLeft") {
+  if (e.key.toLowerCase() == "a" ||e.key.toLowerCase() == "ش" ||e.key == "ArrowLeft") {
     player_stop(a_interval);
     a_key_down = false;
   }
