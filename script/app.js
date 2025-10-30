@@ -128,12 +128,12 @@ playerNewPosSet = (posX, posY, posR, posT) =>{
 }
 
 enemiesMovement = (enimClass , enimLeftPos , posX , enimBottomPos , posY) =>{
-  let enimX_distans = enimLeftPos - posX
-  let enimY_distans = enimBottomPos - posY
+  let enimX_distance = enimLeftPos - posX
+  let enimY_distance = enimBottomPos - posY
 
-  let all_distans = Math.floor(Math.sqrt((enimX_distans ** 2) + (enimY_distans ** 2))) 
+  let all_distance = Math.floor(Math.sqrt((enimX_distance ** 2) + (enimY_distance ** 2))) 
 
-  let animMoveTimeing = (all_distans / 100)
+  let animMoveTimeing = (all_distance / 100)
 
   enimClass.style.transition = animMoveTimeing + 's'
 
