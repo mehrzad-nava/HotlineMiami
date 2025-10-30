@@ -98,7 +98,9 @@ enemyAttack = (enimInRoomClassName) =>{
         setTimeout(() => {
           if(!playerOne.classList.contains('oneDamage')){
             playerOne.classList.add('oneDamage')
+            mapLevel.style.transform = `scale(1.7) translate(${mapTranslateX}px , ${mapTranslateY}px)`;
             playerHeal.style.width = '50%'
+            bloodScreen.classList.add('active')
           }
           else{
             enimInRoomClassName.classList.remove('enemyAttackBat')
@@ -174,7 +176,7 @@ keyDown_w = (time , step) => {
     w_interval = setInterval(() => {
       movePlayer(step, 0, step, 0);
       if (!transformStart) {
-        mapTranslateY = -600;
+        mapTranslateY = -630;
         transformStart = true;
       }
     }, time);
@@ -234,6 +236,7 @@ playerMoveTimeing = () =>{
 playerDamageHeal = () =>{
   if((playerOne.classList.contains('oneDamage')) && (!playerOne.classList.contains('playerDie'))){
     setTimeout(()=>{
+      bloodScreen.classList.remove('active')
       playerOne.classList.remove('oneDamage')
       playerHeal.style.width = '100%'
     },4000)

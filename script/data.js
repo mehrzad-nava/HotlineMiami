@@ -12,7 +12,7 @@ const mapLevel = document.querySelector(".levelOne");
 const mainMenu = document.querySelector(".mainMenu");
 const screenFadeIn = document.querySelector(".levelOneWrapper .screenFadeIn")
 const crosshair = document.querySelector(".crosshair")
-
+const bloodScreen = document.querySelector('.bloodScreen')
 const playerHeal = document.querySelector(".playerDamage .playerHeal")
 
 let playerBottomPos = parseInt(getComputedStyle(playerOne).bottom);
