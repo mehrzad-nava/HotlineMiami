@@ -209,8 +209,8 @@ body{
 }
 
 .levelOne .bullet{
-    width: 10px;
-    height: 10px;
+    width: 5px;
+    height: 5px;
     background: yellow;
     transition: 0.1s;
     border-radius: 50px;
