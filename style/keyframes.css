@@ -90,6 +90,7 @@
 
 @keyframes fadeIn{
     0%{background: #000; opacity: 1;}
+    30%{background: #000; opacity: 1;}
     70%{background: transparent; opacity: 1;}
     90%{background: transparent; opacity: 0;}
     100%{background: transparent; opacity: 0; display: none;}
@@ -203,6 +204,27 @@
     100%{transform: scale(.7);}
 }
 
+/* enemy walk legs */
+
+@keyframes enemyWalkLegs {
+    0%{background: url(../img/sprites/enemy/walk/legs/sprELegs_0.png) 50% / 100% no-repeat}
+    6.67%{background: url(../img/sprites/enemy/walk/legs/sprELegs_1.png) 50% / 100% no-repeat}
+    13.33%{background: url(../img/sprites/enemy/walk/legs/sprELegs_2.png) 50% / 100% no-repeat}
+    20%{background: url(../img/sprites/enemy/walk/legs/sprELegs_3.png) 50% / 100% no-repeat}
+    26.67%{background: url(../img/sprites/enemy/walk/legs/sprELegs_4.png) 50% / 100% no-repeat}
+    33.33%{background: url(../img/sprites/enemy/walk/legs/sprELegs_5.png) 50% / 100% no-repeat}
+    40%{background: url(../img/sprites/enemy/walk/legs/sprELegs_6.png) 50% / 100% no-repeat}
+    46.67%{background: url(../img/sprites/enemy/walk/legs/sprELegs_7.png) 50% / 100% no-repeat}
+    53.33%{background: url(../img/sprites/enemy/walk/legs/sprELegs_8.png) 50% / 100% no-repeat}
+    60%{background: url(../img/sprites/enemy/walk/legs/sprELegs_9.png) 50% / 100% no-repeat}
+    66.67%{background: url(../img/sprites/enemy/walk/legs/sprELegs_10.png) 50% / 100% no-repeat}
+    73.33%{background: url(../img/sprites/enemy/walk/legs/sprELegs_11.png) 50% / 100% no-repeat}
+    80%{background: url(../img/sprites/enemy/walk/legs/sprELegs_12.png) 50% / 100% no-repeat}
+    86.67%{background: url(../img/sprites/enemy/walk/legs/sprELegs_13.png) 50% / 100% no-repeat}
+    93.33%{background: url(../img/sprites/enemy/walk/legs/sprELegs_14.png) 50% / 100% no-repeat}
+    100%{background: url(../img/sprites/enemy/walk/legs/sprELegs_15.png) 50% / 100% no-repeat}
+}
+
 /* enemy attack keyframes */
 
 @keyframes enemyAttackBat {
@@ -217,3 +239,15 @@
     100%{background: url(../img/sprites/enemy/attack/bat/sprEAttackBat_9.png) 50% -50% / 100% no-repeat;}
 }
 
+/* enemy walk bat */
+
+@keyframes enemyWalkBat {
+    0%{background: url(../img/sprites/enemy/walk/bat/sprEWalkBat_0.png) 50% -70% / 75% no-repeat}
+    14.29%{background: url(../img/sprites/enemy/walk/bat/sprEWalkBat_1.png) 50% -70% / 75% no-repeat}
+    28.57%{background: url(../img/sprites/enemy/walk/bat/sprEWalkBat_2.png) 50% -70% / 75% no-repeat}
+    42.86%{background: url(../img/sprites/enemy/walk/bat/sprEWalkBat_3.png) 50% -70% / 75% no-repeat}
+    57.14%{background: url(../img/sprites/enemy/walk/bat/sprEWalkBat_4.png) 50% -70% / 75% no-repeat}
+    71.43%{background: url(../img/sprites/enemy/walk/bat/sprEWalkBat_5.png) 50% -70% / 75% no-repeat}
+    85.71%{background: url(../img/sprites/enemy/walk/bat/sprEWalkBat_6.png) 50% -70% / 75% no-repeat}
+    100%{background: url(../img/sprites/enemy/walk/bat/sprEWalkBat_7.png) 50% -70% / 75% no-repeat}
+}

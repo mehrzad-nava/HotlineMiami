@@ -11,13 +11,14 @@
     <audio src="audio/gameMusic/levelOneAudio.m4a" id="levelOneAudio" loop></audio>
     <audio src="audio/gameMusic/levelTwoAudio.m4a" id="levelTwoAudio" loop></audio>
     <audio src="audio/sfx/playerAudio/playerPunchAudio.wav" id="playerPunchAudio"></audio>
+    <audio src="audio/sfx/playerAudio/playerHit.wav" id="playerHitAudio"></audio>
     <audio src="audio/sfx/doorOpenAudio.wav" id="doorOpenAudio"></audio>
     <audio src="audio/sfx/carAudio/sndCarEngine.wav" id="carEngineAudio"></audio>
     <audio src="audio/sfx/carAudio/sndCarOpen.wav" id="carDoorOpenAudio"></audio>
     <audio src="audio/sfx/carAudio/sndCarClose.wav" id="carDoorCloseAudio"></audio>
     <audio src="audio/sfx/carAudio/sndCarThrottle.wav" id="carDoorThrottleAudio"></audio>
     <div class="gameStage">
-      <div class="mainMenu displayNone">
+      <div class="mainMenu ">
         <div class="colorSwitchOverlay"></div>
         <div class="OverlayVHS"></div>
         <div class="menu">
@@ -40,12 +41,17 @@
           </div>
         </div>
         <div class="rgbFilter"></div>
-        <div class="levelOne">
+        <div class="levelOne displayNone">
           <div class="player">
             <div class="playerBody"></div>
             <div class="playerLegs"></div>
           </div>
+          <!-- CAR PARTS -->
           <div class="levelCar"></div>
+          <div class="carPart leftPart mapWalls"></div>
+          <div class="carPart rightPart mapWalls"></div>
+          <div class="carPart bottomPart mapWalls"></div>
+          <!-- CAR PARTS -->
           <div class="room1 levelRoom tvRoom"></div>
           <div class="room2 levelRoom gymRoom"></div>
           <div class="room3 levelRoom bathRoom"></div>

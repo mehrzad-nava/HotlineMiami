@@ -60,6 +60,7 @@ wallsRun = ( json ,newLeft, newBottom, newRight, newTop) => {
       newBottom <= a.wallTopPos
     ) {
       roomDivList = levelRoom[a.id]
+      
       if(json == wallsPosInfo && mapWalls[a.id].classList.contains('allDoor')){
         doorOpen(mapWalls[a.id])
         return false
@@ -99,18 +100,20 @@ enemyAttack = (enimInRoomClassName) =>{
       if(!enimInRoomClassName.classList.contains('haveGun') &&
       !enimInRoomClassName.classList.contains('enemyDie')) {
         enimInRoomClassName.classList.add('enemyAttackBat')
-        playerPunchAudio.play()
+        playerHitAudio.volume = 0.5
+        playerHitAudio.play()
         setTimeout(() => {
           if(!playerOne.classList.contains('oneDamage')){
             playerOne.classList.add('oneDamage')
             mapLevel.style.transform = `scale(1.7) translate(${mapTranslateX}px , ${mapTranslateY}px)`;
-            playerHeal.style.width = '50%'
+            playerHeal.style.right = '50%'
             bloodScreen.classList.add('active')
+            levelOne.classList.add('blur')
+            playerHeal.style.background = 'linear-gradient(to top, rgba(0, 0, 0, 0.5) , transparent 100%), linear-gradient(90deg,  #4cd9afff 50%,  transparent 0%)'
           }
           else{
             enimInRoomClassName.classList.remove('enemyAttackBat')
             playerOne.classList.add('playerDie')
-            playerHeal.style.width = '0%'
           }
           enimInRoomClassName.classList.remove('enemyAttackBat')
         }, 400);
@@ -143,28 +146,29 @@ enemiesMovement = (enimClass , enimLeftPos , posX , enimBottomPos , posY) =>{
   enimClass.style.transition = `left ${animMoveTimeing}s , bottom ${animMoveTimeing}s`
 
   enimClass.style.left = posX + 'px'
-  enimClass.style.bottom = posY + 'px'
+  enimClass.style.bottom = posY + 'px'  
+  enemyWalkAnimFunction(enimClass)
 }
 
-aneimShot = (enimClass , playerX , playerY , enimX , enimY) =>{
-  if(enimClass.classList.contains('haveGun') && !enimClass.classList.contains('enemyDie')){
-    let bullet = document.createElement('div')
-    bullet.classList.add('bullet')
-    mapLevel.appendChild(bullet)
+// aneimShot = (enimClass , playerX , playerY , enimX , enimY) =>{
+//   if(enimClass.classList.contains('haveGun') && !enimClass.classList.contains('enemyDie')){
+//     let bullet = document.createElement('div')
+//     bullet.classList.add('bullet')
+//     mapLevel.appendChild(bullet)
     
-    bullet.style.left = enimX + 'px'
-    bullet.style.bottom = enimY + 'px'
+//     bullet.style.left = enimX + 'px'
+//     bullet.style.bottom = enimY + 'px'
     
-    setTimeout(()=>{
-      bullet.style.left = playerX + 'px'
-      bullet.style.bottom = playerY + 'px'
-    },100)
-    setTimeout(()=>{
-      bullet.style.opacity = '0'
-      bullet.remove()
-    },200)
-  }
-}
+//     setTimeout(()=>{
+//       bullet.style.left = playerX + 'px'
+//       bullet.style.bottom = playerY + 'px'
+//     },100)
+//     setTimeout(()=>{
+//       bullet.style.opacity = '0'
+//       bullet.remove()
+//     },200)
+//   }
+
 
 animHaveGunFight = (enimClass , posX , posY , enimLeftPos , enimBottomPos) =>{
   setTimeout(()=>{
@@ -223,22 +227,27 @@ movePlayer = (py, px, ty, tx) => {
   else playerOne.classList.remove('inRoom')
 };
 
-playerWalkFunction = ()=>{
+playerWalkAnimFunction = ()=>{
   playerBody.classList.add('playerWalk')
   playerLegs.classList.add('playerWalkLegs')
+}
+
+enemyWalkAnimFunction = (enimClass)=>{
+  enimClass.classList.add('enemyWalkBat')
+  enimClass.classList.add('enemyWalkLegs')
 }
 
 /* key down functions */
 
 keyDown_w = (time , step) => {
   if (!w_key_down) {
-    playerWalkFunction()
+    playerWalkAnimFunction()
     rotatePlayer = -90
     playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     w_interval = setInterval(() => {
       movePlayer(step, 0, step, 0);
       if (!transformStart) {
-        mapTranslateY = -630;
+        mapTranslateY = -670;
         transformStart = true;
       }
     }, time);
@@ -248,7 +257,7 @@ keyDown_w = (time , step) => {
 
 keyDown_s = (time , step) => {
   if (!s_key_down) {
-    playerWalkFunction()
+    playerWalkAnimFunction()
     rotatePlayer = 90
     playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     s_interval = setInterval(() => {
@@ -260,7 +269,7 @@ keyDown_s = (time , step) => {
 
 keyDown_d = (time , step) => {
   if (!d_key_down) {
-    playerWalkFunction()
+    playerWalkAnimFunction()
     rotatePlayer = 0
     playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     d_interval = setInterval(() => {
@@ -272,7 +281,7 @@ keyDown_d = (time , step) => {
 
 keyDown_a = (time , step) => {
   if (!a_key_down) {
-    playerWalkFunction()
+    playerWalkAnimFunction()
     rotatePlayer = -180
     playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     a_interval = setInterval(() => {
@@ -299,6 +308,7 @@ playerDamageHeal = () =>{
   if((playerOne.classList.contains('oneDamage')) && (!playerOne.classList.contains('playerDie'))){
     setTimeout(()=>{
       bloodScreen.classList.remove('active')
+      levelOne.classList.remove('blur')
       playerOne.classList.remove('oneDamage')
       playerHeal.style.width = '100%'
     },4000)
@@ -351,7 +361,7 @@ document.addEventListener("keyup", (e) => {
   if(!playerOne.classList.contains('playerDie')) keyUp_player_move(e);
 });
 
-mapLevel.addEventListener("click" , ()=>{
+mapLevel.addEventListener("mousedown" , ()=>{
   playerPunchFunction()
 })
 

@@ -1,4 +1,5 @@
 const levelOne = document.querySelector(".levelOne")
+const levelOneWrapper = document.querySelector(".levelOneWrapper")
 const playerOne = document.querySelector(".levelOne .player");
 const playerBody = document.querySelector(".levelOne .player .playerBody");
 const playerLegs = document.querySelector(".levelOne .player .playerLegs");
@@ -7,6 +8,7 @@ const mapWalls = document.querySelectorAll(".levelOne .mapWalls");
 const levelRoom = document.querySelectorAll(".levelOne .levelRoom");
 const enemies = document.querySelectorAll(".levelOne .enemies");
 const enemyBody = document.querySelectorAll(".levelOne .enemies .enemyBody");
+const enemyLegs = document.querySelectorAll(".levelOne .enemies .enemyLegs");
 const bloodPool = document.querySelectorAll(".levelOne .enemies .bloodPool");
 const mapLevel = document.querySelector(".levelOne");
 const mainMenu = document.querySelector(".mainMenu");
