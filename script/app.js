@@ -65,7 +65,6 @@ wallsRun = ( json ,newLeft, newBottom, newRight, newTop) => {
         doorOpen(mapWalls[a.id])
         return false
       }
-      console.log(mapWalls);
       return true;
     }
   }
@@ -106,14 +105,14 @@ enemyAttack = (enimInRoomClassName) =>{
           if(!playerOne.classList.contains('oneDamage')){
             playerOne.classList.add('oneDamage')
             mapLevel.style.transform = `scale(1.7) translate(${mapTranslateX}px , ${mapTranslateY}px)`;
-            playerHeal.style.width = '50%'
+            playerHeal.style.right = '50%'
             bloodScreen.classList.add('active')
             levelOne.classList.add('blur')
+            playerHeal.style.background = 'linear-gradient(to top, rgba(0, 0, 0, 0.5) , transparent 100%), linear-gradient(90deg,  #4cd9afff 50%,  transparent 0%)'
           }
           else{
             enimInRoomClassName.classList.remove('enemyAttackBat')
             playerOne.classList.add('playerDie')
-            playerHeal.style.width = '0%'
           }
           enimInRoomClassName.classList.remove('enemyAttackBat')
         }, 400);
@@ -150,24 +149,24 @@ enemiesMovement = (enimClass , enimLeftPos , posX , enimBottomPos , posY) =>{
   enemyWalkAnimFunction(enimClass)
 }
 
-aneimShot = (enimClass , playerX , playerY , enimX , enimY) =>{
-  if(enimClass.classList.contains('haveGun') && !enimClass.classList.contains('enemyDie')){
-    let bullet = document.createElement('div')
-    bullet.classList.add('bullet')
-    mapLevel.appendChild(bullet)
+// aneimShot = (enimClass , playerX , playerY , enimX , enimY) =>{
+//   if(enimClass.classList.contains('haveGun') && !enimClass.classList.contains('enemyDie')){
+//     let bullet = document.createElement('div')
+//     bullet.classList.add('bullet')
+//     mapLevel.appendChild(bullet)
     
-    bullet.style.left = enimX + 'px'
-    bullet.style.bottom = enimY + 'px'
+//     bullet.style.left = enimX + 'px'
+//     bullet.style.bottom = enimY + 'px'
     
-    setTimeout(()=>{
-      bullet.style.left = playerX + 'px'
-      bullet.style.bottom = playerY + 'px'
-    },100)
-    setTimeout(()=>{
-      bullet.remove()
-    },250)
-  }
-}
+//     setTimeout(()=>{
+//       bullet.style.left = playerX + 'px'
+//       bullet.style.bottom = playerY + 'px'
+//     },100)
+//     setTimeout(()=>{
+//       bullet.remove()
+//     },250)
+//   }
+// }
 
 animHaveGunFight = (enimClass , posX , posY , enimLeftPos , enimBottomPos) =>{
   setTimeout(()=>{
