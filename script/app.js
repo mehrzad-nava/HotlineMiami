@@ -116,7 +116,8 @@ enemyAttack = (enimInRoomClassName) =>{
   }
   else{
     setTimeout(() => {
-      if(!enimInRoomClassName.classList.contains('enemyDie')) {
+      if(!enimInRoomClassName.classList.contains('haveGun') &&
+      !enimInRoomClassName.classList.contains('enemyDie')) {
         enimInRoomClassName.classList.add('enemyAttackBat')
         playerHitAudio.volume = 0.5
         playerHitAudio.play()
@@ -168,38 +169,51 @@ enemiesMovement = (enimClass , enimLeftPos , posX , enimBottomPos , posY) =>{
   enemyWalkAnimFunction(enimClass)
 }
 
-// aneimShot = (enimClass , playerX , playerY , enimX , enimY) =>{
-//   if(enimClass.classList.contains('haveGun') && !enimClass.classList.contains('enemyDie')){
-//     let bullet = document.createElement('div')
-//     bullet.classList.add('bullet')
-//     mapLevel.appendChild(bullet)
+aneimShot = (enimClass , playerX , playerY , enimX , enimY) =>{
+  if(enimClass.classList.contains('haveGun') && !enimClass.classList.contains('enemyDie')){
+    let bullet = document.createElement('div')
+    bullet.classList.add('bullet')
+    mapLevel.appendChild(bullet)
     
-//     bullet.style.left = enimX + 'px'
-//     bullet.style.bottom = enimY + 'px'
+    bullet.style.left = enimX + 'px'
+    bullet.style.bottom = enimY + 'px'
     
-//     setTimeout(()=>{
-//       bullet.style.left = playerX + 'px'
-//       bullet.style.bottom = playerY + 'px'
-//     },100)
-//     setTimeout(()=>{
-//       bullet.remove()
-//     },250)
-//   }
-// }
+    setTimeout(()=>{
+      bullet.style.left = playerX + 'px'
+      bullet.style.bottom = playerY + 'px'
+    },100)
+    setTimeout(()=>{
+      bullet.remove()
+    },200)
+  }
+}
+
+var shotInterval = false
+var bulletoCllision
+var bullletMiss
 
 animHaveGunFight = (enimClass , posX , posY , enimLeftPos , enimBottomPos) =>{
-  setTimeout(()=>{
-    aneimShot(enimClass , posX - 50 , posY + 10 , enimLeftPos , enimBottomPos)
-  },100)
-  shotInterval = false
-  clearInterval(bulletIntervalName)
-  if(shotInterval == false && !enimClass.classList.contains('enemyDie')){
-    shotInterval = true
-    bulletIntervalName = setInterval(()=>{
-      aneimShot(enimClass , posX , posY , enimLeftPos , enimBottomPos)
-      playerOne.classList.add('playerDie')
-    },500)
-  }
+    /* miss shot */
+    if(!shotInterval){
+      shotInterval = true
+      clearInterval(bullletMiss)
+      bullletMiss = setInterval(()=>{
+        aneimShot(enimClass , posX , posY + 100, enimLeftPos , enimBottomPos)
+      },100)
+      setTimeout(()=>{
+        shotInterval = false
+      },500)
+    }
+
+    /* bullet collision */
+
+    clearInterval(bulletoCllision)
+    bulletoCllision = setInterval(()=>{
+      clearInterval(bullletMiss)
+      aneimShot(enimClass , posX , posY, enimLeftPos , enimBottomPos)
+      if(!enimClass.classList.contains('enemyDie') 
+      && playerOne.classList.contains('inRoom')) playerOne.classList.add('playerDie')
+    },100)
 }
 
 movePlayer = (py, px, ty, tx) => {
@@ -218,7 +232,8 @@ movePlayer = (py, px, ty, tx) => {
   /* player entering room */
 
   if (wallsRun(roomsPosInfo , posX, posY, posR, posT) && !playerOne.classList.contains('playerDie')) {
-    classListRoom = enemiesInRoom()
+    let classListRoom = enemiesInRoom()
+    playerOne.classList.add('inRoom')
     for(i=0 ; i < enemies.length ; i++){
 
       if(enemies[i].classList.contains(classListRoom)){
@@ -227,19 +242,23 @@ movePlayer = (py, px, ty, tx) => {
         let enimBottomPos = parseInt(getComputedStyle(enemies[i]).bottom)
         let enimClass = enemies[i]
 
+        if(enimClass.classList.contains('backDoor') &&
+        !enimClass.classList.contains('enemyDie')){enimClass.classList.add('enemyDie')}
+
         if(!enimClass.classList.contains('haveGun') &&
         !enimClass.classList.contains('enemyDie')){enemiesMovement(enimClass , enimLeftPos , posX , enimBottomPos , posY)}
 
         enemiesRotation(posX, posY , enimLeftPos  , enimBottomPos , enimClass)
 
-        animHaveGunFight(enimClass , posX , posY , enimLeftPos , enimBottomPos)
+        if(enimClass.classList.contains('haveGun')) animHaveGunFight(enimClass , posX , posY , enimLeftPos , enimBottomPos)
 
         if(enemyEvent(posX, posY , enimLeftPos  , enimBottomPos , enimClass)){
           if(animAttack == false) enemyAttack(enimClass)
         }
       }
     }
-  }
+  }  
+  else playerOne.classList.remove('inRoom')
 };
 
 playerWalkAnimFunction = ()=>{
