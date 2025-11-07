@@ -194,8 +194,8 @@ body{
     width: inherit;
     height: inherit;
     background: #000;
-    display: flex;
-    /* display: none; */
+    /* display: flex; */
+    display: none;
     justify-content: center;
     align-items: center;
     pointer-events: none;
@@ -252,7 +252,7 @@ body{
 .levelOne .bullet{
     width: 5px;
     height: 5px;
-    background: yellow;
+    background: blanchedalmond;
     transition: 0.1s;
     border-radius: 50px;
     position: absolute;
@@ -369,6 +369,17 @@ body{
     left: 500px;
 }
 
+.levelOne .enemy6{
+    bottom: 230px;
+    left: 820px;
+}
+
+.levelOne .enemy7{
+    bottom: 380px;
+    left: 980px;
+    transform: scale(3.2) rotate(180deg);
+}
+
 .enemies.enemyAttackBat > .enemyBody{
     /* animation: enemyAttackBat .3s linear infinite; */
     background: url(../img/sprites/enemy/attack/bat/enemyAttackBat.gif) 50% -50% / 100% no-repeat;
@@ -398,17 +409,15 @@ body{
     animation: enemyWalkLegs .8s infinite;
 }
 
-/* .enemies.enemyDie > .enemyBody,
-.enemies.enemyDie > .enemyLegs{
-    display: none;
-} */
-
 .enemies.enemyDie > .enemyBody{
     background: url(../img/sprites/enemy/die/blunt/sprEBluntKill_2.png) 50% / 110% no-repeat;
     transform: scale(-1.5);
     z-index: 1;
 }
 
+.enemies.enemyDie.backDoor{
+    transform:scale(3.2) rotate(180deg);
+}
 
 .enemies > .bloodPool{
     height: 20px;
