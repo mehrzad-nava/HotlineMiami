@@ -28,20 +28,24 @@ wallsPosInfo = [];
 roomsPosInfo = [];
 enemiesPosInfo = [];
 
+weaponDropInfo = [];
+weaponLocDrop = [];
+
 enemiesClassInfo = ['gymRoom' , 'bathRoom' , 'tvRoom' , 'cokeRoom' , 'kitchenRoom'];
+enemiesHave = ['haveBat' , 'haveCnife' , 'haveGun']
 
 infoPushToJson = (json , domClass) =>{
   for (i = 0; i < domClass.length; i++) {
     json.push({
       id: i,
-      wallBottomPos: parseInt(getComputedStyle(domClass[i]).bottom),
-      wallLeftPos: parseInt(getComputedStyle(domClass[i]).left),
-      wallheight: parseInt(getComputedStyle(domClass[i]).height),
-      wallwidth: parseInt(getComputedStyle(domClass[i]).width),
-      wallTopPos:
+      BottomPos: parseInt(getComputedStyle(domClass[i]).bottom),
+      LeftPos: parseInt(getComputedStyle(domClass[i]).left),
+      height: parseInt(getComputedStyle(domClass[i]).height),
+      width: parseInt(getComputedStyle(domClass[i]).width),
+      TopPos:
         parseInt(getComputedStyle(domClass[i]).bottom) +
         parseInt(getComputedStyle(domClass[i]).height),
-      wallRightPos:
+      RightPos:
         parseInt(getComputedStyle(domClass[i]).left) +
         parseInt(getComputedStyle(domClass[i]).width),
     });

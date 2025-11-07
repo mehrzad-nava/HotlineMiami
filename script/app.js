@@ -22,6 +22,8 @@ var rotatePlayer = 90
 var roomDivList = false
 var playerInRoom = false
 
+var weaponId = 0
+
 map_transform = (Y, X) => {
   mapTranslateY += Y;
   mapTranslateX += X;
@@ -47,13 +49,13 @@ enemiesRotation = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
 
 /* key down functions */
 
-wallsRun = ( json ,newLeft, newBottom, newRight, newTop) => {
+playerCollisionFunction = ( json ,newLeft, newBottom, newRight, newTop) => {
   for (a of json) {
     if (
-      newLeft <= a.wallRightPos &&
-      newRight >= a.wallLeftPos &&
-      newTop >= a.wallBottomPos &&
-      newBottom <= a.wallTopPos
+      newLeft <= a.RightPos &&
+      newRight >= a.LeftPos &&
+      newTop >= a.BottomPos &&
+      newBottom <= a.TopPos
     ) {
       roomDivList = levelRoom[a.id]
       
@@ -61,6 +63,9 @@ wallsRun = ( json ,newLeft, newBottom, newRight, newTop) => {
         doorOpen(mapWalls[a.id])
         return false
       }
+
+      if(json == weaponDropInfo)  return [ true , weaponLocDrop[a.id]]
+      
       return true;
     }
   }
@@ -85,11 +90,31 @@ enemyEvent = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
   return false
 }
 
-enemyAttack = (enimInRoomClassName) =>{
+enimHaveDrop = (haveClass) =>{
+  for(have of enemiesHave){
+    if(haveClass.classList.contains(have)) return have
+  }
+  return false
+}
+
+enemyAttack = (enimInRoomClassName , enimPosX , enimPosY,) =>{
   animAttack = true
   if(playerBody.classList.contains('playerPunch')){
     enimInRoomClassName.classList.add('enemyDie')
+
     playerPunchAudio.play()
+    let enimWeapon = enimHaveDrop(enimInRoomClassName)
+    let dropWeapon = document.createElement('div')
+    dropWeapon.classList.add('dropWeapon')
+    mapLevel.appendChild(dropWeapon)
+    weaponDropInfo.push({'id': weaponId++ , 'LeftPos': enimPosX , 'BottomPos': enimPosY , 'RightPos': enimPosX+50 , 'TopPos': enimPosY+50 })
+    
+    dropWeapon.classList.add(enimWeapon)
+    dropWeapon.style.left = enimPosX + 'px'
+    dropWeapon.style.bottom = enimPosY + 'px'
+
+    weaponLocDrop.push(dropWeapon)
+
   }
   else{
     setTimeout(() => {
@@ -168,6 +193,7 @@ aneimShot = (enimClass , playerX , playerY , enimX , enimY) =>{
 var shotInterval = false
 var bulletoCllision
 var bullletMiss
+var weaponDroped
 
 animHaveGunFight = (enimClass , posX , posY , enimLeftPos , enimBottomPos) =>{
     /* miss shot */
@@ -181,7 +207,7 @@ animHaveGunFight = (enimClass , posX , posY , enimLeftPos , enimBottomPos) =>{
         shotInterval = false
       },500)
     }
-
+    
     /* bullet collision */
 
     clearInterval(bulletoCllision)
@@ -198,17 +224,17 @@ movePlayer = (py, px, ty, tx) => {
   let posX = playerLeftPos + px;
   let posR = posX + playerWidth;
   let posT = posY + playerHeight;
-
+  
   /* player wall collision */
 
-  if (!wallsRun(wallsPosInfo , posX, posY, posR, posT) && !playerOne.classList.contains('playerDie')) {
+  if (!playerCollisionFunction(wallsPosInfo , posX, posY, posR, posT) && !playerOne.classList.contains('playerDie')) {
     playerNewPosSet(posX, posY, posR, posT)
     map_transform(ty, tx);
   } 
 
   /* player entering room */
 
-  if (wallsRun(roomsPosInfo , posX, posY, posR, posT) && !playerOne.classList.contains('playerDie')) {
+  if (playerCollisionFunction(roomsPosInfo , posX, posY, posR, posT) && !playerOne.classList.contains('playerDie')) {
     let classListRoom = enemiesInRoom()
     playerOne.classList.add('inRoom')
     for(i=0 ; i < enemies.length ; i++){
@@ -230,12 +256,22 @@ movePlayer = (py, px, ty, tx) => {
         if(enimClass.classList.contains('haveGun')) animHaveGunFight(enimClass , posX , posY , enimLeftPos , enimBottomPos)
 
         if(enemyEvent(posX, posY , enimLeftPos  , enimBottomPos , enimClass)){
-          if(animAttack == false) enemyAttack(enimClass)
+          if(animAttack == false) enemyAttack(enimClass , enimLeftPos, enimBottomPos)
         }
       }
     }
   }  
   else playerOne.classList.remove('inRoom')
+
+  if(playerCollisionFunction(weaponDropInfo , posX, posY, posR, posT)[0]){
+    weaponDroped = playerCollisionFunction(weaponDropInfo , posX, posY, posR, posT)[1]
+    weaponDroped.style.background = '#fff'
+    
+    enimHaveDrop(weaponDroped)
+    
+  }
+  else if(Boolean(weaponDroped)) weaponDroped.style.background = '#000'
+  
 };
 
 playerWalkAnimFunction = ()=>{
