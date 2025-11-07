@@ -29,6 +29,36 @@
     src: url(../fonts/MinecraftRegular-Bmg3.otf);
 }
 
+@font-face {
+    font-family: creditsFont;
+    src: url(../fonts/RasterForgeRegular-JpBgm.ttf);
+}
+
+/* credits anim */
+
+@keyframes textSlideUp {
+    0%{
+        line-height: 200px;
+    }
+    30%{line-height: 50px;}
+    100%{
+        line-height: 50px; 
+        color: #4cd9afff;
+        text-shadow: 7px 7px #1f002f;
+        transform: skew(-15deg);
+    }
+}
+
+@keyframes chibiCrCollideAlireza{
+    from{left: 500px;}
+    to{left: -10px;}
+}
+
+@keyframes chibiCrCollideMehrzad{
+    from{right: 500px;}
+    to{right: -10px;}
+}
+
 /* main menu hue change */
 
 @keyframes mainMenuColorSwitch {
@@ -37,6 +67,11 @@
 }
 
 @keyframes menuColorChangePrevent {
+    0%{filter: hue-rotate(252deg);}
+    100%{filter: hue-rotate(-108deg);}
+}
+
+@keyframes menuColorChangePrevent2 {
     0%{filter: hue-rotate(360deg);}
     100%{filter: hue-rotate(0deg);}
 }

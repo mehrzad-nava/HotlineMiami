@@ -7,7 +7,7 @@
     <link rel="icon" href="img/gameIcon.png">
   </head>
   <body>
-    <audio src="audio/gameMusic/mainMenuAudio.m4a" id="mainMenuAudio" autoplay loop></audio>
+    <audio src="audio/gameMusic/mainMenuAudio.m4a" id="mainMenuAudio" loop></audio>
     <audio src="audio/gameMusic/levelOneAudio.m4a" id="levelOneAudio" loop></audio>
     <audio src="audio/gameMusic/levelTwoAudio.m4a" id="levelTwoAudio" loop></audio>
     <audio src="audio/sfx/playerAudio/playerPunchAudio.wav" id="playerPunchAudio"></audio>
@@ -17,19 +17,47 @@
     <audio src="audio/sfx/carAudio/sndCarOpen.wav" id="carDoorOpenAudio"></audio>
     <audio src="audio/sfx/carAudio/sndCarClose.wav" id="carDoorCloseAudio"></audio>
     <audio src="audio/sfx/carAudio/sndCarThrottle.wav" id="carDoorThrottleAudio"></audio>
+    <audio src="audio/sfx/creditsChibiAudio.wav" id="creditsChibiAudio"></audio>
+    <audio src="audio/sfx/creditsTextAudio.wav" id="creditsTextAudio"></audio>
+
     <div class="gameStage">
+      <div class="creditsMenu">
+        <div class="creditsMenuContainer">
+          <div class="creditsMehrzad creditsPart">
+            <div class="mehrzadCr crChibi"></div>
+            <div class="creditsName">Mehrzad</div>
+            <a target="_blank" href="https://t.me/Mehr_Zad1" class="creditsId">@Mehr_Zad1</a>
+          </div>
+          <div class="creditsAlireza creditsPart">
+            <div class="alirezaCr crChibi"></div>
+            <div class="creditsName">Alireza</div>
+            <a target="_blank" href="https://t.me/Alireza_Marz" class="creditsId">@Alireza_Marz</a>
+          </div>
+        </div>
+        <div class="option backBtn" onclick="creditsBackClick()">BACK</div>
+      </div>
       <div class="mainMenu">
-        <div class="colorSwitchOverlay"></div>
-        <div class="OverlayVHS"></div>
+        <div class="overlayVHS displayNone"></div>
+        <div class="tvScreenEffect"></div>
         <div class="menu">
           <div class="gameName">HOTLINE MIAMI</div>
           <div class="menuOptions">
             <div class="option startGame" data-text="START GAME" onclick="startGameClick()">START GAME</div>
             <div class="option continue" data-text="CONTINUE">CONTINUE</div>
             <div class="option options" data-text="OPTIONS">OPTIONS</div>
-            <div class="option credits" data-text="CREDITS">CREDITS</div>
+            <div class="option credits" data-text="CREDITS" onclick="creditsClick()">CREDITS</div>
             <div class="option exitGame" data-text="EXIT GAME">EXIT GAME</div>
           </div>
+        </div>
+
+      </div>
+      <div class="menuCredits">
+        <div class="crContainer">
+          <div class="crPngGal">
+            <div class="mehrzadCr crChibi"></div>
+            <div class="alirezaCr crChibi"></div>
+          </div>
+          <div class="crText">Mehrzad & Alireza</div>
         </div>
       </div>
       <div class="levelOneWrapper">
@@ -148,7 +176,6 @@
       <div class="playerDamage">
         <div class="playerHeal"></div>
       </div>
-    </div>
     </div>
     
     <script src="script/data.js"></script>
