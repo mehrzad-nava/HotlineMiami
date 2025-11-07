@@ -26,6 +26,25 @@ var playerInRoom = false
 var shotInterval = false
 var bulletIntervalName
 
+audioDelay = (audio, delay) =>{
+  setTimeout(() => {
+    audio.play()
+  }, delay);
+}
+
+creditScreen = ()=>{
+  creditsChibiAudio.play()
+  audioDelay(creditsTextAudio, 500)
+  setTimeout(() => {
+    menuCredits.style.display = 'none'
+    menuText.style.display = 'flex'
+    overlayVHS.classList.remove('displayNone')
+    mainMenuAudio.play()
+  }, 3000);
+}
+
+creditScreen()
+
 map_transform = (Y, X) => {
   mapTranslateY += Y;
   mapTranslateX += X;
@@ -363,16 +382,10 @@ mapLevel.addEventListener("mousedown" , ()=>{
 
 /* start game with click in menu btn */
 
-audioDelay = (audio, delay) =>{
-  setTimeout(() => {
-    audio.play()
-  }, delay);
-}
-
 levelOneFadeIn = () =>{
   carEngineAudio.play()
   screenFadeIn.classList.add('fadeInAnim')
-  audioDelay(carDoorCloseAudio, 1500,)
+  audioDelay(carDoorCloseAudio, 1500)
   audioDelay(levelOneAudio, 1500)  
 }
 
@@ -383,9 +396,19 @@ startGameClick = () => {
   levelOneFadeIn()
 };
 
+creditsClick = () =>{
+  menuText.style.display = 'none'
+  creditsMenu.style.display = 'flex'
+}
 
-mainMenu.addEventListener('click', (e) => {
-  if (!e.target.classList.contains('startGame')) {
-    mainMenuAudio.play()        
-  }
-});
+creditsBackClick = () =>{
+  menuText.style.display = 'flex'
+  creditsMenu.style.display = 'none'
+}
+
+// mainMenu.addEventListener('click', (e) => {
+//   if (!e.target.classList.contains('startGame')) {
+//     mainMenuAudio.play()        
+//   }
+// });
+
