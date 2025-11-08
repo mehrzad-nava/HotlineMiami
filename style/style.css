@@ -31,6 +31,7 @@ body{
     height: 100%;
     width: 100%;
     display: flex;
+    /* display: none; */
     background: transparent;
     justify-content: center;
     align-items: center;
@@ -361,8 +362,8 @@ body{
     width: inherit;
     height: inherit;
     background: #000;
-    /* display: flex; */
-    display: none;
+    display: flex;
+    /* display: none; */
     justify-content: center;
     align-items: center;
     pointer-events: none;
@@ -411,9 +412,9 @@ body{
 }
 
 .levelOne .bullet{
-    width: 5px;
-    height: 5px;
-    background: blanchedalmond;
+    width: 8px;
+    height: 8px;
+    background: yellow;
     transition: 0.1s;
     border-radius: 50px;
     position: absolute;
@@ -604,7 +605,7 @@ body{
     animation: enemyIdleSmoke 5s infinite linear;
 }
 
-.enemies.enemySit:not(.enemyDie) > .enemyBody{
+.enemies.enemySit:not(.enemyDie,.enemyAttackBat) > .enemyBody{
     background: url(../img/sprites/enemy/idle/sit/sprEnemySit_2.png) 50% / 100% no-repeat;
 }
 

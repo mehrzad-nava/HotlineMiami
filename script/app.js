@@ -1,32 +1,4 @@
 /* map transform with key down */
-var wallkSteps = 10;
-var timeMove = 25;
-var mapTranslateX = 20;
-var mapTranslateY = -500;
-var transformStart = false;
-
-var animAttack = false
-
-var w_key_down = false;
-var s_key_down = false;
-var d_key_down = false;
-var a_key_down = false;
-
-var w_interval;
-var s_interval;
-var d_interval;
-var a_interval;
-
-var rotatePlayer = 90
-
-var roomDivList = false
-var playerInRoom = false
-
-var weaponId = 0
-
-var shotInterval = false
-var bulletIntervalName
-
 audioDelay = (audio, delay) =>{
   setTimeout(() => {
     audio.play()
@@ -57,12 +29,19 @@ doorOpen = (doorNumber) =>{
   doorNumber.classList.add('openDoor')
 }
 
-enemiesRotation = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
+rotationDeg = (playerX , playerY , enimX , enimY ) =>{
   let enemyDegreeX = playerX - enimX
   let enemyDegreeY = playerY - enimY
 
   let angle = Math.atan2(enemyDegreeY , enemyDegreeX)
   let degree = Math.round(angle*180 / Math.PI)
+
+  return degree
+}
+
+enemiesRotation = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
+
+  let degree = rotationDeg(playerX , playerY , enimX , enimY )
 
   if(!enimInRoomClassName.classList.contains('enemyDie')){
     enimInRoomClassName.style.transform = `scale(3.2) rotate(${-degree}deg)`
@@ -119,24 +98,28 @@ enimHaveDrop = (haveClass) =>{
   return false
 }
 
-enemyAttack = (enimInRoomClassName , enimPosX , enimPosY,) =>{
+dropWeaponWithEnimDie = (enimClass , enimPosX , enimPosY) =>{
+  enimClass.classList.add('enemyDie')
+
+  let enimWeapon = enimHaveDrop(enimClass)
+  let dropWeapon = document.createElement('div')
+  dropWeapon.classList.add('dropWeapon')
+  mapLevel.appendChild(dropWeapon)
+  weaponDropInfo.push({'id': weaponId++ , 'LeftPos': enimPosX , 'BottomPos': enimPosY , 'RightPos': enimPosX+50 , 'TopPos': enimPosY+50 })
+  
+  dropWeapon.classList.add(enimWeapon)
+  dropWeapon.style.left = enimPosX + 'px'
+  dropWeapon.style.bottom = enimPosY + 'px'
+
+  weaponLocDrop.push(dropWeapon)
+
+}
+
+enemyAttack = (enimInRoomClassName , enimPosX , enimPosY) =>{
   animAttack = true
   if(playerBody.classList.contains('playerAttack')){
-    enimInRoomClassName.classList.add('enemyDie')
-
     playerPunchAudio.play()
-    let enimWeapon = enimHaveDrop(enimInRoomClassName)
-    let dropWeapon = document.createElement('div')
-    dropWeapon.classList.add('dropWeapon')
-    mapLevel.appendChild(dropWeapon)
-    weaponDropInfo.push({'id': weaponId++ , 'LeftPos': enimPosX , 'BottomPos': enimPosY , 'RightPos': enimPosX+50 , 'TopPos': enimPosY+50 })
-    
-    dropWeapon.classList.add(enimWeapon)
-    dropWeapon.style.left = enimPosX + 'px'
-    dropWeapon.style.bottom = enimPosY + 'px'
-
-    weaponLocDrop.push(dropWeapon)
-
+    dropWeaponWithEnimDie(enimInRoomClassName , enimPosX , enimPosY)
   }
   else{
     setTimeout(() => {
@@ -212,11 +195,6 @@ aneimShot = (enimClass , playerX , playerY , enimX , enimY) =>{
   }
 }
 
-var shotInterval = false
-var bulletoCllision
-var bullletMiss
-var weaponDroped
-
 animHaveGunFight = (enimClass , posX , posY , enimLeftPos , enimBottomPos) =>{
     /* miss shot */
     if(!shotInterval){
@@ -240,6 +218,8 @@ animHaveGunFight = (enimClass , posX , posY , enimLeftPos , enimBottomPos) =>{
       && playerOne.classList.contains('inRoom')) playerOne.classList.add('playerDie')
     },100)
 }
+
+var weaponClassName = false
 
 movePlayer = (py, px, ty, tx) => {
   let posY = playerBottomPos + py;
@@ -285,15 +265,15 @@ movePlayer = (py, px, ty, tx) => {
   }  
   else playerOne.classList.remove('inRoom')
 
+  /* player get weapon */
+
   if(playerCollisionFunction(weaponDropInfo , posX, posY, posR, posT)[0]){
     weaponDroped = playerCollisionFunction(weaponDropInfo , posX, posY, posR, posT)[1]
-    // weaponDroped.style.background = '#fff'
-    
-    enimHaveDrop(weaponDroped)
-    
+    weaponClassName = enimHaveDrop(weaponDroped)    
   }
-  // else if(Boolean(weaponDroped)) weaponDroped.style.background = '#000'
-  
+  else if(Boolean(weaponDroped)){
+    weaponClassName = false
+  }
 };
 
 playerWalkAnimFunction = ()=>{
@@ -421,8 +401,19 @@ playerAttackFunction = () =>{
   }, 250);
 }
 
+playerGetWeaponFromFloor = () =>{  
+  if(weaponClassName){
+    for(a of enemiesHave){
+      if(playerOne.classList.contains(a)) playerOne.classList.remove(a)
+    }
+    weaponPickupAudio.play()
+    playerOne.classList.add(weaponClassName)
+  }
+}
+
 document.addEventListener("keydown", (e) => {
-  if(e.keyCode == '32') playerAttackFunction()
+  if(e.keyCode == '32' && !playerOne.classList.contains('haveGun')) {playerAttackFunction(); playerPunchAudio.play()}
+  if(e.keyCode == '69') {playerGetWeaponFromFloor()}
   if(!playerOne.classList.contains('playerDie')) player_move(e);
 });
 
@@ -430,8 +421,26 @@ document.addEventListener("keyup", (e) => {
   if(!playerOne.classList.contains('playerDie')) keyUp_player_move(e);
 });
 
-mapLevel.addEventListener("mousedown" , ()=>{
+mapLevel.addEventListener("mousedown" , (e)=>{
   playerAttackFunction()
+  if(playerOne.classList.contains('haveGun')) {
+    gunShootAudio.play()
+  }
+  else{
+    playerPunchAudio.play()
+  }
+})
+
+enemies.forEach((el)=>{
+  el.addEventListener('mousedown' , ()=>{
+    if(playerOne.classList.contains('haveGun')
+    && playerOne.classList.contains('inRoom'))
+    {
+      let enimPosX = parseInt(getComputedStyle(el).left);
+      let enimPosY = parseInt(getComputedStyle(el).bottom);
+      if(!el.classList.contains('enemyDie')) dropWeaponWithEnimDie(el , enimPosX , enimPosY)
+    }
+  })
 })
 
 /* start game with click in menu btn */
@@ -459,9 +468,3 @@ creditsBackClick = () =>{
   menuText.style.display = 'flex'
   creditsMenu.style.display = 'none'
 }
-
-// mainMenu.addEventListener('click', (e) => {
-//   if (!e.target.classList.contains('startGame')) {
-//     mainMenuAudio.play()        
-//   }
-// });
