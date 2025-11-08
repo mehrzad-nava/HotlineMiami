@@ -21,12 +21,12 @@ const crosshair = document.querySelector(".crosshair")
 const bloodScreen = document.querySelector('.bloodScreen')
 const playerHeal = document.querySelector(".playerDamage .playerHeal")
 
-let playerBottomPos = parseInt(getComputedStyle(playerOne).bottom);
-let playerLeftPos = parseInt(getComputedStyle(playerOne).left);
-let playerHeight = parseInt(getComputedStyle(playerOne).height);
-let playerWidth = parseInt(getComputedStyle(playerOne).width);
-let playerRightPos = playerLeftPos + playerWidth;
-let playerTopPos = playerBottomPos + playerHeight;
+var playerBottomPos = parseInt(getComputedStyle(playerOne).bottom);
+var playerLeftPos = parseInt(getComputedStyle(playerOne).left);
+var playerHeight = parseInt(getComputedStyle(playerOne).height);
+var playerWidth = parseInt(getComputedStyle(playerOne).width);
+var playerRightPos = playerLeftPos + playerWidth;
+var playerTopPos = playerBottomPos + playerHeight;
 
 wallsPosInfo = [];
 roomsPosInfo = [];
@@ -58,3 +58,36 @@ infoPushToJson = (json , domClass) =>{
 
 infoPushToJson(wallsPosInfo , mapWalls)
 infoPushToJson(roomsPosInfo , levelRoom)
+
+var wallkSteps = 10;
+var timeMove = 25;
+var mapTranslateX = 20;
+var mapTranslateY = -500;
+var transformStart = false;
+
+var animAttack = false
+
+var w_key_down = false;
+var s_key_down = false;
+var d_key_down = false;
+var a_key_down = false;
+
+var w_interval;
+var s_interval;
+var d_interval;
+var a_interval;
+
+var rotatePlayer = 90
+
+var roomDivList = false
+var playerInRoom = false
+
+var weaponId = 0
+
+var shotInterval = false
+var bulletIntervalName
+
+var shotInterval = false
+var bulletoCllision
+var bullletMiss
+var weaponDroped
