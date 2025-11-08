@@ -241,6 +241,8 @@ animHaveGunFight = (enimClass , posX , posY , enimLeftPos , enimBottomPos) =>{
     },100)
 }
 
+var weaponClassNAme = false
+
 movePlayer = (py, px, ty, tx) => {
   let posY = playerBottomPos + py;
   let posX = playerLeftPos + px;
@@ -288,12 +290,12 @@ movePlayer = (py, px, ty, tx) => {
   if(playerCollisionFunction(weaponDropInfo , posX, posY, posR, posT)[0]){
     weaponDroped = playerCollisionFunction(weaponDropInfo , posX, posY, posR, posT)[1]
     weaponDroped.style.background = '#fff'
-    
-    enimHaveDrop(weaponDroped)
-    
+    weaponClassNAme = enimHaveDrop(weaponDroped)    
   }
-  else if(Boolean(weaponDroped)) weaponDroped.style.background = '#000'
-  
+  else if(Boolean(weaponDroped)){
+    weaponDroped.style.background = '#000'
+    weaponClassNAme = false
+  }
 };
 
 playerWalkAnimFunction = ()=>{
@@ -421,8 +423,18 @@ playerPunchFunction = () =>{
   }, 250);
 }
 
+playerGetWeaponFromFloor = () =>{
+  if(weaponClassNAme){
+    for(a of enemiesHave){
+      if(playerOne.classList.contains(a)) playerOne.classList.remove(a)
+    }
+    playerOne.classList.add(weaponClassNAme)
+  }
+}
+
 document.addEventListener("keydown", (e) => {
   if(e.keyCode == '32') playerPunchFunction()
+  if(e.keyCode == '69') playerGetWeaponFromFloor()
   if(!playerOne.classList.contains('playerDie')) player_move(e);
 });
 
