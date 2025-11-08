@@ -131,6 +131,14 @@
     100%{background: transparent; opacity: 0; display: none;}
 }
 
+/* weapon drop anim */
+
+@keyframes weaponDropAnim {
+    0%{transform: translateY(0px); filter: drop-shadow(0 6.9px #111);}
+    50%{transform: translateY(5px); filter: drop-shadow(0 2px #111) grayscale(.5) brightness(1.5);}
+    100%{transform: translateY(0px); filter: drop-shadow(0 6.9px #111);}
+}
+
 /* player walk anims */
 
 @keyframes playerWalkAnimBody {
@@ -164,9 +172,33 @@
     100% { background: url(../img/sprites/player/walk/legs/sprLegs_15.png) 50% / 100% no-repeat; }
 }
 
+/* player walk anims with weapon */
+
+@keyframes playerWalkBatAnimBody {
+    0%{background: url(../img/sprites/player/walk/bat/sprPWalkBat_0.png) 50% / 100% no-repeat;}
+    10%{background: url(../img/sprites/player/walk/bat/sprPWalkBat_1.png) 50% / 100% no-repeat;}
+    30%{background: url(../img/sprites/player/walk/bat/sprPWalkBat_2.png) 50% / 100% no-repeat;}
+    40%{background: url(../img/sprites/player/walk/bat/sprPWalkBat_3.png) 50% / 100% no-repeat;}
+    50%{background: url(../img/sprites/player/walk/bat/sprPWalkBat_4.png) 50% / 100% no-repeat;}
+    60%{background: url(../img/sprites/player/walk/bat/sprPWalkBat_5.png) 50% / 100% no-repeat;}
+    70%{background: url(../img/sprites/player/walk/bat/sprPWalkBat_6.png) 50% / 100% no-repeat;}
+    80%{background: url(../img/sprites/player/walk/bat/sprPWalkBat_7.png) 50% / 100% no-repeat;}
+}
+
+@keyframes playerWalkGunAnimBody {
+    0%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_0.png) 50% / 140% no-repeat;}
+    10%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_1.png) 50% / 140% no-repeat;}
+    30%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_2.png) 50% / 140% no-repeat;}
+    40%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_3.png) 50% / 140% no-repeat;}
+    50%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_4.png) 50% / 140% no-repeat;}
+    60%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_5.png) 50% / 140% no-repeat;}
+    70%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_6.png) 50% / 140% no-repeat;}
+    80%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_7.png) 50% / 140% no-repeat;}
+}
+
 /* player attack anims */
 
-@keyframes playerPunch {
+@keyframes playerAttackUnarmed {
     0%    { 
         background: url(../img/sprites/player/attack/punch/sprPAttackPunch_0.png) 0% / 150% no-repeat; 
         transform: scaleY(1);
@@ -232,6 +264,24 @@
     }
 }
 
+@keyframes playerAttackBat {
+  0%   { background: url(../img/sprites/player/attack/bat/sprPAttackBat_1.png) 15% 50% / 160% no-repeat; }
+  12.5% { background: url(../img/sprites/player/attack/bat/sprPAttackBat_2.png) 15% 50% / 160% no-repeat; }
+  25%  { background: url(../img/sprites/player/attack/bat/sprPAttackBat_3.png) 15% 50% / 160% no-repeat; }
+  37.5% { background: url(../img/sprites/player/attack/bat/sprPAttackBat_4.png) 15% 50% / 160% no-repeat; }
+  50%  { background: url(../img/sprites/player/attack/bat/sprPAttackBat_5.png) 15% 50% / 160% no-repeat; }
+  62.5% { background: url(../img/sprites/player/attack/bat/sprPAttackBat_6.png) 15% 50% / 160% no-repeat; }
+  75%  { background: url(../img/sprites/player/attack/bat/sprPAttackBat_7.png) 15% 50% / 160% no-repeat; }
+  87.5% { background: url(../img/sprites/player/attack/bat/sprPAttackBat_8.png) 15% 50% / 160% no-repeat; }
+  100% { background: url(../img/sprites/player/attack/bat/sprPAttackBat_0.png) 15% 50% / 160% no-repeat; } 
+}
+
+@keyframes playerAttackGun{
+    0%{background: url(../img/sprites/player/attack/m16/sprPAttackM16_0.png) -10% 40% / 150% no-repeat;}
+    100%{background: url(../img/sprites/player/attack/m16/sprPAttackM16_1.png) -10% 40% / 150% no-repeat;}
+}
+
+
 /* blood pool anim */
 
 @keyframes bloodPool {
@@ -285,4 +335,22 @@
     71.43%{background: url(../img/sprites/enemy/walk/bat/sprEWalkBat_5.png) 50% -70% / 75% no-repeat}
     85.71%{background: url(../img/sprites/enemy/walk/bat/sprEWalkBat_6.png) 50% -70% / 75% no-repeat}
     100%{background: url(../img/sprites/enemy/walk/bat/sprEWalkBat_7.png) 50% -70% / 75% no-repeat}
+}
+
+/* enemy idle smoke */
+
+@keyframes enemyIdleSmoke {
+   0%    { background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_0.png) 50% / 190% no-repeat; }
+  4.5%  { background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_1.png) 50% / 190% no-repeat; }
+  9%    { background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_2.png) 50% / 190% no-repeat; }
+  13.5% { background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_3.png) 50% / 190% no-repeat; }
+  18%   { background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_4.png) 50% / 190% no-repeat; }
+  22.5% { background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_5.png) 50% / 190% no-repeat; }
+  27%   { background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_6.png) 50% / 190% no-repeat; }
+  31.5% { background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_7.png) 50% / 190% no-repeat; }
+  36%   { background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_8.png) 50% / 190% no-repeat; }
+  40.5% { background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_9.png) 50% / 190% no-repeat; }
+  45%   { background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_10.png) 50% / 190% no-repeat; }
+  50%   { background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_11.png) 50% / 190% no-repeat; }
+  100%  { background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_11.png) 50% / 190% no-repeat; }
 }

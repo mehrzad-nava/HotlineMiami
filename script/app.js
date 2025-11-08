@@ -121,7 +121,7 @@ enimHaveDrop = (haveClass) =>{
 
 enemyAttack = (enimInRoomClassName , enimPosX , enimPosY,) =>{
   animAttack = true
-  if(playerBody.classList.contains('playerPunch')){
+  if(playerBody.classList.contains('playerAttack')){
     enimInRoomClassName.classList.add('enemyDie')
 
     playerPunchAudio.play()
@@ -287,12 +287,12 @@ movePlayer = (py, px, ty, tx) => {
 
   if(playerCollisionFunction(weaponDropInfo , posX, posY, posR, posT)[0]){
     weaponDroped = playerCollisionFunction(weaponDropInfo , posX, posY, posR, posT)[1]
-    weaponDroped.style.background = '#fff'
+    // weaponDroped.style.background = '#fff'
     
     enimHaveDrop(weaponDroped)
     
   }
-  else if(Boolean(weaponDroped)) weaponDroped.style.background = '#000'
+  // else if(Boolean(weaponDroped)) weaponDroped.style.background = '#000'
   
 };
 
@@ -413,16 +413,16 @@ keyUp_player_move = (e) => {
 
 /* key down event listener */
 
-playerPunchFunction = () =>{
-  playerBody.classList.add('playerPunch')
+playerAttackFunction = () =>{
+  playerBody.classList.add('playerAttack')
   playerBody.classList.remove('playerWalk')
   setTimeout(() => {
-  playerBody.classList.remove('playerPunch')
+  playerBody.classList.remove('playerAttack')
   }, 250);
 }
 
 document.addEventListener("keydown", (e) => {
-  if(e.keyCode == '32') playerPunchFunction()
+  if(e.keyCode == '32') playerAttackFunction()
   if(!playerOne.classList.contains('playerDie')) player_move(e);
 });
 
@@ -431,7 +431,7 @@ document.addEventListener("keyup", (e) => {
 });
 
 mapLevel.addEventListener("mousedown" , ()=>{
-  playerPunchFunction()
+  playerAttackFunction()
 })
 
 /* start game with click in menu btn */

@@ -10,6 +10,10 @@ body{
     cursor: url(../img/crosshair.png), auto;
 }
 
+.enemies:not(.enemyDie){
+    cursor: url(../img/crosshairHover.png), auto;
+}
+
 .displayNone{
     display: none;
 }
@@ -151,7 +155,6 @@ body{
     5px 1px 0 #602699;
     margin-bottom: 20px;
     animation: gameNameSway 10s alternate infinite linear;
-    cursor: pointer;
     transition: 2s;
 }
 
@@ -176,7 +179,6 @@ body{
 .gameStage .option{
     font-size: 55px;
     line-height: 50px;
-    cursor: pointer;
     color: #01efe5;
     font-weight: bold;
     font-family: menuFont;
@@ -359,8 +361,8 @@ body{
     width: inherit;
     height: inherit;
     background: #000;
-    display: flex;
-    /* display: none; */
+    /* display: flex; */
+    display: none;
     justify-content: center;
     align-items: center;
     pointer-events: none;
@@ -406,12 +408,6 @@ body{
     transition: opacity .1s ease-in;
     animation: bloodScreen 4s linear;
 
-}
-
-.crosshair{
-    height: 50px;
-    width: 50px;
-    background: url(../img/crosshair.gif) 50% / 50px no-repeat;
 }
 
 .levelOne .bullet{
@@ -472,8 +468,16 @@ body{
     display: none;
 }
 
-.playerPunch{
-    animation: playerPunch .8s infinite;
+.playerAttack{
+    animation: playerAttackUnarmed .8s infinite;
+}
+
+.player.haveBat .playerAttack{
+    animation: playerAttackBat .8s infinite;
+}
+
+.player.haveGun .playerAttack{
+    animation: playerAttackGun .2s infinite;
 }
 
 .player.playerDie{
@@ -481,14 +485,33 @@ body{
     height: 30px;
     width: 30px;
     position: absolute;
-    z-index: 0;
-    
+    z-index: 0;   
+}
+
+.player.haveBat .playerBody{
+    background: url(../img/sprites/player/walk/bat/sprPWalkBat_0.png) 50% / 100% no-repeat;
+}
+
+.player.haveGun .playerBody{
+    background: url(../img/sprites/player/walk/m16/sprPWalkM16_0.png) 50% / 140% no-repeat;
+
+}
+
+.player.haveBat .playerWalk{
+    animation: playerWalkBatAnimBody .8s infinite;
+    position: relative;
+}
+
+.player.haveGun .playerWalk{
+    animation: playerWalkGunAnimBody .8s infinite;
+    position: relative;
 }
 
 .playerWalk{
     animation: playerWalkAnimBody .8s infinite;
     position: relative;
 }
+
 .playerWalkLegs{
     animation: playerWalkAnimLegs .8s infinite;
 }
@@ -503,11 +526,20 @@ body{
 
 .levelOne .dropWeapon{
     position: absolute;
-    width: 50px;
-    height: 50px;
-    background: #000;
+    width: 60px;
+    height: 60px;
     left: 400px;
     bottom: 100px;
+    filter: drop-shadow(0 2px #111);
+    animation: weaponDropAnim 2s infinite ease-in-out;
+}
+
+.dropWeapon.haveBat{
+    background: url(../img/sprites/weapons/droppedBat.png) 40% / 70px no-repeat;
+}
+
+.dropWeapon.haveGun{
+    background: url(../img/sprites/weapons/droppedM16.png) 40% / 70px no-repeat;
 }
 
 .levelOne .enemies{
@@ -545,7 +577,7 @@ body{
 
 .levelOne .enemy6{
     bottom: 230px;
-    left: 820px;
+    left: 830px;
 }
 
 .levelOne .enemy7{
@@ -565,6 +597,15 @@ body{
     height: inherit;
     width: inherit;
     position: absolute;
+}
+
+.enemies.enemyIdle:not(.enemyDie) > .enemyBody{
+    background: url(../img/sprites/enemy/idle/smoke/sprEIdleSmoke_0.png) 50% / 190% no-repeat;
+    animation: enemyIdleSmoke 5s infinite linear;
+}
+
+.enemies.enemySit:not(.enemyDie) > .enemyBody{
+    background: url(../img/sprites/enemy/idle/sit/sprEnemySit_2.png) 50% / 100% no-repeat;
 }
 
 .enemyLegs{
