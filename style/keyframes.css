@@ -89,6 +89,12 @@
     100%{transform: rotate(3deg);}
 }
 
+@keyframes playBtnSway {
+    0%{transform: rotate(2deg) skew(-20deg);}
+    50%{transform: rotate(0) skew(-20deg);}
+    100%{transform: rotate(-2deg) skew(-20deg);}
+}
+
 @keyframes gameNameAnim {
     0%   { transform: translate(7px, 0); }
     6.25% { transform: translate(7px, 3px); }

@@ -6,6 +6,7 @@ audioDelay = (audio, delay) =>{
 }
 
 creditScreen = ()=>{
+  menuCredits.style.display = 'flex'
   creditsChibiAudio.play()
   audioDelay(creditsTextAudio, 500)
   setTimeout(() => {
@@ -16,7 +17,7 @@ creditScreen = ()=>{
   }, 3000);
 }
 
-creditScreen()
+// creditScreen()
 
 map_transform = (Y, X) => {
   mapTranslateY += Y;
@@ -139,6 +140,7 @@ enemyAttack = (enimInRoomClassName , enimPosX , enimPosY) =>{
           }
           else{
             enimInRoomClassName.classList.remove('enemyAttackBat')
+            playerPunchAudio.play()
             playerOne.classList.add('playerDie')
           }
           enimInRoomClassName.classList.remove('enemyAttackBat')
@@ -412,7 +414,7 @@ playerGetWeaponFromFloor = () =>{
 }
 
 document.addEventListener("keydown", (e) => {
-  if(e.keyCode == '32' && !playerOne.classList.contains('haveGun')) {playerAttackFunction(); playerPunchAudio.play()}
+  if(e.keyCode == '32' && !playerOne.classList.contains('haveGun')) {playerAttackFunction(); playerSwingAudio.play()}
   if(e.keyCode == '69') {playerGetWeaponFromFloor()}
   if(!playerOne.classList.contains('playerDie')) player_move(e);
 });
@@ -427,7 +429,7 @@ mapLevel.addEventListener("mousedown" , (e)=>{
     gunShootAudio.play()
   }
   else{
-    playerPunchAudio.play()
+    playerSwingAudio.play()
   }
 })
 
@@ -467,4 +469,9 @@ creditsClick = () =>{
 creditsBackClick = () =>{
   menuText.style.display = 'flex'
   creditsMenu.style.display = 'none'
+}
+
+gameStartBtn = ()=>{
+  gameStartMenu.style.display = 'none'
+  creditScreen()
 }

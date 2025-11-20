@@ -11,6 +11,7 @@
     <audio src="audio/gameMusic/levelOneAudio.m4a" id="levelOneAudio" loop></audio>
     <audio src="audio/gameMusic/levelTwoAudio.m4a" id="levelTwoAudio" loop></audio>
     <audio src="audio/sfx/playerAudio/playerPunchAudio.wav" id="playerPunchAudio"></audio>
+    <audio src="audio/sfx/playerAudio/playerSwingAudio.wav" id="playerSwingAudio"></audio>
     <audio src="audio/sfx/playerAudio/playerHit.wav" id="playerHitAudio"></audio>
     <audio src="audio/sfx/playerAudio/doorOpenAudio.wav" id="doorOpenAudio"></audio>
     <audio src="audio/sfx/carAudio/sndCarEngine.wav" id="carEngineAudio"></audio>
@@ -23,6 +24,12 @@
     <audio src="audio/sfx/playerAudio/weaponPickupAudio.wav" id="weaponPickupAudio"></audio>
 
     <div class="gameStage">
+      <div class="gameStartMenu">
+        <div class="playBtnCont">
+          <div class="gameName">HOTLINE MIAMI</div>
+          <div class="playBtn" onclick="gameStartBtn()">PLAY</div>
+        </div>
+      </div>
       <div class="creditsMenu">
         <div class="creditsMenuContainer">
           <div class="creditsMehrzad creditsPart">
@@ -39,7 +46,7 @@
         <div class="option backBtn" onclick="creditsBackClick()">BACK</div>
       </div>
       <div class="mainMenu">
-        <div class="overlayVHS displayNone"></div>
+        <div class="overlayVHS"></div>
         <div class="tvScreenEffect"></div>
         <div class="menu">
           <div class="gameName">HOTLINE MIAMI</div>
@@ -51,8 +58,8 @@
             <div class="option exitGame" data-text="EXIT GAME">EXIT GAME</div>
           </div>
         </div>
-
       </div>
+      .menuOptions
       <div class="menuCredits">
         <div class="crContainer">
           <div class="crPngGal">
