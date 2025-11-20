@@ -1,16 +1,9 @@
 const levelOne = document.querySelector(".levelOne")
 const levelOneWrapper = document.querySelector(".levelOneWrapper")
-const playerOne = document.querySelector(".levelOne .player");
 const playerBody = document.querySelector(".levelOne .player .playerBody");
 const playerLegs = document.querySelector(".levelOne .player .playerLegs");
 const playerWalk = document.querySelector(".levelOne .player .playerWalk");
-const mapWalls = document.querySelectorAll(".levelOne .mapWalls");
-const levelRoom = document.querySelectorAll(".levelOne .levelRoom");
-const enemies = document.querySelectorAll(".levelOne .enemies");
-const enemyBody = document.querySelectorAll(".levelOne .enemies .enemyBody");
-const enemyLegs = document.querySelectorAll(".levelOne .enemies .enemyLegs");
 const bloodPool = document.querySelectorAll(".levelOne .enemies .bloodPool");
-const mapLevel = document.querySelector(".levelOne");
 const mainMenu = document.querySelector(".mainMenu");
 const menuText = document.querySelector(".menu");
 const menuCredits = document.querySelector(".menuCredits");
@@ -22,21 +15,69 @@ const bloodScreen = document.querySelector('.bloodScreen')
 const playerHeal = document.querySelector(".playerDamage .playerHeal")
 const gameStartMenu = document.querySelector('.gameStage .gameStartMenu')
 
-var playerBottomPos = parseInt(getComputedStyle(playerOne).bottom);
-var playerLeftPos = parseInt(getComputedStyle(playerOne).left);
-var playerHeight = parseInt(getComputedStyle(playerOne).height);
-var playerWidth = parseInt(getComputedStyle(playerOne).width);
-var playerRightPos = playerLeftPos + playerWidth;
-var playerTopPos = playerBottomPos + playerHeight;
+retLevelNumber = () =>{
+  if(levelOneWrapper.classList.contains('isLevelOne')) return 0
+  if(levelOneWrapper.classList.contains('isLevelTwo')) return 1
+}
 
-wallsPosInfo = [];
-roomsPosInfo = [];
-enemiesPosInfo = [];
+const mapLevel = [
+  document.querySelector(".levelOne"),
+  document.querySelector(".levelOne.levelTwo")
+]
+
+
+const playerOne = [
+  document.querySelector(".levelOne .player"),
+  document.querySelector(".levelOne.levelTwo .player"),
+];
+
+const enemies = [
+  document.querySelectorAll(".levelOne .enemies"),
+  document.querySelectorAll(".levelOne.levelTwo .enemies")
+]
+
+
+const mapWalls = [
+  document.querySelectorAll(".levelOne .mapWalls"),
+  document.querySelectorAll(".levelOne.levelTwo .mapWalls")
+]
+
+const levelRoom = [
+  document.querySelectorAll(".levelOne .levelRoom"),
+  document.querySelectorAll(".levelOne.levelTwo .levelRoom")
+]
+
+var playerHeight = parseInt(getComputedStyle(playerOne[0]).height);
+var playerWidth = parseInt(getComputedStyle(playerOne[0]).width);
+
+var playerPosInLevels = []
+
+for(let i = 0 ; i < playerOne.length ; i++){
+  playerPosInLevels.push(
+    {
+      playerLeftPos : parseInt(getComputedStyle(playerOne[i]).left) ,
+      playerBottomPos : parseInt(getComputedStyle(playerOne[i]).bottom),
+      playerRightPos : parseInt(getComputedStyle(playerOne[i]).left) + playerWidth,
+      playerTopPos : parseInt(getComputedStyle(playerOne[i]).bottom) + playerHeight
+    }
+  )
+}
+
+levelTranslatePos = [
+  {mapTranslateX : 20  , mapTranslateY : -500 , transformStart : false},
+  {mapTranslateX : 20  , mapTranslateY : -500 , transformStart : false},
+]
+
+wallsPosInfo = [[],[]];
+roomsPosInfo = [[],[]];
 
 weaponDropInfo = [];
 weaponLocDrop = [];
 
-enemiesClassInfo = ['gymRoom' , 'bathRoom' , 'tvRoom' , 'cokeRoom' , 'kitchenRoom'];
+enemiesClassInfo = [
+  ['gymRoom' , 'bathRoom' , 'tvRoom' , 'cokeRoom' , 'kitchenRoom'],
+  ['gymRoom' , 'bathRoom' , 'tvRoom' , 'cokeRoom' , 'kitchenRoom']
+];
 enemiesHave = ['haveBat' , 'haveCnife' , 'haveGun']
 
 infoPushToJson = (json , domClass) =>{
@@ -57,14 +98,14 @@ infoPushToJson = (json , domClass) =>{
   }
 }
 
-infoPushToJson(wallsPosInfo , mapWalls)
-infoPushToJson(roomsPosInfo , levelRoom)
+infoPushToJson(wallsPosInfo[0] , mapWalls[0])
+infoPushToJson(wallsPosInfo[1] , mapWalls[1])
+
+infoPushToJson(roomsPosInfo[0] , levelRoom[0])
+infoPushToJson(roomsPosInfo[1] , levelRoom[1])
 
 var wallkSteps = 10;
 var timeMove = 25;
-var mapTranslateX = 20;
-var mapTranslateY = -500;
-var transformStart = false;
 
 var animAttack = false
 

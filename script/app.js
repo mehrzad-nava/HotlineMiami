@@ -20,9 +20,10 @@ creditScreen = ()=>{
 // creditScreen()
 
 map_transform = (Y, X) => {
-  mapTranslateY += Y;
-  mapTranslateX += X;
-  mapLevel.style.transform = `scale(1.5) translate(${mapTranslateX}px , ${mapTranslateY}px)`;
+  levelTranslatePos[retLevelNumber()].mapTranslateY += Y;
+  levelTranslatePos[retLevelNumber()].mapTranslateX += X;
+  mapLevel[retLevelNumber()].style.transform =
+   `scale(1.5) translate(${levelTranslatePos[retLevelNumber()].mapTranslateX}px , ${levelTranslatePos[retLevelNumber()].mapTranslateY}px)`;
 };
 
 doorOpen = (doorNumber) =>{
@@ -59,10 +60,10 @@ playerCollisionFunction = ( json ,newLeft, newBottom, newRight, newTop) => {
       newTop >= a.BottomPos &&
       newBottom <= a.TopPos
     ) {
-      roomDivList = levelRoom[a.id]
+      roomDivList = levelRoom[retLevelNumber()][a.id]
       
-      if(json == wallsPosInfo && mapWalls[a.id].classList.contains('allDoor')){
-        doorOpen(mapWalls[a.id])
+      if(json == wallsPosInfo[retLevelNumber()] && mapWalls[retLevelNumber()][a.id].classList.contains('allDoor')){
+        doorOpen(mapWalls[retLevelNumber()][a.id])
         return false
       }
 
@@ -75,7 +76,7 @@ playerCollisionFunction = ( json ,newLeft, newBottom, newRight, newTop) => {
 };
 
 enemiesInRoom = () =>{
-  for(a of enemiesClassInfo){
+  for(a of enemiesClassInfo[retLevelNumber()]){
     if(roomDivList.classList.contains(a)) return a
   }
 }
@@ -105,7 +106,7 @@ dropWeaponWithEnimDie = (enimClass , enimPosX , enimPosY) =>{
   let enimWeapon = enimHaveDrop(enimClass)
   let dropWeapon = document.createElement('div')
   dropWeapon.classList.add('dropWeapon')
-  mapLevel.appendChild(dropWeapon)
+  mapLevel[retLevelNumber()].appendChild(dropWeapon)
   weaponDropInfo.push({'id': weaponId++ , 'LeftPos': enimPosX , 'BottomPos': enimPosY , 'RightPos': enimPosX+50 , 'TopPos': enimPosY+50 })
   
   dropWeapon.classList.add(enimWeapon)
@@ -130,9 +131,10 @@ enemyAttack = (enimInRoomClassName , enimPosX , enimPosY) =>{
         playerHitAudio.volume = 0.5
         playerHitAudio.play()
         setTimeout(() => {
-          if(!playerOne.classList.contains('oneDamage')){
-            playerOne.classList.add('oneDamage')
-            mapLevel.style.transform = `scale(1.7) translate(${mapTranslateX}px , ${mapTranslateY}px)`;
+          if(!playerOne[retLevelNumber()].classList.contains('oneDamage')){
+            playerOne[retLevelNumber()].classList.add('oneDamage')
+            mapLevel[retLevelNumber()].style.transform =
+             `scale(1.7) translate(${levelTranslatePos[retLevelNumber()].mapTranslateX}px , ${levelTranslatePos[retLevelNumber()].mapTranslateY}px)`;
             playerHeal.style.right = '50%'
             bloodScreen.classList.add('active')
             levelOne.classList.add('blur')
@@ -141,7 +143,7 @@ enemyAttack = (enimInRoomClassName , enimPosX , enimPosY) =>{
           else{
             enimInRoomClassName.classList.remove('enemyAttackBat')
             playerPunchAudio.play()
-            playerOne.classList.add('playerDie')
+            playerOne[retLevelNumber()].classList.add('playerDie')
           }
           enimInRoomClassName.classList.remove('enemyAttackBat')
         }, 400);
@@ -154,13 +156,13 @@ enemyAttack = (enimInRoomClassName , enimPosX , enimPosY) =>{
 }
 
 playerNewPosSet = (posX, posY, posR, posT) =>{
-  playerBottomPos = posY;
-  playerLeftPos = posX;
-  playerRightPos = posR;
-  playerTopPos = posT;
+  playerPosInLevels[retLevelNumber()].playerBottomPos = posY;
+  playerPosInLevels[retLevelNumber()].playerLeftPos = posX;
+  playerPosInLevels[retLevelNumber()].playerRightPos = posR;
+  playerPosInLevels[retLevelNumber()].playerTopPos = posT;
 
-  playerOne.style.bottom = playerBottomPos + "px";
-  playerOne.style.left = playerLeftPos + "px";
+  playerOne[retLevelNumber()].style.bottom = playerPosInLevels[retLevelNumber()].playerBottomPos + "px";
+  playerOne[retLevelNumber()].style.left = playerPosInLevels[retLevelNumber()].playerLeftPos + "px";
 }
 
 enemiesMovement = (enimClass , enimLeftPos , posX , enimBottomPos , posY) =>{
@@ -182,7 +184,7 @@ aneimShot = (enimClass , playerX , playerY , enimX , enimY) =>{
   if(enimClass.classList.contains('haveGun') && !enimClass.classList.contains('enemyDie')){
     let bullet = document.createElement('div')
     bullet.classList.add('bullet')
-    mapLevel.appendChild(bullet)
+    mapLevel[retLevelNumber()].appendChild(bullet)
     
     bullet.style.left = enimX + 'px'
     bullet.style.bottom = enimY + 'px'
@@ -217,37 +219,37 @@ animHaveGunFight = (enimClass , posX , posY , enimLeftPos , enimBottomPos) =>{
       clearInterval(bullletMiss)
       aneimShot(enimClass , posX , posY, enimLeftPos , enimBottomPos)
       if(!enimClass.classList.contains('enemyDie') 
-      && playerOne.classList.contains('inRoom')) playerOne.classList.add('playerDie')
+      && playerOne[retLevelNumber()].classList.contains('inRoom')) playerOne[retLevelNumber()].classList.add('playerDie')
     },100)
 }
 
 var weaponClassName = false
 
 movePlayer = (py, px, ty, tx) => {
-  let posY = playerBottomPos + py;
-  let posX = playerLeftPos + px;
+  let posY = playerPosInLevels[retLevelNumber()].playerBottomPos + py;
+  let posX = playerPosInLevels[retLevelNumber()].playerLeftPos + px;
   let posR = posX + playerWidth;
   let posT = posY + playerHeight;
   
   /* player wall collision */
 
-  if (!playerCollisionFunction(wallsPosInfo , posX, posY, posR, posT) && !playerOne.classList.contains('playerDie')) {
+  if (!playerCollisionFunction(wallsPosInfo[retLevelNumber()] , posX, posY, posR, posT) && !playerOne[retLevelNumber()].classList.contains('playerDie')) {
     playerNewPosSet(posX, posY, posR, posT)
     map_transform(ty, tx);
   } 
 
   /* player entering room */
 
-  if (playerCollisionFunction(roomsPosInfo , posX, posY, posR, posT) && !playerOne.classList.contains('playerDie')) {
+  if (playerCollisionFunction(roomsPosInfo[retLevelNumber()] , posX, posY, posR, posT) && !playerOne[retLevelNumber()].classList.contains('playerDie')) {
     let classListRoom = enemiesInRoom()
-    playerOne.classList.add('inRoom')
-    for(i=0 ; i < enemies.length ; i++){
+    playerOne[retLevelNumber()].classList.add('inRoom')
+    for(i=0 ; i < enemies[retLevelNumber()].length ; i++){
 
-      if(enemies[i].classList.contains(classListRoom)){
+      if(enemies[retLevelNumber()][i].classList.contains(classListRoom)){
 
-        let enimLeftPos = parseInt(getComputedStyle(enemies[i]).left)
-        let enimBottomPos = parseInt(getComputedStyle(enemies[i]).bottom)
-        let enimClass = enemies[i]
+        let enimLeftPos = parseInt(getComputedStyle(enemies[retLevelNumber()][i]).left)
+        let enimBottomPos = parseInt(getComputedStyle(enemies[retLevelNumber()][i]).bottom)
+        let enimClass = enemies[retLevelNumber()][i]
 
         if(enimClass.classList.contains('backDoor') &&
         !enimClass.classList.contains('enemyDie')){enimClass.classList.add('enemyDie')}
@@ -265,7 +267,7 @@ movePlayer = (py, px, ty, tx) => {
       }
     }
   }  
-  else playerOne.classList.remove('inRoom')
+  else playerOne[retLevelNumber()].classList.remove('inRoom')
 
   /* player get weapon */
 
@@ -294,12 +296,12 @@ keyDown_w = (time , step) => {
   if (!w_key_down) {
     playerWalkAnimFunction()
     rotatePlayer = -90
-    playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
+    playerOne[retLevelNumber()].style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     w_interval = setInterval(() => {
       movePlayer(step, 0, step, 0);
-      if (!transformStart) {
-        mapTranslateY = -670;
-        transformStart = true;
+      if (!levelTranslatePos[retLevelNumber()].transformStart) {
+        levelTranslatePos[retLevelNumber()].mapTranslateY = -670;
+        levelTranslatePos[retLevelNumber()].transformStart = true;
       }
     }, time);
     w_key_down = true;
@@ -310,7 +312,7 @@ keyDown_s = (time , step) => {
   if (!s_key_down) {
     playerWalkAnimFunction()
     rotatePlayer = 90
-    playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
+    playerOne[retLevelNumber()].style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     s_interval = setInterval(() => {
       movePlayer(-step, 0, -step, 0);
     }, time);
@@ -322,7 +324,7 @@ keyDown_d = (time , step) => {
   if (!d_key_down) {
     playerWalkAnimFunction()
     rotatePlayer = 0
-    playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
+    playerOne[retLevelNumber()].style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     d_interval = setInterval(() => {
       movePlayer(0, step, 0, -step);
     }, time);
@@ -334,7 +336,7 @@ keyDown_a = (time , step) => {
   if (!a_key_down) {
     playerWalkAnimFunction()
     rotatePlayer = -180
-    playerOne.style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
+    playerOne[retLevelNumber()].style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     a_interval = setInterval(() => {
       movePlayer(0, -step, 0, step);
     }, time);
@@ -351,16 +353,16 @@ player_stop = (intervalName) => {
 /* key down call for move function */
 
 playerMoveTimeing = () =>{
-  if(!playerOne.classList.contains('oneDamage')) return 10
+  if(!playerOne[retLevelNumber()].classList.contains('oneDamage')) return 10
   else return 3 
 }
 
 playerDamageHeal = () =>{
-  if((playerOne.classList.contains('oneDamage')) && (!playerOne.classList.contains('playerDie'))){
+  if((playerOne[retLevelNumber()].classList.contains('oneDamage')) && (!playerOne[retLevelNumber()].classList.contains('playerDie'))){
     setTimeout(()=>{
       bloodScreen.classList.remove('active')
       levelOne.classList.remove('blur')
-      playerOne.classList.remove('oneDamage')
+      playerOne[retLevelNumber()].classList.remove('oneDamage')
       playerHeal.style.width = '100%'
     },4000)
   }
@@ -406,26 +408,26 @@ playerAttackFunction = () =>{
 playerGetWeaponFromFloor = () =>{  
   if(weaponClassName){
     for(a of enemiesHave){
-      if(playerOne.classList.contains(a)) playerOne.classList.remove(a)
+      if(playerOne[retLevelNumber()].classList.contains(a)) playerOne[retLevelNumber()].classList.remove(a)
     }
     weaponPickupAudio.play()
-    playerOne.classList.add(weaponClassName)
+    playerOne[retLevelNumber()].classList.add(weaponClassName)
   }
 }
 
 document.addEventListener("keydown", (e) => {
-  if(e.keyCode == '32' && !playerOne.classList.contains('haveGun')) {playerAttackFunction(); playerSwingAudio.play()}
+  if(e.keyCode == '32' && !playerOne[retLevelNumber()].classList.contains('haveGun')) {playerAttackFunction(); playerSwingAudio.play()}
   if(e.keyCode == '69') {playerGetWeaponFromFloor()}
-  if(!playerOne.classList.contains('playerDie')) player_move(e);
+  if(!playerOne[retLevelNumber()].classList.contains('playerDie')) player_move(e);
 });
 
 document.addEventListener("keyup", (e) => {
-  if(!playerOne.classList.contains('playerDie')) keyUp_player_move(e);
+  if(!playerOne[retLevelNumber()].classList.contains('playerDie')) keyUp_player_move(e);
 });
 
-mapLevel.addEventListener("mousedown" , (e)=>{
+mapLevel[retLevelNumber()].addEventListener("mousedown" , (e)=>{
   playerAttackFunction()
-  if(playerOne.classList.contains('haveGun')) {
+  if(playerOne[retLevelNumber()].classList.contains('haveGun')) {
     gunShootAudio.play()
   }
   else{
@@ -433,10 +435,10 @@ mapLevel.addEventListener("mousedown" , (e)=>{
   }
 })
 
-enemies.forEach((el)=>{
+enemies[retLevelNumber()].forEach((el)=>{
   el.addEventListener('mousedown' , ()=>{
-    if(playerOne.classList.contains('haveGun')
-    && playerOne.classList.contains('inRoom'))
+    if(playerOne[retLevelNumber()].classList.contains('haveGun')
+    && playerOne[retLevelNumber()].classList.contains('inRoom'))
     {
       let enimPosX = parseInt(getComputedStyle(el).left);
       let enimPosY = parseInt(getComputedStyle(el).bottom);
