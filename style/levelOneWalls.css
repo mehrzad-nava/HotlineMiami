@@ -1,0 +1,275 @@
+
+/* line height */
+
+.levelOne .line1h{
+    left: 18px;
+    width: 30px;
+}
+
+.levelOne .line2h{
+    left: 228px;
+    width: 30px;
+}
+
+.levelOne .line3h{
+    left: 440px;
+    width: 30px;
+}
+
+.levelOne .line4h{
+    left: 580px;
+    width: 30px;
+}
+
+.levelOne .line5h{
+    left: 792px;
+    width: 30px;
+}
+
+.levelOne .line6h{
+    left: 1145px;
+    width: 30px;
+}
+
+.levelOne .line7h{
+    left: 1214px;
+    width: 30px;
+}
+
+/* line width */
+
+.levelOne .line1w{
+    left: 18px;
+    height: 30px;
+}
+
+.levelOne .line2w{
+    left: 792px;
+    height: 30px;
+}
+
+.levelOne .line3w{
+    bottom: 571px;
+    height: 30px;
+}
+
+.levelOne .line4w{
+    bottom: 895px;
+    height: 30px;
+}
+
+.levelOne .line5w{
+    bottom: 958px;
+    height: 30px;
+}
+
+.levelOne .line6w{
+    bottom: 1150px;
+    height: 30px;
+}
+
+/* wall number vertical عمودی*/
+
+.levelOne .wall1{
+    height: 278px;
+    bottom: 120px;
+}
+
+.levelOne .wall2{
+    height: 134px;
+    bottom: 467px;
+}
+
+.levelOne .wall3{
+    height: 805px;
+    bottom: 120px;
+}
+
+.levelOne .wall4{
+    height: 417px;
+    bottom: 571px;
+}
+
+.levelOne .wall5{
+    height: 391px;
+    bottom: 789px;
+}
+
+.levelOne .wall6{
+    height: 149px;
+    bottom: 571px;
+}
+
+.levelOne .wall7{
+    height: 609px;
+    bottom: 571px;
+}
+
+.levelOne .wall8{
+    height: 199px;
+    bottom: 275px;
+}
+
+.levelOne .wall9{
+    height: 85px;
+    bottom: 120px;
+}
+
+.levelOne .wall10{
+    height: 157px;
+    bottom: 444px;
+}
+.levelOne .wall11{
+    height: 416px;
+    bottom: 572px;
+}
+
+.levelOne .wall12{
+    height: 354px;
+    bottom: 120px;
+}
+
+/* wall number horizontal افقی*/
+
+.levelOne .wall13{
+    width: 560px;
+    bottom: 120px;
+}
+
+.levelOne .wall13-2{
+    width: 520px;
+    bottom: 120px;
+    left: 710px;
+}
+
+.levelOne .wall14{
+    width: 452px;
+    bottom: 444px;
+}
+
+.levelOne .wall15{
+    left: 18px;
+    width: 72px;
+}
+
+.levelOne .wall16{
+    left: 163px;
+    width: 138px;
+}
+
+.levelOne .wall17{
+    left: 375px;
+    width: 235px;
+}
+
+.levelOne .wall18{
+    left: 792px;
+    width: 215px;
+}
+
+.levelOne .wall19{
+    left: 1081px;
+    width: 163px;
+}
+
+.levelOne .wall20{
+    left: 18px;
+    width: 240px;
+}
+
+.levelOne .wall21{
+    left: 580px;
+    width: 74px;
+}
+
+.levelOne .wall22{
+    left: 728px;
+    width: 94px;
+}
+
+.levelOne .wall23{
+    left: 228px;
+    width: 382px;
+}
+
+.levelOne .wall24{
+    left: 792px;
+    width: 452px;
+}
+
+.levelOne .wall25{
+    left: 580px;
+    width: 242px;
+}
+
+.levelOne .wall26{
+    width: 123px;
+    height: 40px;
+    left: 50px;
+    bottom: 850px;
+}
+
+.levelOne .wall27{
+    width: 40px;
+    height: 250px;
+    left: 50px;
+    bottom: 150px;
+}
+
+.levelOne .wall28{
+    width: 30px;
+    height: 290px;
+    left: 1180px;
+    bottom: 150px;
+}
+
+.levelOne .wall29{
+    width: 90px;
+    height: 50px;
+    left: 880px;
+    bottom: 365px;
+}
+
+.levelOne .wall30{
+    width: 43px;
+    height: 95px;
+    left: 160px;
+    bottom: 233px;
+}
+
+.levelOne .wall31{
+    width: 43px;
+    height: 70px;
+    left: 390px;
+    bottom: 240px;
+}
+
+.levelOne .wall32{
+    width: 43px;
+    height: 80px;
+    left: 440px;
+    bottom: 600px;
+}
+
+.levelOne .wall33{
+    width: 43px;
+    height: 80px;
+    left: 520px;
+    bottom: 600px;
+}
+
+.levelOne .wall34{
+    width: 35px;
+    height: 78px;
+    left: 500px;
+    bottom: 860px;
+}
+
+.levelOne .wall35{
+    width: 35px;
+    height: 78px;
+    left: 500px;
+    bottom: 860px;
+}
+
+

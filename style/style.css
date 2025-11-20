@@ -345,20 +345,29 @@ body{
     transition: 2s ease-out;
 }
 
-.levelOne.blur{
+.allLevels.blur{
     filter: blur(2px);
     transition: .1s;
 }
 
-.levelOne{
+.allLevels{
     width: 100%;
     height: 170%;
-    background: url(../img/levelOneMap-F1.PNG) no-repeat 50% / 100% 100%;
     /* transform: scale(0.6) translate(20px , -400px);   */
-    transform: scale(1.6) translate(20px , -690px);  
+    transform: scale(.5) translate(20px , -690px);  
     position: relative;
     transition: 0.4s ease-out;
     animation: mmd 5s infinite linear alternate;
+}
+
+.levelOne{
+    background: url(../img/levelOneMap-F1.PNG) no-repeat 50% / 100% 100%;
+}
+
+.levelTwo{
+    background: url(../img/levelOneMap-F2.PNG) no-repeat 50% / 93%;
+    /* background: url(../img/levelOneMap-F1.PNG) no-repeat 50% / 100% 100%; */
+
 }
 
 .levelCar{
@@ -471,7 +480,7 @@ body{
 
 }
 
-.levelOne .bullet{
+.allLevels .bullet{
     width: 8px;
     height: 8px;
     background: yellow;
@@ -508,17 +517,18 @@ body{
     transition: 0.3s;
 }
 
-.levelOne .player{
+.allLevels .player{
     width: 20px;
     height: 20px;
     transform: scale(3.2) rotate(-90deg);
     position: absolute;
     left: 650px;
-    bottom: 20px;
+    /* bottom: 20px; */
+    bottom: 1000px;
     z-index: 2;
 }
 
-.levelOne .player .playerBody{
+.allLevels .player .playerBody{
     background: url(../img/sprites/player/walk/unarmed/sprPWalkUnarmed_0.png) 50% / 100% no-repeat;
     height: inherit;
     width: inherit;
@@ -585,7 +595,7 @@ body{
     z-index: -1;
 }
 
-.levelOne .dropWeapon{
+.allLevels .dropWeapon{
     position: absolute;
     width: 60px;
     height: 60px;
@@ -603,7 +613,7 @@ body{
     background: url(../img/sprites/weapons/droppedM16.png) 40% / 70px no-repeat;
 }
 
-.levelOne .enemies{
+.allLevels .enemies{
     position: absolute;
     width: 20px;
     height: 20px;
@@ -712,7 +722,7 @@ body{
     display: block;
 }
 
-.levelOne .levelRoom{
+.allLevels .levelRoom{
     position: absolute;
 }
 
@@ -751,19 +761,19 @@ body{
     left: 810px;
 }
 
-.levelOne .mapWalls{
+.allLevels .mapWalls{
     position: absolute;
     /* border: 3px solid yellow; */
 }
 
-.levelOne .allDoor{
+.allLevels .allDoor{
     width: 15px;
     height: 70px;
     transform-origin: 50% 0%;
     transition: 0.2s;
 }
 
-.levelOne .allDoor:not(.doubleDoor)::after{
+.allLevels .allDoor:not(.doubleDoor)::after{
     position: absolute;
     content: '';
     width: 7px;
@@ -775,37 +785,37 @@ body{
     box-shadow: 5px 0 20px #000;
 }
 
-.levelOne .allDoor.topDown::after{
+.allLevels .allDoor.topDown::after{
     width: 100%;
     height: 7px;
     left: 0;
     bottom: 4px;
 }
 
-.levelOne .allDoor.topDown:not(.door7){
+.allLevels .allDoor.topDown:not(.door7){
     width: 70px;
     height: 15px;
     transform-origin: 0% 50%;
     
 }
 
-.levelOne .allDoor.openDoor:not(.doubleDoor){
+.allLevels .allDoor.openDoor:not(.doubleDoor){
     transform: rotate(90deg);
 }
 
-.levelOne .doubleDoor.openDoor > .door6{
+.allLevels .doubleDoor.openDoor > .door6{
     transform: rotate(-90deg);
 }
 
-.levelOne .doubleDoor.openDoor > .door7{
+.allLevels .doubleDoor.openDoor > .door7{
     transform: rotate(90deg);
 }
 
-.levelOne .allDoor.topDown.openDoor:not(.door7){
+.allLevels .allDoor.topDown.openDoor:not(.door7){
     transform: rotate(-90deg);
 }
 
-.levelOne .allDoor.door2.openDoor{
+.allLevels .allDoor.door2.openDoor{
     transform: rotate(-90deg);
 }
 
@@ -874,279 +884,3 @@ body{
     left: 655px;
     /* position: relative; */
 }
-
-/* line height */
-
-.levelOne .line1h{
-    left: 18px;
-    width: 30px;
-}
-
-.levelOne .line2h{
-    left: 228px;
-    width: 30px;
-}
-
-.levelOne .line3h{
-    left: 440px;
-    width: 30px;
-}
-
-.levelOne .line4h{
-    left: 580px;
-    width: 30px;
-}
-
-.levelOne .line5h{
-    left: 792px;
-    width: 30px;
-}
-
-.levelOne .line6h{
-    left: 1145px;
-    width: 30px;
-}
-
-.levelOne .line7h{
-    left: 1214px;
-    width: 30px;
-}
-
-/* line width */
-
-.levelOne .line1w{
-    left: 18px;
-    height: 30px;
-}
-
-.levelOne .line2w{
-    left: 792px;
-    height: 30px;
-}
-
-.levelOne .line3w{
-    bottom: 571px;
-    height: 30px;
-}
-
-.levelOne .line4w{
-    bottom: 895px;
-    height: 30px;
-}
-
-.levelOne .line5w{
-    bottom: 958px;
-    height: 30px;
-}
-
-.levelOne .line6w{
-    bottom: 1150px;
-    height: 30px;
-}
-
-/* wall number vertical عمودی*/
-
-.levelOne .wall1{
-    height: 278px;
-    bottom: 120px;
-}
-
-.levelOne .wall2{
-    height: 134px;
-    bottom: 467px;
-}
-
-.levelOne .wall3{
-    height: 805px;
-    bottom: 120px;
-}
-
-.levelOne .wall4{
-    height: 417px;
-    bottom: 571px;
-}
-
-.levelOne .wall5{
-    height: 391px;
-    bottom: 789px;
-}
-
-.levelOne .wall6{
-    height: 149px;
-    bottom: 571px;
-}
-
-.levelOne .wall7{
-    height: 609px;
-    bottom: 571px;
-}
-
-.levelOne .wall8{
-    height: 199px;
-    bottom: 275px;
-}
-
-.levelOne .wall9{
-    height: 85px;
-    bottom: 120px;
-}
-
-.levelOne .wall10{
-    height: 157px;
-    bottom: 444px;
-}
-.levelOne .wall11{
-    height: 416px;
-    bottom: 572px;
-}
-
-.levelOne .wall12{
-    height: 354px;
-    bottom: 120px;
-}
-
-/* wall number horizontal افقی*/
-
-.levelOne .wall13{
-    width: 560px;
-    bottom: 120px;
-}
-
-.levelOne .wall13-2{
-    width: 520px;
-    bottom: 120px;
-    left: 710px;
-}
-
-.levelOne .wall14{
-    width: 452px;
-    bottom: 444px;
-}
-
-.levelOne .wall15{
-    left: 18px;
-    width: 72px;
-}
-
-.levelOne .wall16{
-    left: 163px;
-    width: 138px;
-}
-
-.levelOne .wall17{
-    left: 375px;
-    width: 235px;
-}
-
-.levelOne .wall18{
-    left: 792px;
-    width: 215px;
-}
-
-.levelOne .wall19{
-    left: 1081px;
-    width: 163px;
-}
-
-.levelOne .wall20{
-    left: 18px;
-    width: 240px;
-}
-
-.levelOne .wall21{
-    left: 580px;
-    width: 74px;
-}
-
-.levelOne .wall22{
-    left: 728px;
-    width: 94px;
-}
-
-.levelOne .wall23{
-    left: 228px;
-    width: 382px;
-}
-
-.levelOne .wall24{
-    left: 792px;
-    width: 452px;
-}
-
-.levelOne .wall25{
-    left: 580px;
-    width: 242px;
-}
-
-.levelOne .wall26{
-    width: 123px;
-    height: 40px;
-    left: 50px;
-    bottom: 850px;
-}
-
-.levelOne .wall27{
-    width: 40px;
-    height: 250px;
-    left: 50px;
-    bottom: 150px;
-}
-
-.levelOne .wall28{
-    width: 30px;
-    height: 290px;
-    left: 1180px;
-    bottom: 150px;
-}
-
-.levelOne .wall29{
-    width: 90px;
-    height: 50px;
-    left: 880px;
-    bottom: 365px;
-}
-
-.levelOne .wall30{
-    width: 43px;
-    height: 95px;
-    left: 160px;
-    bottom: 233px;
-}
-
-.levelOne .wall31{
-    width: 43px;
-    height: 70px;
-    left: 390px;
-    bottom: 240px;
-}
-
-.levelOne .wall32{
-    width: 43px;
-    height: 80px;
-    left: 440px;
-    bottom: 600px;
-}
-
-.levelOne .wall33{
-    width: 43px;
-    height: 80px;
-    left: 520px;
-    bottom: 600px;
-}
-
-.levelOne .wall34{
-    width: 35px;
-    height: 78px;
-    left: 500px;
-    bottom: 860px;
-}
-
-.levelOne .wall35{
-    width: 35px;
-    height: 78px;
-    left: 500px;
-    bottom: 860px;
-}
-
-
-

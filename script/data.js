@@ -22,29 +22,29 @@ retLevelNumber = () =>{
 
 const mapLevel = [
   document.querySelector(".levelOne"),
-  document.querySelector(".levelOne.levelTwo")
+  document.querySelector(".levelTwo")
 ]
 
 
 const playerOne = [
   document.querySelector(".levelOne .player"),
-  document.querySelector(".levelOne.levelTwo .player"),
+  document.querySelector(".levelTwo .player"),
 ];
 
 const enemies = [
   document.querySelectorAll(".levelOne .enemies"),
-  document.querySelectorAll(".levelOne.levelTwo .enemies")
+  document.querySelectorAll(".levelTwo .enemies")
 ]
 
 
 const mapWalls = [
   document.querySelectorAll(".levelOne .mapWalls"),
-  document.querySelectorAll(".levelOne.levelTwo .mapWalls")
+  document.querySelectorAll(".levelTwo .mapWalls")
 ]
 
 const levelRoom = [
   document.querySelectorAll(".levelOne .levelRoom"),
-  document.querySelectorAll(".levelOne.levelTwo .levelRoom")
+  document.querySelectorAll(".levelTwo .levelRoom")
 ]
 
 var playerHeight = parseInt(getComputedStyle(playerOne[0]).height);
@@ -65,7 +65,7 @@ for(let i = 0 ; i < playerOne.length ; i++){
 
 levelTranslatePos = [
   {mapTranslateX : 20  , mapTranslateY : -500 , transformStart : false},
-  {mapTranslateX : 20  , mapTranslateY : -500 , transformStart : false},
+  {mapTranslateX : 20  , mapTranslateY : 300 , transformStart : false},
 ]
 
 wallsPosInfo = [[],[]];

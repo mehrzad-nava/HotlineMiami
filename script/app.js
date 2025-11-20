@@ -300,7 +300,7 @@ keyDown_w = (time , step) => {
     w_interval = setInterval(() => {
       movePlayer(step, 0, step, 0);
       if (!levelTranslatePos[retLevelNumber()].transformStart) {
-        levelTranslatePos[retLevelNumber()].mapTranslateY = -670;
+        // levelTranslatePos[retLevelNumber()].mapTranslateY = 300;
         levelTranslatePos[retLevelNumber()].transformStart = true;
       }
     }, time);

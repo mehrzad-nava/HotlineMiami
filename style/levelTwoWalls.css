@@ -1,0 +1,187 @@
+/* line height (vertical) */
+
+.mapWalls{
+    border: 3px solid yellow;
+}
+
+.levelTwo .line1h{
+    left: 55px;
+    width: 30px;
+}
+
+.levelTwo .line2h{
+    width: 30px;
+    left: 310px;
+}
+
+.levelTwo .line3h{
+    width: 30px;
+    left: 583px;
+}
+
+.levelTwo .line4h{
+    width: 30px;
+    left: 775px;
+}
+
+.levelTwo .line5h{
+    width: 30px;
+    left: 903px;
+}
+
+.levelTwo .line6h{
+    width: 30px;
+    left: 1196px;
+}
+
+/* line width (horizontal) */
+
+.levelTwo .line1w{
+    height: 30px;
+    bottom: 80px;
+}
+
+.levelTwo .line2w{
+    height: 30px;
+    bottom: 255px;
+}
+
+.levelTwo .line3w{
+    height: 30px;
+    bottom: 320px;
+}
+
+.levelTwo .line4w{
+    height: 30px;
+    bottom: 437px;
+}
+
+.levelTwo .line5w{
+    height: 30px;
+    bottom: 813px;
+}
+
+.levelTwo .line6w{
+    height: 30px;
+    bottom: 860px;
+}
+
+.levelTwo .line7w{
+    height: 30px;
+    bottom: 1050px;
+}
+
+
+/* wall number vertical (h) عمودی*/
+
+.levelTwo .wall3{
+    height: 730px;
+    bottom: 100px;
+}
+
+.levelTwo .wall4{
+    height: 130px;
+    bottom: 330px;
+}
+
+.levelTwo .wall1{
+    height: 60px;
+    bottom: 100px;
+}
+
+.levelTwo .wall2{
+    height: 120px;
+    bottom: 230px;
+}
+
+.levelTwo .wall5{
+    height: 140px;
+    bottom: 450px;
+}
+
+.levelTwo .wall6{
+    height: 420px;
+    bottom: 660px;
+}
+
+.levelTwo .wall7{
+    height: 140px;
+    bottom: 450px;
+}
+
+.levelTwo .wall8{
+    height: 370px;
+    bottom: 710px;
+}
+
+.levelTwo .wall9{
+    height: 180px;
+    bottom: 100px;
+}
+
+.levelTwo .wall10{
+    height: 780px;
+    bottom: 100px;
+}
+
+/* wall number horizontal (w) افقی*/
+
+.levelTwo .wall11{
+    width: 1171px;
+    left: 55px;
+}
+
+.levelTwo .wall12{
+    width: 80px;
+    left: 903px;
+}
+
+.levelTwo .wall13{
+    width: 165px;
+    left: 1060px;
+}
+
+.levelTwo .wall14{
+    width: 56px;
+    left: 55px;
+}
+
+.levelTwo .wall15{
+    width: 410px;
+    left: 200px;
+}
+
+.levelTwo .wall16{
+    width: 75px;
+    left: 310px;
+}
+
+.levelTwo .wall17{
+    width: 144px;
+    left: 470px;
+}
+
+.levelTwo .wall18{
+    width: 450px;
+    left: 775px;
+}
+
+.levelTwo .wall19{
+    width: 590px;
+    left: 55px;
+}
+
+.levelTwo .wall20{
+    width: 80px;
+    left: 725px;
+}
+
+.levelTwo .wall21{
+    width: 451px;
+    left: 775px;
+}
+
+.levelTwo .wall22{
+    width: 222px;
+    left: 583px;
+}
