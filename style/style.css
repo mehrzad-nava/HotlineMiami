@@ -30,8 +30,8 @@ body{
 .gameStage .menuCredits{
     height: 100%;
     width: 100%;
-    display: flex;
-    /* display: none; */
+    /* display: flex; */
+    display: none; 
     background: transparent;
     justify-content: center;
     align-items: center;
@@ -362,8 +362,8 @@ body{
     width: inherit;
     height: inherit;
     background: #000;
-    display: flex;
-    /* display: none; */
+    /* display: flex; */
+    display: none;
     justify-content: center;
     align-items: center;
     pointer-events: none;
