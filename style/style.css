@@ -354,7 +354,6 @@ body{
     width: 100%;
     height: 170%;
     /* transform: scale(0.6) translate(20px , -400px);   */
-    transform: scale(.5) translate(20px , -690px);  
     position: relative;
     transition: 0.4s ease-out;
     animation: mmd 5s infinite linear alternate;
@@ -362,12 +361,12 @@ body{
 
 .levelOne{
     background: url(../img/levelOneMap-F1.PNG) no-repeat 50% / 100% 100%;
+    transform: scale(1.3) translate(20px , -650px);  
 }
 
 .levelTwo{
     background: url(../img/levelOneMap-F2.PNG) no-repeat 50% / 93%;
-    /* background: url(../img/levelOneMap-F1.PNG) no-repeat 50% / 100% 100%; */
-
+    transform: scale(1.3) translate(20px , 250px);  
 }
 
 .levelCar{
@@ -522,10 +521,17 @@ body{
     height: 20px;
     transform: scale(3.2) rotate(-90deg);
     position: absolute;
-    left: 650px;
-    /* bottom: 20px; */
-    bottom: 1000px;
     z-index: 2;
+}
+
+.levelOne .player{
+    left: 650px;
+    bottom: 20px;
+}
+
+.levelTwo .player{
+    left: 650px;
+    bottom: 1000px;
 }
 
 .allLevels .player .playerBody{
@@ -657,6 +663,41 @@ body{
     transform: scale(3.2) rotate(180deg);
 }
 
+.levelTwo .enemy1{
+    bottom: 200px;
+    left: 220px;
+}
+
+.levelTwo .enemy2{
+    bottom: 700px;
+    left: 400px;
+}
+
+.levelTwo .enemy3{
+    bottom: 450px;
+    left: 250px;
+}
+
+.levelTwo .enemy4{
+    bottom: 150px;
+    left: 1100px;
+}
+
+.levelTwo .enemy5{
+    bottom: 800px;
+    left: 1100px;
+}
+
+.levelTwo .enemy6{
+    bottom: 650px;
+    left: 950px;
+}
+
+.levelTwo .enemy7{
+    bottom: 550px;
+    left: 1000px;
+}
+
 .enemies.enemyAttackBat > .enemyBody{
     /* animation: enemyAttackBat .3s linear infinite; */
     background: url(../img/sprites/enemy/attack/bat/enemyAttackBat.gif) 50% -50% / 100% no-repeat;
@@ -761,9 +802,57 @@ body{
     left: 810px;
 }
 
+.levelOne .room6{
+    width: 200px;
+    height: 250px;
+    bottom: 910px;
+    left: 600px;
+}
+
+.levelTwo .room1{
+    width: 525px;
+    height: 240px;
+    bottom: 100px;
+    left: 70px;
+}
+
+.levelTwo .room2{
+    width: 525px;
+    height: 380px;
+    bottom: 450px;
+    left: 70px;
+}
+
+.levelTwo .room2-5{
+    width: 255px;
+    height: 130px;
+    bottom: 345px;
+    left: 70px;
+}
+
+.levelTwo .room3{
+    width: 430px;
+    height: 410px;
+    bottom: 455px;
+    left: 790px;
+}
+
+.levelTwo .room4{
+    width: 290px;
+    height: 170px;
+    bottom: 100px;
+    left: 920px;
+}
+
+.levelTwo .room5{
+    width: 190px;
+    height: 220px;
+    bottom: 830px;
+    left: 600px;
+}
+
 .allLevels .mapWalls{
     position: absolute;
-    /* border: 3px solid yellow; */
 }
 
 .allLevels .allDoor{

@@ -64,7 +64,7 @@ for(let i = 0 ; i < playerOne.length ; i++){
 }
 
 levelTranslatePos = [
-  {mapTranslateX : 20  , mapTranslateY : -500 , transformStart : false},
+  {mapTranslateX : 20  , mapTranslateY : -700 , transformStart : false},
   {mapTranslateX : 20  , mapTranslateY : 300 , transformStart : false},
 ]
 
@@ -75,9 +75,10 @@ weaponDropInfo = [];
 weaponLocDrop = [];
 
 enemiesClassInfo = [
-  ['gymRoom' , 'bathRoom' , 'tvRoom' , 'cokeRoom' , 'kitchenRoom'],
-  ['gymRoom' , 'bathRoom' , 'tvRoom' , 'cokeRoom' , 'kitchenRoom']
+  ['gymRoom' , 'bathRoom' , 'tvRoom' , 'cokeRoom' , 'kitchenRoom' , 'stairs'],
+  ['weedRoom' , 'bedRoom' , 'arcadeRoom' , 'bathRoom2' , 'stairs']
 ];
+
 enemiesHave = ['haveBat' , 'haveCnife' , 'haveGun']
 
 infoPushToJson = (json , domClass) =>{
@@ -133,3 +134,8 @@ var shotInterval = false
 var bulletoCllision
 var bullletMiss
 var weaponDroped
+
+var changeFloorVar = true;
+var weaponClassName = false;
+
+var classListRoom ;
