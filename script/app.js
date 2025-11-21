@@ -135,15 +135,15 @@ enemyAttack = (enimInRoomClassName , enimPosX , enimPosY) =>{
             playerOne[retLevelNumber()].classList.add('oneDamage')
             mapLevel[retLevelNumber()].style.transform =
              `scale(1.7) translate(${levelTranslatePos[retLevelNumber()].mapTranslateX}px , ${levelTranslatePos[retLevelNumber()].mapTranslateY}px)`;
-            playerHeal.style.right = '50%'
+            playerHeal.style.width = '50%'
             bloodScreen.classList.add('active')
             levelOne.classList.add('blur')
-            playerHeal.style.background = 'linear-gradient(to top, rgba(0, 0, 0, 0.5) , transparent 100%), linear-gradient(90deg,  #4cd9afff 50%,  transparent 0%)'
           }
           else{
             enimInRoomClassName.classList.remove('enemyAttackBat')
             playerPunchAudio.play()
             playerOne[retLevelNumber()].classList.add('playerDie')
+            playerHeal.style.width = '0%'
           }
           enimInRoomClassName.classList.remove('enemyAttackBat')
         }, 400);
@@ -220,7 +220,10 @@ animHaveGunFight = (enimClass , posX , posY , enimLeftPos , enimBottomPos) =>{
       aneimShot(enimClass , posX , posY, enimLeftPos , enimBottomPos)
       if(!enimClass.classList.contains('enemyDie') 
       && playerOne[retLevelNumber()].classList.contains('inRoom')
-      && enimClass.classList.contains(classListRoom)) playerOne[retLevelNumber()].classList.add('playerDie')
+      && enimClass.classList.contains(classListRoom)) {
+        playerOne[retLevelNumber()].classList.add('playerDie')
+        playerHeal.style.width = '0%'
+      }
     },500)
 }
 
