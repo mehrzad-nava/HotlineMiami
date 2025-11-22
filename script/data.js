@@ -22,6 +22,7 @@ const sfxAudioClass = document.querySelectorAll('.sfxAudioClass')
 const bahrMemes = document.querySelector('.bahrMemes')
 const ptsCounter = document.querySelector('.ptsCounter');
 
+const AllEnim = document.querySelectorAll(".enemies")
 
 retLevelNumber = () =>{
   if(levelOneWrapper.classList.contains('isLevelOne')) return 0
@@ -83,9 +84,10 @@ weaponDropInfo = [];
 weaponLocDrop = [];
 
 enemiesClassInfo = [
-  ['gymRoom' , 'bathRoom' , 'tvRoom' , 'cokeRoom' , 'kitchenRoom'],
-  ['gymRoom' , 'bathRoom' , 'tvRoom' , 'cokeRoom' , 'kitchenRoom']
+  ['gymRoom' , 'bathRoom' , 'tvRoom' , 'cokeRoom' , 'kitchenRoom' , 'stairs'],
+  ['weedRoom' , 'bedRoom' , 'arcadeRoom' , 'bathRoom2' , 'stairs']
 ];
+
 enemiesHave = ['haveBat' , 'haveCnife' , 'haveGun']
 
 infoPushToJson = (json , domClass) =>{
@@ -143,3 +145,7 @@ var bullletMiss
 var weaponDroped
 
 var inputMouseDown = false
+var changeFloorVar = true;
+var weaponClassName = false;
+
+var classListRoom ;

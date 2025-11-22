@@ -135,15 +135,15 @@ enemyAttack = (enimInRoomClassName , enimPosX , enimPosY) =>{
             playerOne[retLevelNumber()].classList.add('oneDamage')
             mapLevel[retLevelNumber()].style.transform =
              `scale(1.7) translate(${levelTranslatePos[retLevelNumber()].mapTranslateX}px , ${levelTranslatePos[retLevelNumber()].mapTranslateY}px)`;
-            playerHeal.style.right = '50%'
+            playerHeal.style.width = '50%'
             bloodScreen.classList.add('active')
             levelOne.classList.add('blur')
-            playerHeal.style.background = 'linear-gradient(to top, rgba(0, 0, 0, 0.5) , transparent 100%), linear-gradient(90deg,  #4cd9afff 50%,  transparent 0%)'
           }
           else{
             enimInRoomClassName.classList.remove('enemyAttackBat')
             playerPunchAudio.play()
             playerOne[retLevelNumber()].classList.add('playerDie')
+            playerHeal.style.width = '0%'
           }
           enimInRoomClassName.classList.remove('enemyAttackBat')
         }, 400);
@@ -219,11 +219,70 @@ animHaveGunFight = (enimClass , posX , posY , enimLeftPos , enimBottomPos) =>{
       clearInterval(bullletMiss)
       aneimShot(enimClass , posX , posY, enimLeftPos , enimBottomPos)
       if(!enimClass.classList.contains('enemyDie') 
-      && playerOne[retLevelNumber()].classList.contains('inRoom')) playerOne[retLevelNumber()].classList.add('playerDie')
-    },100)
+      && playerOne[retLevelNumber()].classList.contains('inRoom')
+      && enimClass.classList.contains(classListRoom)) {
+        playerOne[retLevelNumber()].classList.add('playerDie')
+        playerHeal.style.width = '0%'
+      }
+    },500)
 }
 
-var weaponClassName = false
+AllEnimDieCheck = () =>{
+  for(a of enemies[retLevelNumber()]){
+     if(!a.classList.contains('enemyDie')) return false   
+  }
+  return true
+}
+
+changeFloor = () =>{
+  if(changeFloorVar){
+    changeFloorVar = false
+
+    if(AllEnimDieCheck() && levelOneWrapper.classList.contains('isLevelOne')){
+      if(Boolean(checkPLayerHaves(0))) playerOne[1].classList.add(checkPLayerHaves(0))
+      levelOneWrapper.classList.replace('isLevelOne' , 'isLevelTwo')
+      mapLevel[0].classList.add('displayNone')
+      mapLevel[1].classList.remove('displayNone')
+    }
+    else if(levelOneWrapper.classList.contains('isLevelTwo')){
+      if(Boolean(checkPLayerHaves(1))) playerOne[0].classList.add(checkPLayerHaves(1))
+      levelOneWrapper.classList.replace('isLevelTwo' , 'isLevelOne')
+      mapLevel[1].classList.add('displayNone')
+      mapLevel[0].classList.remove('displayNone')
+    }
+
+    setTimeout(()=>{
+      changeFloorVar = true
+    } , 3000)
+  }
+
+}
+
+enemiesAllFonctionsContainer = (classListRoom , posX , posY) =>{
+  for(i=0 ; i < enemies[retLevelNumber()].length ; i++){
+
+    if(enemies[retLevelNumber()][i].classList.contains(classListRoom)){
+
+      let enimLeftPos = parseInt(getComputedStyle(enemies[retLevelNumber()][i]).left)
+      let enimBottomPos = parseInt(getComputedStyle(enemies[retLevelNumber()][i]).bottom)
+      let enimClass = enemies[retLevelNumber()][i]
+
+      if(enimClass.classList.contains('backDoor') &&
+      !enimClass.classList.contains('enemyDie')){enimClass.classList.add('enemyDie')}
+
+      if(!enimClass.classList.contains('haveGun') &&
+      !enimClass.classList.contains('enemyDie')){enemiesMovement(enimClass , enimLeftPos , posX , enimBottomPos , posY)}
+
+      enemiesRotation(posX, posY , enimLeftPos  , enimBottomPos , enimClass)
+
+      if(enimClass.classList.contains('haveGun')) animHaveGunFight(enimClass , posX , posY , enimLeftPos , enimBottomPos)
+
+      if(enemyEvent(posX, posY , enimLeftPos  , enimBottomPos , enimClass)){
+        if(animAttack == false) enemyAttack(enimClass , enimLeftPos, enimBottomPos)
+      }
+    }
+  }
+}
 
 movePlayer = (py, px, ty, tx) => {
   let posY = playerPosInLevels[retLevelNumber()].playerBottomPos + py;
@@ -240,34 +299,22 @@ movePlayer = (py, px, ty, tx) => {
 
   /* player entering room */
 
-  if (playerCollisionFunction(roomsPosInfo[retLevelNumber()] , posX, posY, posR, posT) && !playerOne[retLevelNumber()].classList.contains('playerDie')) {
-    let classListRoom = enemiesInRoom()
-    playerOne[retLevelNumber()].classList.add('inRoom')
-    for(i=0 ; i < enemies[retLevelNumber()].length ; i++){
+  if (playerCollisionFunction(roomsPosInfo[retLevelNumber()] , posX, posY, posR, posT)
+  && !playerOne[retLevelNumber()].classList.contains('playerDie')) {
+    classListRoom = enemiesInRoom()
 
-      if(enemies[retLevelNumber()][i].classList.contains(classListRoom)){
+    playerOne[retLevelNumber()].classList.add(classListRoom)
 
-        let enimLeftPos = parseInt(getComputedStyle(enemies[retLevelNumber()][i]).left)
-        let enimBottomPos = parseInt(getComputedStyle(enemies[retLevelNumber()][i]).bottom)
-        let enimClass = enemies[retLevelNumber()][i]
-
-        if(enimClass.classList.contains('backDoor') &&
-        !enimClass.classList.contains('enemyDie')){enimClass.classList.add('enemyDie')}
-
-        if(!enimClass.classList.contains('haveGun') &&
-        !enimClass.classList.contains('enemyDie')){enemiesMovement(enimClass , enimLeftPos , posX , enimBottomPos , posY)}
-
-        enemiesRotation(posX, posY , enimLeftPos  , enimBottomPos , enimClass)
-
-        if(enimClass.classList.contains('haveGun')) animHaveGunFight(enimClass , posX , posY , enimLeftPos , enimBottomPos)
-
-        if(enemyEvent(posX, posY , enimLeftPos  , enimBottomPos , enimClass)){
-          if(animAttack == false) enemyAttack(enimClass , enimLeftPos, enimBottomPos)
-        }
-      }
+    if(classListRoom == 'stairs'){
+      changeFloor()
     }
+    playerOne[retLevelNumber()].classList.add('inRoom')
+    enemiesAllFonctionsContainer(classListRoom , posX , posY)
   }  
-  else playerOne[retLevelNumber()].classList.remove('inRoom')
+  else{ 
+    playerOne[retLevelNumber()].classList.remove('inRoom')
+    playerOne[retLevelNumber()].classList.remove(classListRoom)
+  }
 
   /* player get weapon */
 
@@ -299,10 +346,6 @@ keyDown_w = (time , step) => {
     playerOne[retLevelNumber()].style.transform = `scale(3.2) rotate(${rotatePlayer}deg)`
     w_interval = setInterval(() => {
       movePlayer(step, 0, step, 0);
-      if (!levelTranslatePos[retLevelNumber()].transformStart) {
-        // levelTranslatePos[retLevelNumber()].mapTranslateY = 300;
-        levelTranslatePos[retLevelNumber()].transformStart = true;
-      }
     }, time);
     w_key_down = true;
   }
@@ -405,11 +448,17 @@ playerAttackFunction = () =>{
   }, 250);
 }
 
+checkPLayerHaves = (num) =>{
+  for(a of enemiesHave){
+    if(playerOne[num].classList.contains(a)) return a
+  }
+  return false
+}
+
 playerGetWeaponFromFloor = () =>{  
   if(weaponClassName){
-    for(a of enemiesHave){
-      if(playerOne[retLevelNumber()].classList.contains(a)) playerOne[retLevelNumber()].classList.remove(a)
-    }
+    if(Boolean(checkPLayerHaves(retLevelNumber()))) playerOne[retLevelNumber()].classList.remove(a)
+    
     weaponPickupAudio.play()
     playerOne[retLevelNumber()].classList.add(weaponClassName)
   }
@@ -435,10 +484,9 @@ mapLevel[retLevelNumber()].addEventListener("mousedown" , (e)=>{
   }
 })
 
-enemies[retLevelNumber()].forEach((el)=>{
+AllEnim.forEach((el)=>{
   el.addEventListener('mousedown' , ()=>{
-    if(playerOne[retLevelNumber()].classList.contains('haveGun')
-    && playerOne[retLevelNumber()].classList.contains('inRoom'))
+    if(playerOne[retLevelNumber()].classList.contains('haveGun'))
     {
       let enimPosX = parseInt(getComputedStyle(el).left);
       let enimPosY = parseInt(getComputedStyle(el).bottom);
