@@ -185,7 +185,7 @@ aneimShot = (enimClass , playerX , playerY , enimX , enimY) =>{
     let bullet = document.createElement('div')
     bullet.classList.add('bullet')
     mapLevel[retLevelNumber()].appendChild(bullet)
-    
+
     bullet.style.left = enimX + 'px'
     bullet.style.bottom = enimY + 'px'
     
@@ -459,7 +459,7 @@ levelOneFadeIn = () =>{
 startGameClick = () => {
   mainMenuAudio.pause()
   mainMenu.classList.add("displayNone");
-  mapLevel.classList.remove("displayNone");
+  levelOne.classList.remove("displayNone");
   levelOneFadeIn()
 };
 
@@ -473,7 +473,53 @@ creditsBackClick = () =>{
   creditsMenu.style.display = 'none'
 }
 
+optionsClick = () =>{
+  menuText.style.display = 'none'
+  optionsMenu.style.display = 'flex'
+}
+
+optionsBackClick = () =>{
+  menuText.style.display = 'flex'
+  optionsMenu.style.display = 'none'
+}
+
 gameStartBtn = ()=>{
   gameStartMenu.style.display = 'none'
   creditScreen()
 }
+
+audioChangeByValue = (className, elInput)=>{
+  className.forEach(el => {
+    el.volume = elInput.value / 100
+  }); 
+}
+
+volumeChange = ()=>{
+  volumeChangeInput.forEach((elInput, num) => {
+    elInput.addEventListener('mousedown', ()=>{inputMouseDown = true})
+    elInput.addEventListener('mousemove', ()=>{
+      if (inputMouseDown == true) {
+        volumeChangeStyle[num].style.width = elInput.value + '%'
+        if (num == 0){audioChangeByValue(musicAudioClass, elInput)}
+        else{audioChangeByValue(sfxAudioClass, elInput)}
+      }
+    })
+    elInput.addEventListener('mouseup', ()=>{inputMouseDown = false})
+  });
+}
+
+var isBahrMemes = false
+
+bahrMemesFunc = ()=>{
+  if(!isBahrMemes){
+    bahrMemes.innerText = 'BAHR MEMES (ON)'
+    isBahrMemes = true
+  }
+  else{
+    bahrMemes.innerText = 'BAHR MEMES (OFF)'
+    isBahrMemes = false
+  }
+  
+}
+
+volumeChange()

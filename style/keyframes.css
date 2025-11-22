@@ -83,6 +83,16 @@
     100%{transform: scale(1.2);}
 }
 
+@keyframes gameNameStart {
+    0%{transform: scale(0);}
+    100%{transform: scale(1);}
+}
+
+@keyframes gameStartBtnAnim {
+    0%{opacity: 0; bottom: -25px;}
+    100%{opacity: 1; bottom: 0;}
+}
+
 @keyframes gameNameSway {
     0%{transform: rotate(-3deg);}
     50%{transform: rotate(0);}
@@ -90,10 +100,20 @@
 }
 
 @keyframes playBtnSway {
-    0%{transform: rotate(2deg) skew(-20deg);}
-    50%{transform: rotate(0) skew(-20deg);}
+    25%{transform: rotate(0deg) skew(-20deg);}
+    50%{transform: rotate(2deg) skew(-20deg);}
+    75%{transform: rotate(0deg) skew(-20deg);}
     100%{transform: rotate(-2deg) skew(-20deg);}
 }
+
+@keyframes pointRotate {
+  0%   { text-shadow: 0 5px #ff00ff; color: #19d5de;}
+  25%  { text-shadow: 5px 0 #19d5de; color: #ff00ff;}
+  50%  { text-shadow: 0 -5px #ff00ff; color: #19d5de;}
+  75%  { text-shadow: -5px 0 #19d5de; color: #ff00ff;}
+  100% { text-shadow: 0 5px #ff00ff; color: #19d5de;}
+}
+
 
 @keyframes gameNameAnim {
     0%   { transform: translate(7px, 0); }
@@ -115,11 +135,13 @@
     100% { transform: translate(7px, 0); }
   }
 
-  @keyframes textSway {
+@keyframes textSway {
     0%   { transform: translateX(3px); }
     50%  { transform: translateX(-3px); }
     100% { transform: translateX(3px); }
-  }
+}
+
+
 
   @keyframes mmd {
     0%{rotate:-0.5deg;}

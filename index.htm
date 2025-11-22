@@ -9,21 +9,21 @@
     <link rel="icon" href="img/gameIcon.png">
   </head>
   <body>
-    <audio src="audio/gameMusic/mainMenuAudio.m4a" id="mainMenuAudio" loop></audio>
-    <audio src="audio/gameMusic/levelOneAudio.m4a" id="levelOneAudio" loop></audio>
-    <audio src="audio/gameMusic/levelTwoAudio.m4a" id="levelTwoAudio" loop></audio>
-    <audio src="audio/sfx/playerAudio/playerPunchAudio.wav" id="playerPunchAudio"></audio>
-    <audio src="audio/sfx/playerAudio/playerSwingAudio.wav" id="playerSwingAudio"></audio>
-    <audio src="audio/sfx/playerAudio/playerHit.wav" id="playerHitAudio"></audio>
-    <audio src="audio/sfx/playerAudio/doorOpenAudio.wav" id="doorOpenAudio"></audio>
-    <audio src="audio/sfx/carAudio/sndCarEngine.wav" id="carEngineAudio"></audio>
-    <audio src="audio/sfx/carAudio/sndCarOpen.wav" id="carDoorOpenAudio"></audio>
-    <audio src="audio/sfx/carAudio/sndCarClose.wav" id="carDoorCloseAudio"></audio>
-    <audio src="audio/sfx/carAudio/sndCarThrottle.wav" id="carDoorThrottleAudio"></audio>
-    <audio src="audio/sfx/creditsChibiAudio.wav" id="creditsChibiAudio"></audio>
-    <audio src="audio/sfx/creditsTextAudio.wav" id="creditsTextAudio"></audio>
-    <audio src="audio/sfx/playerAudio/gunShootAudio.wav" id="gunShootAudio"></audio>
-    <audio src="audio/sfx/playerAudio/weaponPickupAudio.wav" id="weaponPickupAudio"></audio>
+    <audio src="audio/gameMusic/mainMenuAudio.m4a" id="mainMenuAudio" class="musicAudioClass" loop></audio>
+    <audio src="audio/gameMusic/levelOneAudio.m4a" id="levelOneAudio" class="musicAudioClass" loop></audio>
+    <audio src="audio/gameMusic/levelTwoAudio.m4a" id="levelTwoAudio" class="musicAudioClass" loop></audio>
+    <audio src="audio/sfx/playerAudio/playerPunchAudio.wav" id="playerPunchAudio" class="sfxAudioClass"></audio>
+    <audio src="audio/sfx/playerAudio/playerSwingAudio.wav" id="playerSwingAudio" class="sfxAudioClass"></audio>
+    <audio src="audio/sfx/playerAudio/playerHit.wav" id="playerHitAudio" class="sfxAudioClass"></audio>
+    <audio src="audio/sfx/playerAudio/doorOpenAudio.wav" id="doorOpenAudio" class="sfxAudioClass"></audio>
+    <audio src="audio/sfx/carAudio/sndCarEngine.wav" id="carEngineAudio" class="sfxAudioClass"></audio>
+    <audio src="audio/sfx/carAudio/sndCarOpen.wav" id="carDoorOpenAudio" class="sfxAudioClass"></audio>
+    <audio src="audio/sfx/carAudio/sndCarClose.wav" id="carDoorCloseAudio" class="sfxAudioClass"></audio>
+    <audio src="audio/sfx/carAudio/sndCarThrottle.wav" id="carDoorThrottleAudio" class="sfxAudioClass"></audio>
+    <audio src="audio/sfx/creditsChibiAudio.wav" id="creditsChibiAudio" class="sfxAudioClass"></audio>
+    <audio src="audio/sfx/creditsTextAudio.wav" id="creditsTextAudio" class="sfxAudioClass"></audio>
+    <audio src="audio/sfx/playerAudio/gunShootAudio.wav" id="gunShootAudio" class="sfxAudioClass"></audio>
+    <audio src="audio/sfx/playerAudio/weaponPickupAudio.wav" id="weaponPickupAudio" class="sfxAudioClass"></audio>
 
     <div class="gameStage">
       <div class="gameStartMenu">
@@ -47,7 +47,7 @@
         </div>
         <div class="option backBtn" onclick="creditsBackClick()">BACK</div>
       </div>
-      <div class="mainMenu displayNone">
+      <div class="mainMenu">
         <div class="overlayVHS"></div>
         <div class="tvScreenEffect"></div>
         <div class="menu">
@@ -55,7 +55,7 @@
           <div class="menuOptions">
             <div class="option startGame" data-text="START GAME" onclick="startGameClick()">START GAME</div>
             <div class="option continue" data-text="CONTINUE">CONTINUE</div>
-            <div class="option options" data-text="OPTIONS">OPTIONS</div>
+            <div class="option options" data-text="OPTIONS" onclick="optionsClick()">OPTIONS</div>
             <div class="option credits" data-text="CREDITS" onclick="creditsClick()">CREDITS</div>
             <div class="option exitGame" data-text="EXIT GAME">EXIT GAME</div>
           </div>
@@ -70,7 +70,32 @@
           <div class="crText">Mehrzad & Alireza</div>
         </div>
       </div>
-      <div class="levelOneWrapper isLevelTwo">
+      <div class="optionsMenu">
+        <div class="optCont">
+          <div class="volumeChange">
+            <div class="musicAudioChange sliderCont">
+              <div class="volumeText option">MUSIC</div>
+              <div class="inputCont">
+                <div class="volumeSlider"></div>
+                <input type="range" min="0" max="100">
+              </div>
+            </div>
+            <div class="sfxAudioChange sliderCont">
+              <div class="volumeText option">SFX</div>
+                <div class="inputCont">
+                  <div class="volumeSlider"></div>
+                  <input type="range" min="0" max="100">
+                </div>
+            </div>
+          </div>
+          <div class="bahrMemes option" onclick="bahrMemesFunc()">BAHR MEMES (OFF)</div>
+          <div class="option backBtn" onclick="optionsBackClick()">BACK</div>
+        </div>
+      </div>
+      <div class="levelOneWrapper isLevelOne">
+        <div class="ptsCounterCont">
+          <div class="ptsCounter">0pts</div>
+        </div>
         <div class="bloodScreen"></div>
         <div class="screenFadeIn">
           <div class="textContainer">
@@ -186,7 +211,7 @@
           <div class="wall34 mapWalls"></div>
           <div class="wall35 mapWalls"></div>
         </div>
-        <div class="allLevels levelTwo">
+        <div class="allLevels levelTwo displayNone">
           <div class="player">
             <div class="playerBody"></div>
             <div class="playerLegs"></div>

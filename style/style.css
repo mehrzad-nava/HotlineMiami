@@ -33,8 +33,8 @@ body{
     position: absolute;
     top: 0;
     left: 0;
-    /* display: flex; */
-    display: none;
+    display: flex;
+    /* display: none; */
     justify-content: center;
     align-items: center;
     z-index: 2000;
@@ -47,11 +47,13 @@ body{
     flex-flow: column;
     align-items: center;
     gap: 50px;
+    position: relative;
 }
 
 .gameStage .gameStartMenu .playBtnCont .gameName{
     scale: 1.2;
     margin-top: 20px;
+    animation: 1s gameNameStart ease-out;
 }
 
 .gameStage .gameStartMenu .playBtnCont .gameName:hover{
@@ -62,12 +64,11 @@ body{
     background:  linear-gradient(to top, rgba(0, 0, 0, 0.5) , transparent 100%),
     linear-gradient(90deg,  #75bdff 30%,  #46b4da 100%);
     color: #101a24;
+    border: 5px solid rgb(10, 29, 23);
     text-align: center;
     font-size: 80px;
     line-height: 100px;
-    border: 5px solid rgb(10, 29, 23);
-    left: 10px;
-    top: 10px;
+    position: relative;
     border-radius: 3px;
     width: 500px;
 	height: 100px;
@@ -75,7 +76,9 @@ body{
     font-family: creditsFont;
     transition: .5s;
 	transform: skew(-20deg);
-    animation:   10s linear infinite alternate;
+    animation: playBtnSway 10s .5s ease-in-out infinite alternate,
+    gameStartBtnAnim .5s ease-out;
+
 }
 
 .gameStage .gameStartMenu .playBtnCont .playBtn:hover{
@@ -84,6 +87,132 @@ body{
     box-shadow: 0 0 10px 1px #7cbdfe;
     border: 5px solid #7cbdfe;
     color: #2c445c;
+}
+
+.gameStage .optionsMenu{
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2000;
+    /* display: flex; */
+    display: none;
+    align-items: center;
+}
+
+.gameStage .optionsMenu .optCont{
+    height: 80%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-flow: column;
+    position: relative;
+    scale: 1.2;
+}
+
+.gameStage .optionsMenu .optCont .bahrMemes{
+    position: absolute;
+    bottom: 130px;
+}
+
+.gameStage .optionsMenu .optCont .backBtn{
+    position: absolute;
+    bottom: 50px;
+}
+
+.gameStage .optionsMenu .optCont .volumeChange{
+    display: flex;
+    flex-flow: column;
+    gap: 25px;
+}
+
+.gameStage .optionsMenu .optCont .volumeChange .sliderCont{
+    display: flex;
+    gap: 25px;
+    cursor: url(../img/crosshairHover.png), auto;
+}
+
+.gameStage .optionsMenu .optCont .volumeChange .sfxAudioChange{
+    margin-left: 60px;
+}
+
+.gameStage .optionsMenu .optCont .volumeChange .inputCont{
+    width: 300px;
+    height: 35px;
+    border: 5px solid rgb(10, 29, 23);
+    transform: skew(-20deg);
+    margin-top: 5px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 0 20px 10px;
+    transition: 1s;
+}
+
+.gameStage .optionsMenu .optCont .volumeChange .inputCont input{
+    cursor: url(../img/crosshairHover.png), auto;
+}
+
+.gameStage .optionsMenu .optCont .volumeChange .inputCont .volumeSlider{
+    height: inherit;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+}
+
+.gameStage .optionsMenu .optCont .volumeChange .inputCont:hover{
+    border: 5px solid rgb(26, 10, 29);
+}
+
+.gameStage .optionsMenu .optCont .volumeChange .inputCont .volumeSlider::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(0,0,0,0.5), transparent 100%),
+    linear-gradient(90deg, #01efe5 30%, #4df4ed 100%);
+  opacity: 1;
+  z-index: 1;
+  transition: opacity .3s ease-in-out;
+}
+
+.gameStage .optionsMenu .optCont .volumeChange .inputCont .volumeSlider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(0,0,0,0.5), transparent 100%),
+    linear-gradient(90deg, #ff00ff 30%, #ff4dff 100%);
+  opacity: 0;
+  transition: opacity .3s ease-in-out;
+}
+
+.gameStage .optionsMenu .optCont .volumeChange .sliderCont:hover .volumeSlider::after {
+  opacity: 1;
+}
+
+.gameStage .optionsMenu .optCont .volumeChange .sliderCont:hover .volumeSlider::before {
+  opacity: 0;
+}
+
+.gameStage .optionsMenu .optCont .volumeChange .sliderCont:hover .volumeText{
+    color: magenta;
+    animation: textSway 2s .5s ease-in-out infinite;
+    transform: translateX(3px);
+}
+
+.gameStage .optionsMenu .optCont .volumeChange input{
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    position: absolute;
+    left: 0;
+    top: 0;
 }
 
 .gameStage .menuCredits{
@@ -245,7 +374,6 @@ body{
     position: relative;
     transition: .5s;
     text-align: center;
-    transition: .5s;
 }
 
 .gameStage .option:hover{
@@ -345,6 +473,28 @@ body{
     transition: 2s ease-out;
 }
 
+.ptsCounterCont{
+    position: absolute;
+    height: 70px;
+    width: 200px;
+    background: #000;
+    color: #fff;
+    font-size: 45px;
+    text-indent: 30px;
+    line-height: 70px;
+    font-family: creditsFont;
+    right: 0;
+    top: 20px;
+    z-index: 2000;
+}
+
+.ptsCounterCont .ptsCounter{
+    animation: pointRotate 2s infinite linear,
+    gameNameSway 1s infinite linear alternate;
+    /* color: #19d5de; */
+    /* text-shadow: 5px 0 #ff00ff;   */
+}
+
 .allLevels.blur{
     filter: blur(2px);
     transition: .1s;
@@ -426,7 +576,7 @@ body{
 
 .screenFadeIn{
     position: absolute;
-    top: -19px;
+    /* top: -19px; */
     z-index: 2000;
     width: inherit;
     height: inherit;
@@ -480,12 +630,12 @@ body{
 
 }
 
-.allLevels .bullet{
-    width: 8px;
-    height: 8px;
-    background: yellow;
+.bullet{
+    width: 5px;
+    height: 5px;
+    background: rgb(214, 214, 0);
     transition: 0.1s;
-    border-radius: 50px;
+    border-radius: 2px;
     position: absolute;
 }
 
@@ -494,9 +644,8 @@ body{
     /* height: 25px; */
     position: absolute;
     z-index: 300;
-    /* background: linear-gradient(90deg,rgba(173, 16, 16, 1) 21%,    #340505 100%); */
-    background: #000;
-    border: 5px solid #000;
+    box-shadow: inset 0 0 20px 10px;
+    border: 5px solid rgb(8, 23, 19);
     left: 10px;
     top: 10px;
     border-radius: 3px;
@@ -523,9 +672,9 @@ body{
     transform: scale(3.2) rotate(-90deg);
     position: absolute;
     left: 650px;
-    /* bottom: 20px; */
-    bottom: 1000px;
-    z-index: 2;
+    bottom: 20px;
+    /* bottom: 1000px; */
+    z-index: 3;
 }
 
 .allLevels .player .playerBody{
@@ -603,6 +752,7 @@ body{
     bottom: 100px;
     filter: drop-shadow(0 2px #111);
     animation: weaponDropAnim 2s infinite ease-in-out;
+    z-index: 2;
 }
 
 .dropWeapon.haveBat{
@@ -618,6 +768,7 @@ body{
     width: 20px;
     height: 20px;
     transform: scale(3.2);
+    z-index: 2;
 }
 
 .levelOne .enemy1{

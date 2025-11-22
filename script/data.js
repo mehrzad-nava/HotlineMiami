@@ -8,12 +8,20 @@ const mainMenu = document.querySelector(".mainMenu");
 const menuText = document.querySelector(".menu");
 const menuCredits = document.querySelector(".menuCredits");
 const creditsMenu = document.querySelector(".creditsMenu");
+const optionsMenu = document.querySelector(".optionsMenu");
 const overlayVHS = document.querySelector(".overlayVHS");
 const screenFadeIn = document.querySelector(".levelOneWrapper .screenFadeIn")
 const crosshair = document.querySelector(".crosshair")
 const bloodScreen = document.querySelector('.bloodScreen')
 const playerHeal = document.querySelector(".playerDamage .playerHeal")
 const gameStartMenu = document.querySelector('.gameStage .gameStartMenu')
+const volumeChangeInput = document.querySelectorAll('.inputCont input')
+const volumeChangeStyle = document.querySelectorAll('.inputCont .volumeSlider')
+const musicAudioClass = document.querySelectorAll('.musicAudioClass')
+const sfxAudioClass = document.querySelectorAll('.sfxAudioClass')
+const bahrMemes = document.querySelector('.bahrMemes')
+const ptsCounter = document.querySelector('.ptsCounter');
+
 
 retLevelNumber = () =>{
   if(levelOneWrapper.classList.contains('isLevelOne')) return 0
@@ -64,7 +72,7 @@ for(let i = 0 ; i < playerOne.length ; i++){
 }
 
 levelTranslatePos = [
-  {mapTranslateX : 20  , mapTranslateY : -500 , transformStart : false},
+  {mapTranslateX : 20  , mapTranslateY : -700 , transformStart : false},
   {mapTranslateX : 20  , mapTranslateY : 300 , transformStart : false},
 ]
 
@@ -133,3 +141,5 @@ var shotInterval = false
 var bulletoCllision
 var bullletMiss
 var weaponDroped
+
+var inputMouseDown = false
