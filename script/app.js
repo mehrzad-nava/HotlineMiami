@@ -102,7 +102,7 @@ enimHaveDrop = (haveClass) =>{
 
 dropWeaponWithEnimDie = (enimClass , enimPosX , enimPosY) =>{
   enimClass.classList.add('enemyDie')
-
+  pointsGet(50)
   let enimWeapon = enimHaveDrop(enimClass)
   let dropWeapon = document.createElement('div')
   dropWeapon.classList.add('dropWeapon')
@@ -567,7 +567,16 @@ bahrMemesFunc = ()=>{
     bahrMemes.innerText = 'BAHR MEMES (OFF)'
     isBahrMemes = false
   }
-  
 }
 
 volumeChange()
+
+pointsGet = (pts)=>{
+  let pointChecker = 0
+  let pointsCounter = setInterval(() => {
+    pointChecker += 1
+    points += 1
+    ptsCounter.innerHTML = `${points}pts`
+    if(pointChecker >= pts) clearInterval(pointsCounter)
+  }, 1);
+}

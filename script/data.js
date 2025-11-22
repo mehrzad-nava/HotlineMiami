@@ -149,3 +149,6 @@ var changeFloorVar = true;
 var weaponClassName = false;
 
 var classListRoom ;
+
+var points = 0
+

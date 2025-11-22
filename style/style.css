@@ -476,9 +476,8 @@ body{
 .ptsCounterCont{
     position: absolute;
     height: 70px;
-    width: 200px;
-    background: #000;
-    color: #fff;
+    padding-right: 10px;
+    background: rgba(0, 0, 0, .8);
     font-size: 45px;
     text-indent: 30px;
     line-height: 70px;
@@ -490,9 +489,7 @@ body{
 
 .ptsCounterCont .ptsCounter{
     animation: pointRotate 2s infinite linear,
-    gameNameSway 1s infinite linear alternate;
-    /* color: #19d5de; */
-    /* text-shadow: 5px 0 #ff00ff;   */
+    gameNameSway 2s infinite linear alternate;
 }
 
 .allLevels.blur{
