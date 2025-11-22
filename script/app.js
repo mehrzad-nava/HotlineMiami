@@ -484,10 +484,9 @@ mapLevel[retLevelNumber()].addEventListener("mousedown" , (e)=>{
   }
 })
 
-enemies[retLevelNumber()].forEach((el)=>{
+AllEnim.forEach((el)=>{
   el.addEventListener('mousedown' , ()=>{
-    if(playerOne[retLevelNumber()].classList.contains('haveGun')
-    && playerOne[retLevelNumber()].classList.contains('inRoom'))
+    if(playerOne[retLevelNumber()].classList.contains('haveGun'))
     {
       let enimPosX = parseInt(getComputedStyle(el).left);
       let enimPosY = parseInt(getComputedStyle(el).bottom);

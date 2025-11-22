@@ -14,6 +14,7 @@ const crosshair = document.querySelector(".crosshair")
 const bloodScreen = document.querySelector('.bloodScreen')
 const playerHeal = document.querySelector(".playerDamage .playerHeal")
 const gameStartMenu = document.querySelector('.gameStage .gameStartMenu')
+const AllEnim = document.querySelectorAll(".enemies")
 
 retLevelNumber = () =>{
   if(levelOneWrapper.classList.contains('isLevelOne')) return 0
