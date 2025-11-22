@@ -67,7 +67,7 @@ playerCollisionFunction = ( json ,newLeft, newBottom, newRight, newTop) => {
         return false
       }
 
-      if(json == weaponDropInfo)  return [ true , weaponLocDrop[a.id]]
+      if(json == weaponDropInfo)  return [ true , weaponLocDrop[a.id] , a.id]
       
       return true;
     }
@@ -93,13 +93,6 @@ enemyEvent = (playerX , playerY , enimX , enimY , enimInRoomClassName) =>{
   return false
 }
 
-enimHaveDrop = (haveClass) =>{
-  for(have of enemiesHave){
-    if(haveClass.classList.contains(have)) return have
-  }
-  return false
-}
-
 dropWeaponWithEnimDie = (enimClass , enimPosX , enimPosY) =>{
   enimClass.classList.add('enemyDie')
   pointsGet(50)
@@ -107,7 +100,7 @@ dropWeaponWithEnimDie = (enimClass , enimPosX , enimPosY) =>{
   let dropWeapon = document.createElement('div')
   dropWeapon.classList.add('dropWeapon')
   mapLevel[retLevelNumber()].appendChild(dropWeapon)
-  weaponDropInfo.push({'id': weaponId++ , 'LeftPos': enimPosX , 'BottomPos': enimPosY , 'RightPos': enimPosX+50 , 'TopPos': enimPosY+50 })
+  weaponDropInfo.push({'id': weaponId++ , 'LeftPos': enimPosX , 'BottomPos': enimPosY , 'RightPos': enimPosX+50 , 'TopPos': enimPosY+50 , canGet : true })
   
   dropWeapon.classList.add(enimWeapon)
   dropWeapon.style.left = enimPosX + 'px'
@@ -284,6 +277,8 @@ enemiesAllFonctionsContainer = (classListRoom , posX , posY) =>{
   }
 }
 
+var weaponInFloorId
+
 movePlayer = (py, px, ty, tx) => {
   let posY = playerPosInLevels[retLevelNumber()].playerBottomPos + py;
   let posX = playerPosInLevels[retLevelNumber()].playerLeftPos + px;
@@ -318,8 +313,11 @@ movePlayer = (py, px, ty, tx) => {
 
   /* player get weapon */
 
-  if(playerCollisionFunction(weaponDropInfo , posX, posY, posR, posT)[0]){
-    weaponDroped = playerCollisionFunction(weaponDropInfo , posX, posY, posR, posT)[1]
+  let inWeaponCkeck = playerCollisionFunction(weaponDropInfo , posX, posY, posR, posT)
+
+  if(inWeaponCkeck[0]){
+    weaponDroped = inWeaponCkeck[1]
+    weaponInFloorId = inWeaponCkeck[2]
     weaponClassName = enimHaveDrop(weaponDroped)    
   }
   else if(Boolean(weaponDroped)){
@@ -448,16 +446,33 @@ playerAttackFunction = () =>{
   }, 250);
 }
 
+
+enimHaveDrop = (haveClass) =>{
+  for(have of enemiesHave){
+    if(haveClass.classList.contains(have)) return have
+  }
+  return false
+}
+
 checkPLayerHaves = (num) =>{
-  for(a of enemiesHave){
+  for(let a of enemiesHave){
     if(playerOne[num].classList.contains(a)) return a
   }
   return false
 }
 
 playerGetWeaponFromFloor = () =>{  
-  if(weaponClassName){
-    if(Boolean(checkPLayerHaves(retLevelNumber()))) playerOne[retLevelNumber()].classList.remove(a)
+  if(weaponClassName && weaponDropInfo[weaponInFloorId].canGet == true){
+    let check = checkPLayerHaves(retLevelNumber())
+    if(Boolean(check)) playerOne[retLevelNumber()].classList.remove(check)
+
+    if(check != false){
+      weaponDroped.classList.replace(weaponClassName , check)
+    }
+    else{
+      weaponDroped.classList.add('displayNone')
+      weaponDropInfo[weaponInFloorId].canGet = false
+    }
     
     weaponPickupAudio.play()
     playerOne[retLevelNumber()].classList.add(weaponClassName)
@@ -468,6 +483,7 @@ document.addEventListener("keydown", (e) => {
   if(e.keyCode == '32' && !playerOne[retLevelNumber()].classList.contains('haveGun')) {playerAttackFunction(); playerSwingAudio.play()}
   if(e.keyCode == '69') {playerGetWeaponFromFloor()}
   if(!playerOne[retLevelNumber()].classList.contains('playerDie')) player_move(e);
+  if(e.keyCode == 82 && playerOne[retLevelNumber()].classList.contains('playerDie')) location.reload();
 });
 
 document.addEventListener("keyup", (e) => {
