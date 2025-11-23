@@ -845,7 +845,7 @@ body{
 }
 
 .player.haveGun .playerBody{
-    background: url(../img/sprites/player/walk/m16/sprPWalkM16_0.png) 50% / 140% no-repeat;
+    background: url(../img/sprites/player/walk/m16/sprPWalkM16_0.png) 40% 10% / 160% no-repeat;
 
 }
 

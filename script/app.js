@@ -628,6 +628,7 @@ pointsGet = (pts)=>{
 }
 
 levelNameChapter = ()=>{
+  levelChapterAudio.play()
   levelStartCutscene.style.display = 'flex'
   console.log(levelStartCutscene.style.display);
   screenFadeInChapter.classList.add('fadeInAnim')
@@ -648,6 +649,7 @@ levelNameChapter = ()=>{
     screenFadeOut[1].classList.add('fadeOutAnim')
     setTimeout(() => {
       levelStartCutscene.style.display = 'none'
+      levelChapterAudio.pause()
     }, 2000);
   }, 7000);
 }

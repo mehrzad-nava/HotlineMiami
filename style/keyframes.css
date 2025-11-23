@@ -224,14 +224,12 @@
 }
 
 @keyframes playerWalkGunAnimBody {
-    0%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_0.png) 50% / 140% no-repeat;}
-    10%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_1.png) 50% / 140% no-repeat;}
-    30%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_2.png) 50% / 140% no-repeat;}
-    40%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_3.png) 50% / 140% no-repeat;}
-    50%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_4.png) 50% / 140% no-repeat;}
-    60%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_5.png) 50% / 140% no-repeat;}
-    70%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_6.png) 50% / 140% no-repeat;}
-    80%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_7.png) 50% / 140% no-repeat;}
+    0%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_0.png) 40% 10% / 160% no-repeat;}
+    20%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_1.png) 40% 10% / 160% no-repeat;}
+    40%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_2.png) 40% 10% / 160% no-repeat;}
+    60%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_3.png) 40% 10% / 160% no-repeat;}
+    80%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_4.png) 40% 10% / 160% no-repeat;}
+    100%{background: url(../img/sprites/player/walk/m16/sprPWalkM16_6.png) 40% 10% / 160% no-repeat;}
 }
 
 /* player attack anims */
