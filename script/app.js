@@ -117,6 +117,23 @@ dropWeaponWithEnimDie = (enimClass , enimPosX , enimPosY) =>{
 
 }
 
+playerDie = ()=>{
+  playerOne[retLevelNumber()].classList.add('playerDie')
+  ptsCounter.innerHTML = "YOU'RE DEAD!"
+  ptsCounter.classList.add('fastAnim')
+  restartCont.classList.remove('displayNone')
+  playerHeal.style.width = '0%'
+}
+
+enemyAnimClassRemove = ()=>{
+  AllEnim.forEach(enim => {
+    enim.classList.remove('enemyAttackBat')
+    enim.classList.remove('enemyWalkLegs')
+    enim.classList.remove('enemyWalkBat')
+    enim.classList.remove('enemySit')
+  }); 
+}
+
 enemyAttack = (enimInRoomClassName , enimPosX , enimPosY) =>{
   animAttack = true
   if(playerBody.classList.contains('playerAttack')){
@@ -140,10 +157,9 @@ enemyAttack = (enimInRoomClassName , enimPosX , enimPosY) =>{
             levelOne.classList.add('blur')
           }
           else{
-            enimInRoomClassName.classList.remove('enemyAttackBat')
+            playerDie()
+            enemyAnimClassRemove()
             playerPunchAudio.play()
-            playerOne[retLevelNumber()].classList.add('playerDie')
-            playerHeal.style.width = '0%'
           }
           enimInRoomClassName.classList.remove('enemyAttackBat')
         }, 400);
@@ -221,8 +237,15 @@ animHaveGunFight = (enimClass , posX , posY , enimLeftPos , enimBottomPos) =>{
       if(!enimClass.classList.contains('enemyDie') 
       && playerOne[retLevelNumber()].classList.contains('inRoom')
       && enimClass.classList.contains(classListRoom)) {
-        playerOne[retLevelNumber()].classList.add('playerDie')
-        playerHeal.style.width = '0%'
+        playerDie()
+        enemyAnimClassRemove()
+        bloodScreen.classList.add('active')
+        levelOne.classList.add('blur')
+        setTimeout(() => {
+          bloodScreen.classList.remove('active')
+          levelOne.classList.remove('blur')
+        }, 4000);
+        clearInterval(bulletoCllision)
       }
     },500)
 }
@@ -406,7 +429,9 @@ playerDamageHeal = () =>{
       bloodScreen.classList.remove('active')
       levelOne.classList.remove('blur')
       playerOne[retLevelNumber()].classList.remove('oneDamage')
-      playerHeal.style.width = '100%'
+      if (!playerOne[retLevelNumber()].classList.contains('playerDie')) {
+        playerHeal.style.width = '100%'
+      }
     },4000)
   }
 }
@@ -443,9 +468,16 @@ keyUp_player_move = (e) => {
 playerAttackFunction = () =>{
   playerBody.classList.add('playerAttack')
   playerBody.classList.remove('playerWalk')
-  setTimeout(() => {
-  playerBody.classList.remove('playerAttack')
-  }, 250);
+  if(playerOne[retLevelNumber()].classList.contains(enemiesHave[0])){
+    setTimeout(() => {
+    playerBody.classList.remove('playerAttack')
+    }, 800);    
+  }
+  else{
+    setTimeout(() => {
+    playerBody.classList.remove('playerAttack')
+    }, 250);
+  }
 }
 
 checkPLayerHaves = (num) =>{
@@ -499,36 +531,28 @@ AllEnim.forEach((el)=>{
 
 levelOneFadeIn = () =>{
   carEngineAudio.play()
-  screenFadeIn.classList.add('fadeInAnim')
+  screenFadeInLevel.style.display = 'flex'
+  screenFadeInLevel.classList.add('fadeInAnim')  
   audioDelay(carDoorCloseAudio, 1500)
   audioDelay(levelOneAudio, 1500)  
 }
 
 startGameClick = () => {
-  mainMenuAudio.pause()
-  mainMenu.classList.add("displayNone");
-  levelOne.classList.remove("displayNone");
-  levelOneFadeIn()
+  screenFadeOut[0].classList.add('fadeOutAnim')
+  setTimeout(() => {
+    mainMenuAudio.pause()
+    mainMenu.classList.add("displayNone");
+    levelOne.classList.remove("displayNone");
+    levelNameChapter()
+    setTimeout(() => {
+      levelOneFadeIn()
+    }, 8500);
+  }, 2000);
 };
 
-creditsClick = () =>{
-  menuText.style.display = 'none'
-  creditsMenu.style.display = 'flex'
-}
-
-creditsBackClick = () =>{
-  menuText.style.display = 'flex'
-  creditsMenu.style.display = 'none'
-}
-
-optionsClick = () =>{
-  menuText.style.display = 'none'
-  optionsMenu.style.display = 'flex'
-}
-
-optionsBackClick = () =>{
-  menuText.style.display = 'flex'
-  optionsMenu.style.display = 'none'
+menuBtnsClick = (show, hide)=>{
+  show.style.display = 'flex'
+  hide.style.display = 'none'
 }
 
 gameStartBtn = ()=>{
@@ -573,10 +597,41 @@ volumeChange()
 
 pointsGet = (pts)=>{
   let pointChecker = 0
+  ptsCounter.classList.add('dead')
+  ptsCounterCont.classList.add('pointsGet')
   let pointsCounter = setInterval(() => {
     pointChecker += 1
     points += 1
     ptsCounter.innerHTML = `${points}pts`
-    if(pointChecker >= pts) clearInterval(pointsCounter)
-  }, 1);
+    if(pointChecker >= pts){
+      clearInterval(pointsCounter)
+      ptsCounter.classList.remove('dead')
+      ptsCounterCont.classList.remove('pointsGet')
+    }
+  }, 10);
+}
+
+levelNameChapter = ()=>{
+  levelStartCutscene.style.display = 'flex'
+  console.log(levelStartCutscene.style.display);
+  screenFadeInChapter.classList.add('fadeInAnim')
+  let char = 0
+  setTimeout(() => {
+    let chapterNameAnim = setInterval(() => {
+      if (char < chapterNameChar.length) {      
+        chapterNameChar[char].style.visibility = 'visible'
+        chapterNameChar[char].style.animation = 'levelChapterNameText 1.5s linear forwards'
+        char += 1
+      }
+      else{
+        clearInterval(chapterNameAnim)
+      }
+    }, 200);
+  }, 1500);
+  setTimeout(() => {
+    screenFadeOut[1].classList.add('fadeOutAnim')
+    setTimeout(() => {
+      levelStartCutscene.style.display = 'none'
+    }, 2000);
+  }, 7000);
 }

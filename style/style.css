@@ -473,23 +473,130 @@ body{
     transition: 2s ease-out;
 }
 
-.ptsCounterCont{
+.inGameUi{
     position: absolute;
     height: 70px;
-    padding-right: 10px;
     background: rgba(0, 0, 0, .8);
     font-size: 45px;
-    text-indent: 30px;
     line-height: 70px;
     font-family: creditsFont;
-    right: 0;
-    top: 20px;
     z-index: 2000;
 }
 
-.ptsCounterCont .ptsCounter{
-    animation: pointRotate 2s infinite linear,
-    gameNameSway 2s infinite linear alternate;
+.ptsCounterCont{
+    right: 0;
+    top: 20px;
+    padding: 0 10px 0 30px;
+}
+
+.restartCont{
+    bottom: 20px;
+    left: 0;
+    padding: 0 10px 0 30px;
+}
+
+.inGameUi.pointsGet{
+    transform: scale(1.1);
+    right: 8px;
+}
+
+.inGameUi .ptsCounter{
+    animation: restartSway 3s infinite linear alternate,
+    pointRotate 3s infinite linear;
+    transition: .5s;
+}
+
+.inGameUi .restartText{
+    animation: restartSway .5s infinite linear alternate,
+    pointRotate 1s infinite linear;
+}
+
+.inGameUi .ptsCounter.fastAnim{
+    animation: restartSway .5s infinite linear alternate,
+    pointRotate 1s infinite linear;
+}
+
+.levelStartCutscene{
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 5000;
+    /* display: flex; */
+    display: none;
+    flex-flow: column;
+    align-items: center;
+}
+
+.levelStartCutscene .blackBar{
+    background: #000;
+    width: 100%;
+    height: 20%;
+}
+
+.levelStartCutscene .levelNameSect{
+    width: 100%;
+    height: 60%;
+    display: flex;
+    justify-content: center;
+}
+
+.levelStartCutscene .levelNameSect .chapterGif{
+    background: url(../img/levelNameChapterGif.gif) 50% 50% / cover no-repeat;
+    height: 60%;
+    width: 100%;
+    position: absolute;
+    filter: opacity(.7) brightness(.5);
+}
+
+.levelStartCutscene .levelNameSect .rgbFilter{
+    height: 60%;
+    mix-blend-mode: hard-light;
+}
+
+.levelStartCutscene .levelNameCont{
+    height: 100%;
+    width: 70%;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    font-family: menuFont;
+    font-weight: bold;
+    line-height: 60px;
+    position: relative;
+    transform: scale(1.5);
+    filter: brightness(.8);
+    bottom: 20px;
+}
+
+.levelStartCutscene .levelNameCont .tip{
+    color: #777;
+    font-family: fadeInFont;
+    position: absolute;
+    bottom: 40px;
+    font-weight: normal;
+    font-size: 15px;
+}
+
+.levelStartCutscene .levelNameCont .chapterNum{
+    color: #fff;
+    font-size: 40px;
+    animation: restartSway 3s alternate infinite linear;
+}
+
+.levelStartCutscene .levelNameCont .chapterName div{
+    display: flex;
+    gap: 5px;
+    animation: restartSway 3s alternate infinite linear;
+}
+
+.levelStartCutscene .levelNameCont .chapterName div span{
+    font-size: 80px;
+    color: rgb(255, 138, 60);
+    visibility: hidden;
+    /* display: none; */
 }
 
 .allLevels.blur{
@@ -503,7 +610,7 @@ body{
     /* transform: scale(0.6) translate(20px , -400px);   */
     position: relative;
     transition: 0.4s ease-out;
-    animation: mmd 5s infinite linear alternate;
+    animation: mmd 15s infinite linear alternate;
 }
 
 .levelOne{
@@ -570,10 +677,10 @@ body{
     z-index: 0;
 }
 
-.screenFadeIn{
+.screenFade{
     position: absolute;
     /* top: -19px; */
-    z-index: 2000;
+    z-index: 3000;
     width: inherit;
     height: inherit;
     background: #000;
@@ -582,20 +689,42 @@ body{
     justify-content: center;
     align-items: center;
     pointer-events: none;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
 }
 
-.screenFadeIn.fadeInAnim{
+.screenFadeOut{
+    opacity: 0;
+}
+
+.screenFadeOut, .screenFadeInChapter{
+    display: flex;
+}
+
+.screenFadeInLevel.fadeInAnim{
     animation: fadeIn 4s linear forwards;
 }
 
-.screenFadeIn .textContainer{
+.levelStartCutscene .screenFadeInChapter.fadeInAnim{
+    animation: fadeIn 2s ease-out forwards;
+}
+
+.screenFadeOut.fadeOutAnim{
+    animation: fadeIn 2s ease-out forwards reverse;
+}
+
+.mainMenu .screenFadeOut.fadeOutAnim{
+    animation: fadeIn 1s ease-out forwards reverse;
+}
+
+.screenFadeInLevel .textContainer{
     font-size: 30px;
-    color: #fff;
     font-family: fadeInFont;
     line-height: 30px;
     text-align: center;
     letter-spacing: 2px;
-    text-shadow: 3px 3px 0px #888 ;
     position: absolute;
     z-index: 2000;
 }

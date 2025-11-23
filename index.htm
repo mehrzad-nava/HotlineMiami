@@ -12,6 +12,7 @@
     <audio src="audio/gameMusic/mainMenuAudio.m4a" id="mainMenuAudio" class="musicAudioClass" loop></audio>
     <audio src="audio/gameMusic/levelOneAudio.m4a" id="levelOneAudio" class="musicAudioClass" loop></audio>
     <audio src="audio/gameMusic/levelTwoAudio.m4a" id="levelTwoAudio" class="musicAudioClass" loop></audio>
+    <audio src="audio/gameMusic/levelChapterAudio.mp3" id="levelChapterAudio" class="musicAudioClass" loop></audio>
     <audio src="audio/sfx/playerAudio/playerPunchAudio.wav" id="playerPunchAudio" class="sfxAudioClass"></audio>
     <audio src="audio/sfx/playerAudio/playerSwingAudio.wav" id="playerSwingAudio" class="sfxAudioClass"></audio>
     <audio src="audio/sfx/playerAudio/playerHit.wav" id="playerHitAudio" class="sfxAudioClass"></audio>
@@ -45,7 +46,7 @@
             <a target="_blank" href="https://t.me/Alireza_Marz" class="creditsId">@Alireza_Marz</a>
           </div>
         </div>
-        <div class="option backBtn" onclick="creditsBackClick()">BACK</div>
+        <div class="option backBtn" onclick="menuBtnsClick(menuText, creditsMenu)">BACK</div>
       </div>
       <div class="mainMenu">
         <div class="overlayVHS"></div>
@@ -55,11 +56,12 @@
           <div class="menuOptions">
             <div class="option startGame" data-text="START GAME" onclick="startGameClick()">START GAME</div>
             <div class="option continue" data-text="CONTINUE">CONTINUE</div>
-            <div class="option options" data-text="OPTIONS" onclick="optionsClick()">OPTIONS</div>
-            <div class="option credits" data-text="CREDITS" onclick="creditsClick()">CREDITS</div>
+            <div class="option options" data-text="OPTIONS" onclick="menuBtnsClick(optionsMenu, menuText)">OPTIONS</div>
+            <div class="option credits" data-text="CREDITS" onclick="menuBtnsClick(creditsMenu, menuText)">CREDITS</div>
             <div class="option exitGame" data-text="EXIT GAME">EXIT GAME</div>
           </div>
         </div>
+        <div class="screenFadeOut screenFade"></div>
       </div>
       <div class="menuCredits">
         <div class="crContainer">
@@ -89,15 +91,44 @@
             </div>
           </div>
           <div class="bahrMemes option" onclick="bahrMemesFunc()">BAHR MEMES (OFF)</div>
-          <div class="option backBtn" onclick="optionsBackClick()">BACK</div>
+          <div class="option backBtn" onclick="menuBtnsClick(menuText, optionsMenu)">BACK</div>
         </div>
       </div>
       <div class="levelOneWrapper isLevelOne">
-        <div class="ptsCounterCont">
+        <div class="levelStartCutscene">
+          <div class="blackBar"></div>
+          <div class="levelNameSect">
+            <div class="chapterGif"></div>
+            <div class="rgbFilter"></div>
+            <div class="levelNameCont">
+              <div class="chapterNum">CHAPTER ONE</div>
+              <div class="chapterName">
+                <div>
+                  <span>O</span>
+                  <span>V</span>
+                  <span>E</span>
+                  <span>R</span>
+                  <span>D</span>
+                  <span>O</span>
+                  <span>S</span>
+                  <span>E</span>
+                </div>
+              </div>
+              <div class="tip">TIP: LISTEN TO OSTAD</div>
+            </div>
+          </div>
+          <div class="blackBar"></div>
+          <div class="screenFadeInChapter screenFade"></div>
+          <div class="screenFadeOut screenFade"></div>
+        </div>
+        <div class="ptsCounterCont inGameUi">
           <div class="ptsCounter">0pts</div>
         </div>
+        <div class="restartCont inGameUi displayNone">
+          <div class="restartText">PRESS R TO RESTART!</div>
+        </div>
         <div class="bloodScreen"></div>
-        <div class="screenFadeIn">
+        <div class="screenFadeInLevel screenFade">
           <div class="textContainer">
             <div class="fadeInTextDate">April 16th, 1989</div>
             <div class="fadeInTextPlace">Miami - Florida</div>

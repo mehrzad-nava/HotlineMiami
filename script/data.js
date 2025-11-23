@@ -10,7 +10,9 @@ const menuCredits = document.querySelector(".menuCredits");
 const creditsMenu = document.querySelector(".creditsMenu");
 const optionsMenu = document.querySelector(".optionsMenu");
 const overlayVHS = document.querySelector(".overlayVHS");
-const screenFadeIn = document.querySelector(".levelOneWrapper .screenFadeIn")
+const screenFadeInLevel = document.querySelector(".levelOneWrapper .screenFadeInLevel")
+const screenFadeInChapter = document.querySelector(".levelStartCutscene .screenFadeInChapter")
+const screenFadeOut = document.querySelectorAll(".screenFadeOut")
 const crosshair = document.querySelector(".crosshair")
 const bloodScreen = document.querySelector('.bloodScreen')
 const playerHeal = document.querySelector(".playerDamage .playerHeal")
@@ -21,8 +23,11 @@ const musicAudioClass = document.querySelectorAll('.musicAudioClass')
 const sfxAudioClass = document.querySelectorAll('.sfxAudioClass')
 const bahrMemes = document.querySelector('.bahrMemes')
 const ptsCounter = document.querySelector('.ptsCounter');
-
+const ptsCounterCont = document.querySelector('.ptsCounterCont');
+const restartCont = document.querySelector('.restartCont');
 const AllEnim = document.querySelectorAll(".enemies")
+const chapterNameChar = document.querySelectorAll('.levelStartCutscene span')
+const levelStartCutscene = document.querySelector('.levelStartCutscene');
 
 retLevelNumber = () =>{
   if(levelOneWrapper.classList.contains('isLevelOne')) return 0

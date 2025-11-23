@@ -99,6 +99,18 @@
     100%{transform: rotate(3deg);}
 }
 
+@keyframes restartSway {
+    0%{transform: rotate(-2deg);}
+    50%{transform: rotate(0);}
+    100%{transform: rotate(2deg);}
+}
+
+@keyframes levelChapterNameText {
+    0%{text-shadow: 0 0px 0 #fff;}
+    50%{text-shadow: 0 5px 0 #fff; transform: translateY(-10px);}
+    100%{text-shadow: 0 0px 0 #fff; color: orangered;}
+}
+
 @keyframes playBtnSway {
     25%{transform: rotate(0deg) skew(-20deg);}
     50%{transform: rotate(2deg) skew(-20deg);}
@@ -141,22 +153,20 @@
     100% { transform: translateX(3px); }
 }
 
-
-
   @keyframes mmd {
-    0%{rotate:-0.5deg;}
+    0%{rotate:-2deg;}
     50%{rotate:0;}
-    100%{rotate:0.5deg;}
+    100%{rotate:2deg;}
 }
 
 /* fade in anim */
 
 @keyframes fadeIn{
     0%{background: #000; opacity: 1;}
-    30%{background: #000; opacity: 1;}
-    70%{background: transparent; opacity: 1;}
-    90%{background: transparent; opacity: 0;}
-    100%{background: transparent; opacity: 0; display: none;}
+    30%{background: #000; opacity: 1; color: #fff; text-shadow: 3px 3px 0px #888;}
+    70%{background: transparent; opacity: 1; color: #fff; text-shadow: 3px 3px 0px #888;}
+    90%{background: transparent; opacity: 0; color: #fff; text-shadow: 3px 3px 0px #888;}
+    100%{background: transparent; opacity: 0; color: #fff; display: none; text-shadow: 3px 3px 0px #888;}
 }
 
 /* weapon drop anim */
