@@ -55,7 +55,7 @@
           <div class="gameName">HOTLINE MIAMI</div>
           <div class="menuOptions">
             <div class="option startGame" data-text="START GAME" onclick="startGameClick()">START GAME</div>
-            <div class="option continue" data-text="CONTINUE">CONTINUE</div>
+            <div class="option controls" data-text="CONTROLS" onclick="menuBtnsClick(controlsMenu, menuText)">CONTROLS</div>
             <div class="option options" data-text="OPTIONS" onclick="menuBtnsClick(optionsMenu, menuText)">OPTIONS</div>
             <div class="option credits" data-text="CREDITS" onclick="menuBtnsClick(creditsMenu, menuText)">CREDITS</div>
             <div class="option exitGame" data-text="EXIT GAME">EXIT GAME</div>
@@ -71,6 +71,23 @@
           </div>
           <div class="crText">Mehrzad & Alireza</div>
         </div>
+      </div>
+      <div class="controlsMenu">
+        <div class="controlsCont">
+          <div class="movementCon innerCont">
+            <span class="controlsName">MOVEMENT</span>
+            <div class="controlsKey">W, A, S, D</div>
+          </div>
+          <div class="attackCon innerCont">
+            <span class="controlsName">ATTACK</span>
+            <div class="controlsKey">LMB/SPACE</div>
+          </div>
+          <div class="pickupCon innerCont">
+            <span class="controlsName">WEAPON PICKUP</span>
+            <div class="controlsKey">E</div>
+          </div>
+        </div>
+        <div class="option backBtn" onclick="menuBtnsClick(menuText, controlsMenu)">BACK</div>
       </div>
       <div class="optionsMenu">
         <div class="optCont">

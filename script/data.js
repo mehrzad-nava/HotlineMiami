@@ -9,6 +9,7 @@ const menuText = document.querySelector(".menu");
 const menuCredits = document.querySelector(".menuCredits");
 const creditsMenu = document.querySelector(".creditsMenu");
 const optionsMenu = document.querySelector(".optionsMenu");
+const controlsMenu = document.querySelector(".controlsMenu");
 const overlayVHS = document.querySelector(".overlayVHS");
 const screenFadeInLevel = document.querySelector(".levelOneWrapper .screenFadeInLevel")
 const screenFadeInChapter = document.querySelector(".levelStartCutscene .screenFadeInChapter")
